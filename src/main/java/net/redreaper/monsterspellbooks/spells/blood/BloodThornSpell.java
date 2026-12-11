@@ -74,6 +74,4 @@ public class BloodThornSpell extends AbstractSpell {
     private float getDamage(int spellLevel, LivingEntity entity) {
         return getSpellPower(spellLevel, entity) * .5f;
     }
-
-
 }

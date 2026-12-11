@@ -23,6 +23,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
@@ -93,49 +94,44 @@ public class UnstableTeleportSpell extends AbstractSpell {
 
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        var teleportData = (TeleportSpell.TeleportData) playerMagicData.getAdditionalCastData();
+        Vec3 dest = null;
         float radius = getRadius(spellLevel, entity);
         Vector3f edge = new Vector3f(.7f, 1f, 1f);
         Vector3f center = new Vector3f(1, 1f, 1f);
+        TeleportSpell.TeleportData teleportData = (TeleportSpell.TeleportData)playerMagicData.getAdditionalCastData();
 
-        //this is immaculately stupid
-        MagicManager.spawnParticles(entity.level(), new BlastwaveParticleOptions(SchoolRegistry.ENDER.get().getTargetingColor(), radius * 2), entity.getX(), entity.getY(), entity.getZ(), 2, 0, 0, 0, 0, true);
-        MagicManager.spawnParticles(level, ParticleHelper.ENDER_SPARKS, entity.getX(), entity.getY() + 1, entity.getZ(), 80, .25, .25, .25, 0.7f + radius * .1f, false);
-        CameraShakeManager.addCameraShake(new CameraShakeData(level, 30, entity.position(), radius * 2));
-
-        Vec3 start = entity.getBoundingBox().getCenter();
-        float damage = getDamage(spellLevel, entity);
-        level.getEntities(entity, entity.getBoundingBox().inflate(radius, radius, radius), (target) -> !DamageSources.isFriendlyFireBetween(target, entity) && Utils.hasLineOfSight(level, entity, target, true)).forEach(target -> {
-            if (target instanceof LivingEntity livingEntity && canHit(entity, target) && livingEntity.distanceToSqr(entity) < radius * radius) {
-                Vec3 dest = livingEntity.getBoundingBox().getCenter();
-                MagicManager.spawnParticles(level, ParticleHelper.UNSTABLE_ENDER, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() / 2, livingEntity.getZ(), 10, livingEntity.getBbWidth() / 3, livingEntity.getBbHeight() / 3, livingEntity.getBbWidth() / 3, 0.1, false);
-                DamageSources.applyDamage(target, damage, getDamageSource(entity));
-            }
-        });
-
-
-        Vec3 dest = null;
         if (teleportData != null) {
-            var potentialTarget = teleportData.getTeleportTargetPosition();
+            Vec3 potentialTarget = teleportData.getTeleportTargetPosition();
             dest = potentialTarget;
         }
 
         if (dest == null) {
-            dest = findTeleportLocation(spellLevel, level, entity);
+            dest = this.findTeleportLocation(spellLevel, level, entity);
+            MagicManager.spawnParticles(level, ParticleHelper.ENDER_SPARKS, entity.getX(), entity.getY() + 1, entity.getZ(), 80, .25, .25, .25, 0.7f + radius * .1f, false);
+            CameraShakeManager.addCameraShake(new CameraShakeData(level, 30, entity.position(), radius * 2));
+
+            float damage = getDamage(spellLevel, entity);
+            var entities = level.getEntities(entity, AABB.ofSize(dest, radius * 2, radius * 4, radius * 2));
+            var damageSource = this.getDamageSource(entity);
+            for (Entity targetEntity : entities) {
+                if (targetEntity.isAlive() && targetEntity.isPickable() && Utils.hasLineOfSight(level, dest.add(0, 1, 0), targetEntity.getBoundingBox().getCenter(), true)) {
+                    DamageSources.applyDamage(targetEntity, getDamage(spellLevel, entity), damageSource);
+                }
+            }
         }
 
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new EnderExplosionParticlePacket(entity.position(), radius));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new EnderExplosionParticlePacket(dest, radius));
 
-        if (entity.isPassenger()) {
-            entity.stopRiding();
-        }
+
         Utils.handleSpellTeleport(this, entity, dest);
+        entity.resetFallDistance();
+        level.playSound(null, dest.x, dest.y, dest.z, this.getCastFinishSound().get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+        playerMagicData.resetAdditionalCastData();
+
         entity.resetFallDistance();
         level.playSound(null, dest.x, dest.y, dest.z, getCastFinishSound().get(), SoundSource.NEUTRAL, 1f, 1f);
 
-        playerMagicData.resetAdditionalCastData();
-
-        super.onCast(level, spellLevel, entity, castSource, playerMagicData);
+        super.onCast(level, spellLevel, entity, castSource, playerMagicData);;
     }
 
     private boolean canHit(Entity owner, Entity target) {

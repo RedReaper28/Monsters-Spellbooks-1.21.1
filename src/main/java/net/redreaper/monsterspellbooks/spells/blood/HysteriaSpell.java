@@ -7,17 +7,21 @@ import io.redspace.ironsspellbooks.api.spells.*;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
+import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.effect.BloodLustMobEffect;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
+import net.redreaper.monsterspellbooks.init.ModSounds;
 
 import java.util.List;
+import java.util.Optional;
 
 public class HysteriaSpell extends AbstractSpell {
     private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "hysteria");
@@ -58,6 +62,8 @@ public class HysteriaSpell extends AbstractSpell {
     public ResourceLocation getSpellResource() {
         return spellId;
     }
+
+    @Override public Optional<SoundEvent> getCastFinishSound() {return Optional.of(ModSounds.SPELL_GROWL.get());}
 
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         entity.addEffect(new MobEffectInstance(ModMobEffects.BLOODLUST, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));

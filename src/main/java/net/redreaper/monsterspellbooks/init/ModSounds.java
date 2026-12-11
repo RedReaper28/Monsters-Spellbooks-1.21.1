@@ -19,6 +19,7 @@ public class ModSounds {
     public static final Supplier<SoundEvent>BRIMSTONE_WRATH_FIRE =registerSoundEvent("spell_brimstone_fire");
     public static final Supplier<SoundEvent>ENERGY_FIRE=registerSoundEvent("spell_energy_fire");
     public static final Supplier<SoundEvent>GUARDIAN_LASER=registerSoundEvent("spell_guardian_laser_loop");
+    public static final Supplier<SoundEvent>SPELL_GROWL=registerSoundEvent("spell_growl");
     public static final Supplier<SoundEvent>SPELL_SCREAM=registerSoundEvent("spell_scream");
     public static final Supplier<SoundEvent>SOUL_SCREAM=registerSoundEvent("spell_soul_scream");
     public static final Supplier<SoundEvent>ENDERSENT_SMASH_CAST =registerSoundEvent("spell_endersent_smash_cast");
@@ -58,6 +59,8 @@ public class ModSounds {
     public static final Supplier<SoundEvent>BLASTLING_STEP =registerSoundEvent("blastling_step");
     public static final Supplier<SoundEvent>BLASTLING_HURT =registerSoundEvent("blastling_hurt");
     public static final Supplier<SoundEvent>BLASTLING_DEATH =registerSoundEvent("blastling_death");
+
+    public static final Supplier<SoundEvent>NAMELESS_ONE_DEATH =registerSoundEvent("nameless_one_death");
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSoundEvent(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, name)));

@@ -22,6 +22,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.effect.VoidTouchedEffect;
+import net.redreaper.monsterspellbooks.init.ModMobEffects;
 import net.redreaper.monsterspellbooks.init.ModSounds;
 import org.jetbrains.annotations.Nullable;
 
@@ -98,7 +99,10 @@ public class CorruptedBeaconRaySpell extends AbstractSpell {
             Entity target = ((EntityHitResult) hitResult).getEntity();
             if (target.canBeHitByProjectile()) {
                 if (DamageSources.applyDamage(target, getTickDamage(spellLevel, entity), getDamageSource(entity))) {
-                    VoidTouchedEffect.addVoidStack((LivingEntity) target, entity);
+                    if (target instanceof LivingEntity livingTarget) {
+                        Utils.addEffectStack(livingTarget, ModMobEffects.VOID_TOUCHED, 20, 10 * 20);
+
+                    }
                 }
             }
         }

@@ -117,9 +117,9 @@ public class ModExtendedWeaponTiers implements Tier, IronsWeaponTier {
             new AttributeContainer(ModAtributeRegistry.NECRO_MAGIC_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
             new AttributeContainer(Attributes.WATER_MOVEMENT_EFFICIENCY, .20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 
-    public static ModExtendedWeaponTiers SNOW_BOW = new ModExtendedWeaponTiers(951, -1, -3, 25, BlockTags.INCORRECT_FOR_NETHERITE_TOOL, () -> Ingredient.of(ItemRegistry.ICE_VENOM_VIAL.get()),
-            new AttributeContainer(AttributeRegistry.ICE_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-            new AttributeContainer(ASAttributeRegistry.MAGIC_PROJECTILE_CRIT_DAMAGE, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+    public static ModExtendedWeaponTiers SNOW_BOW = new ModExtendedWeaponTiers(951, .1f, -3, 25, BlockTags.INCORRECT_FOR_NETHERITE_TOOL, () -> Ingredient.of(ItemRegistry.FROZEN_BONE_SHARD.get()),
+            new AttributeContainer(AttributeRegistry.ICE_SPELL_POWER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+            new AttributeContainer(ASAttributeRegistry.MAGIC_PROJECTILE_CRIT_DAMAGE, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 
     public static ModExtendedWeaponTiers RED_SNAKE = new ModExtendedWeaponTiers(951, -1, -3, 25, BlockTags.INCORRECT_FOR_NETHERITE_TOOL, () -> Ingredient.of(ItemRegistry.ICE_VENOM_VIAL.get()),
             new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),

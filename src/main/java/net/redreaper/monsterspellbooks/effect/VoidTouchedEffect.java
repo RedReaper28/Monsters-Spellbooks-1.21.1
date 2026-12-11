@@ -27,25 +27,9 @@ import java.util.WeakHashMap;
 @EventBusSubscriber
 public class VoidTouchedEffect extends MagicMobEffect implements ISyncedMobEffect {
     public static final float DAMAGE_PER_LEVEL = 0.05F;
-    private static final Map<LivingEntity, Entity> EFFECT_CREDIT = new WeakHashMap<>();
 
     public VoidTouchedEffect(MobEffectCategory pCategory, int pColor) {
         super(pCategory, pColor);
-    }
-
-    public static MobEffectInstance addVoidStack(LivingEntity entity, @Nullable Entity afflicter) {
-        MobEffectInstance previous = entity.getEffect(ModMobEffects.VOID_TOUCHED);
-        MobEffectInstance inst;
-        if (previous != null) {
-            inst = new MobEffectInstance(ModMobEffects.VOID_TOUCHED, 7 * 20, previous.getAmplifier() + 1, previous.isAmbient(), previous.isVisible(), previous.showIcon());
-        } else {
-            inst = new MobEffectInstance(ModMobEffects.VOID_TOUCHED, 7 * 20, 0, false, true, true);
-        }
-        if (afflicter != null) {
-            EFFECT_CREDIT.put(entity, afflicter);
-        }
-        entity.addEffect(inst);
-        return inst;
     }
 
     @Override

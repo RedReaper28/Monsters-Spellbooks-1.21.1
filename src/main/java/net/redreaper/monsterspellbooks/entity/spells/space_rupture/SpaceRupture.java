@@ -54,10 +54,7 @@ public class SpaceRupture extends AbstractMagicProjectile implements GeoEntity {
 
     @Override
     public void trailParticles() {
-        Vec3 pos = this.getBoundingBox().getCenter().add(getDeltaMovement());
-        Vec3 random = Utils.getRandomVec3(0.28);
-        pos = pos.add(getDeltaMovement());
-        level().addParticle(ParticleHelper.UNSTABLE_ENDER, pos.x, pos.y, pos.z, random.x, random.y, random.z);
+
     }
 
     @Override

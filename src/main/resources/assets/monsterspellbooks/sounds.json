@@ -12,6 +12,12 @@
     "monsterspellbooks:spell_energy_fire"
   ]
   },
+  "spell_growl": {
+    "subtitles": "sounds.monsterspellbooks.spell_growl",
+    "sounds": [
+      "monsterspellbooks:spell_growl"
+    ]
+  },
   "spell_scream": {
     "subtitles": "sounds.monsterspellbooks.spell_scream",
     "sounds": [
@@ -241,6 +247,12 @@
     "subtitles": "sounds.monsterspellbooks.blastling_death",
     "sounds": [
       "monsterspellbooks:entity/blastling_death"
+    ]
+  },
+  "nameless_one_death": {
+    "subtitles": "sounds.monsterspellbooks.nameless_one_death",
+    "sounds": [
+      "monsterspellbooks:entity/nameless_one_death"
     ]
   }
 }

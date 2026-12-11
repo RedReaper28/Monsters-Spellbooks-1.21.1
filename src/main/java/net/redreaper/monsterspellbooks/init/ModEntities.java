@@ -334,7 +334,7 @@ public class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<BloodThornProjectile>> BLOOD_THORN =
             ENTITIES.register("blood_thorn", () -> EntityType.Builder.<BloodThornProjectile>of(BloodThornProjectile::new, MobCategory.MISC)
-                    .sized(0.50f, 0.50f)
+                    .sized(0.75f, 0.75f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "blood_thorn").toString()));
 
@@ -382,7 +382,7 @@ public class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<SpaceRupture>> SPACE_RUPTURE =
             ENTITIES.register("space_rupture", () -> EntityType.Builder.<SpaceRupture>of(SpaceRupture::new, MobCategory.MISC)
-                    .sized(2f, 2f)
+                    .sized(1f, 1f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "space_rupture").toString()));
 

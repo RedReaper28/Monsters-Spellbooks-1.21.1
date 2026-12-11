@@ -15,6 +15,7 @@ import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.acetheeldritchking.aces_spell_utils.spells.ASSpellAnimations;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
+import net.acetheeldritchking.aces_spell_utils.utils.ImpactFrameHandler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -103,7 +104,7 @@ public class SpaceBreakerSpell extends AbstractSpell {
 
         for (Entity target : entities)
         {
-            if (target instanceof LivingEntity && entity.isAlive() && entity.isPickable() && entity.distanceToSqr(target) < radius * radius && Utils.hasLineOfSight(level, entity.getEyePosition(), target.getBoundingBox().getCenter(), true) && !(target instanceof ItemEntity))
+            if (target instanceof LivingEntity livingTarget && entity.isAlive() && entity.isPickable() && entity.distanceToSqr(target) < radius * radius && Utils.hasLineOfSight(level, entity.getEyePosition(), target.getBoundingBox().getCenter(), true) && !(target instanceof ItemEntity))
             {
                 if (DamageSources.applyDamage(target, getDamage(spellLevel, entity), this.getDamageSource(entity)))
                 {
@@ -122,6 +123,10 @@ public class SpaceBreakerSpell extends AbstractSpell {
                     aoe.setSlownessAmplifier(0);
                     level.addFreshEntity(aoe);
 
+                    triggerImpactFrame(entity);
+                    triggerImpactFrame(livingTarget);
+
+
                     ((LivingEntity) target).addEffect(new MobEffectInstance(ModMobEffects.PARALYSIS,60,1, true, true, true));
                     ((LivingEntity) target).addEffect(new MobEffectInstance(ModMobEffects.STUNNED,60,0, true, true, true));
                     ((LivingEntity) target).addEffect(new MobEffectInstance(MobEffects.BLINDNESS,60,0, true, true, true));
@@ -129,7 +134,7 @@ public class SpaceBreakerSpell extends AbstractSpell {
                     MagicManager.spawnParticles(level, ParticleHelper.UNSTABLE_ENDER, target.getX(), target.getY() + target.getBbHeight() * .5f, target.getZ(), 20, target.getBbWidth() * .5f, target.getBbHeight() * .5f, target.getBbWidth() * .5f, 0.3, false);
 
                     for(Entity targetEntity : entities) {
-                        if (targetEntity.isAlive() && targetEntity.isPickable() && Utils.hasLineOfSight(entity.level(), smiteLocation.add((double)0.0F, (double)1.0F, (double)0.0F), targetEntity.getBoundingBox().getCenter(), true)) {
+                        if (target.isAlive() && target.isPickable() && Utils.hasLineOfSight(entity.level(), hitLocation.add((double)0.0F, (double)1.0F, (double)0.0F), target.getBoundingBox().getCenter(), true)) {
                             this.handleKnockback(entity, (LivingEntity)targetEntity, spellLevel);
                         }
                     }
@@ -138,12 +143,19 @@ public class SpaceBreakerSpell extends AbstractSpell {
         }
         boolean mirrored = playerMagicData.getCastingEquipmentSlot().equals(SpellSelectionManager.OFFHAND);
 
+
         SpaceBreaker swipe = new SpaceBreaker(level, mirrored);
         swipe.moveTo(hitLocation);
         swipe.setYRot(entity.getYRot());
         level.addFreshEntity(swipe);
 
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
+    }
+
+    private void triggerImpactFrame(LivingEntity entity) {
+        if (entity instanceof ServerPlayer serverPlayer) {
+            ImpactFrameHandler.trigger(serverPlayer, 11362559, 1114193, 0.8f, ImpactFrameHandler.DEFAULT_THRESHOLD, 10, 1, 0.1f);
+        }
     }
 
     public void handleKnockback(LivingEntity entity, LivingEntity targetEntity, int spellLevel) {

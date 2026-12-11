@@ -20,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
+import net.redreaper.monsterspellbooks.effect.FrostCoatingMobEffect;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
 
 import java.util.List;
@@ -31,24 +32,24 @@ public class FrostCoatingSpell extends AbstractSpell {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
-                Component.translatable("ui.monsterspellbooks.frost_coating", Utils.stringTruncation(HastenedEffect.getPercentForAmplifier(getAmplifier(spellLevel, caster), caster) * 100, 1)),
+                Component.translatable("ui.monsterspellbooks.frost_coating", Utils.stringTruncation(FrostCoatingMobEffect.getPercentForAmplifier(getAmplifier(spellLevel, caster), caster) * 100, 1)),
                 Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDuration(spellLevel, caster), 1))
         );
     }
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
-            .setMinRarity(SpellRarity.COMMON)
+            .setMinRarity(SpellRarity.EPIC)
             .setSchoolResource(SchoolRegistry.ICE_RESOURCE)
-            .setMaxLevel(8)
-            .setCooldownSeconds(40)
+            .setMaxLevel(4)
+            .setCooldownSeconds(80)
             .build();
 
     public FrostCoatingSpell() {
-        this.manaCostPerLevel = 25;
+        this.manaCostPerLevel = 10;
         this.baseSpellPower = 30;
-        this.spellPowerPerLevel = 8;
+        this.spellPowerPerLevel = 5;
         this.castTime = 0;
-        this.baseManaCost = 100;
+        this.baseManaCost = 50;
     }
 
     @Override

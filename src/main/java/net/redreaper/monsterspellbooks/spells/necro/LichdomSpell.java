@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
+import net.redreaper.monsterspellbooks.init.ModSounds;
 import net.redreaper.monsterspellbooks.init.ModSpellSchools;
 import net.redreaper.monsterspellbooks.init.ModTags;
 import net.redreaper.monsterspellbooks.spells.AbstractTaggedSpell;
@@ -70,7 +71,7 @@ public class LichdomSpell extends AbstractTaggedSpell {
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(SoundEvents.WITHER_SPAWN);
+        return Optional.of(ModSounds.NAMELESS_ONE_DEATH.get());
     }
 
     @Override

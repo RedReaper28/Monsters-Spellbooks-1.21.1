@@ -1,5 +1,6 @@
 package net.redreaper.monsterspellbooks.entity.spells.void_arrows;
 
+import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
@@ -104,7 +105,7 @@ public class VoidArrowProjectile extends AbstractMagicProjectile {
         }
         if (entity instanceof LivingEntity livingEntity) {
             livingEntity.setArrowCount(livingEntity.getArrowCount() + 1);
-            VoidTouchedEffect.addVoidStack(livingEntity, entity);
+            Utils.addEffectStack(livingEntity, ModMobEffects.VOID_TOUCHED, 20, 15 * 20);
         }
     }
 

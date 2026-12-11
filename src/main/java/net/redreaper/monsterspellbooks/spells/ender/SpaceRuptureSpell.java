@@ -6,6 +6,11 @@ import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.*;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import net.acetheeldritchking.aces_spell_utils.utils.RibbonHandler;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.ColorRamp;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.Curve;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.Easing;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.RibbonConfig;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -74,6 +79,12 @@ public class SpaceRuptureSpell extends AbstractSpell {
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         SpaceRupture orb = new SpaceRupture(level, entity);
+        RibbonHandler.attach(orb, new RibbonConfig(
+                new ColorRamp(new int[]{1114193,11362559,15652607}, Easing.LINEAR),
+                new Curve(0.18F, 0.18F, Easing.EASE_OUT_QUAD),
+                new Curve(1.0F, 1.0F, Easing.LINEAR),
+                24,
+                true));
         Vec3 origin = entity.getEyePosition();
         orb.setPos(origin.add(entity.getForward()).subtract(0, orb.getBbHeight() / 2, 0));
         orb.shoot(entity.getLookAngle());

@@ -276,7 +276,7 @@ public class ServerEvents {
                     MagicManager.spawnParticles(target.level(), new BlastwaveParticleOptions(SchoolRegistry.ENDER.get().getTargetingColor(), 1.5f), target.getX(), target.getY() + 0.165F, target.getZ(), 1, 0, 0, 0, 0, true);
                     if (target instanceof LivingEntity livingTarget)
                     {
-                        VoidTouchedEffect.addVoidStack(livingTarget, livingEntity);
+                        Utils.addEffectStack(livingEntity, ModMobEffects.VOID_TOUCHED, 20, 7 * 20);
                     }
 
                     if (livingEntity instanceof Player player)
