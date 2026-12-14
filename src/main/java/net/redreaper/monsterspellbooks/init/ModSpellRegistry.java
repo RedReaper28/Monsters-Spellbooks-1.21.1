@@ -33,16 +33,11 @@ public class ModSpellRegistry {
     }
 
     //BLOOD
-    public static final Supplier<AbstractSpell> ANTICOAGULATION = registerSpell(new AnticoagulationSpell());
     public static final Supplier<AbstractSpell> BLOOD_PIERCE = registerSpell(new BloodPierceSpell());
     public static final Supplier<AbstractSpell> BLOOD_THORN = registerSpell(new BloodThornSpell());
     public static final Supplier<AbstractSpell> HYSTERIA = registerSpell(new HysteriaSpell());
-    public static final Supplier<AbstractSpell> SANGUINITE_EVISCERATION = registerSpell(new SanguiniteEviscerationSpell());
-
     //ENDER
     public static final Supplier<AbstractSpell> CORRUPTED_BEACON_RAY = registerSpell(new CorruptedBeaconRaySpell());
-    public static final Supplier<AbstractSpell> CRUSHING_PRESENCE = registerSpell(new CrushingPresenceSpell());
-    public static final Supplier<AbstractSpell> CRUSH = registerSpell(new CrushSpell());
     public static final Supplier<AbstractSpell> DRAGON_CHARGE = registerSpell(new DragonChargeSpell());
     public static final Supplier<AbstractSpell> ENDERSENT_SMASH = registerSpell(new EndersentSmashSpell());
     public static final Supplier<AbstractSpell> ENDERSENT_FORM = registerSpell(new EndersentFormSpell());
@@ -62,7 +57,6 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> BRIMSTONE_BUZZSAW = registerSpell(new BrimstoneBuzzsawSpell());
     public static final Supplier<AbstractSpell> BRIMSTONE_RAIN = registerSpell(new BrimstoneRainSpell());
     public static final Supplier<AbstractSpell> BRIMSTONE_WRATH = registerSpell(new BrimstoneWrathSpell());
-    public static final Supplier<AbstractSpell> CAUTERIZING_TOUCH = registerSpell(new CauterizingTouchSpell());
     public static final Supplier<AbstractSpell> FRENZIED_BURST = registerSpell(new FrenziedBurstSpell());
     public static final Supplier<AbstractSpell> FRENZIED_STORM = registerSpell(new FrenziedStormSpell());
     public static final Supplier<AbstractSpell> FRENZY_SURGE = registerSpell(new FrenzySurgeSpell());
@@ -130,7 +124,6 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> GRAVEYARD_FISSURE = registerSpell(new GraveyardFissureSpell());
     public static final Supplier<AbstractSpell> LICHDOM = registerSpell(new LichdomSpell());
     public static final Supplier<AbstractSpell> LIFE_DRAIN = registerSpell(new LifeDrainSpell());
-    public static final Supplier<AbstractSpell> PUTRESCENCE_MASS = registerSpell(new PutrescenceMassSpell());
     public static final Supplier<AbstractSpell> RANCORCALL = registerSpell(new RancorCallSpell());
     public static final Supplier<AbstractSpell> SOUL_CASTING_FIELD = registerSpell(new SoulCastingFieldSpell());
     public static final Supplier<AbstractSpell> SOUL_CHAIN = registerSpell(new SoulChainSpell());
@@ -142,7 +135,6 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> SPIRIT_STRIKE = registerSpell(new SpiritStrikeSpell());
     public static final Supplier<AbstractSpell> STRAY_GRASP = registerSpell(new StrayGraspSpell());
     public static final Supplier<AbstractSpell> SUMMON_SOUL_WIZARD = registerSpell(new SummonSoulWizardSpell());
-    public static final Supplier<AbstractSpell> TORMENT_ARROW = registerSpell(new TormentArrowSpell());
     public static final Supplier<AbstractSpell> VILE_SLASH = registerSpell(new VileSlashSpell());
     public static final Supplier<AbstractSpell> SUMMON_WITHER_ARMY = registerSpell(new SummonWitherArmy());
     public static final Supplier<AbstractSpell> WITHER_BOMB = registerSpell(new WitherBombSpell());

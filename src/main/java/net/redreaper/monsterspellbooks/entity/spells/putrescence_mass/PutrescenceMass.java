@@ -66,7 +66,6 @@ public class PutrescenceMass extends AbstractMagicProjectile {
                 if (Utils.hasLineOfSight(level(), hitresult.getLocation(), entity.position().add(0, entity.getEyeHeight() * .5f, 0), true)) {
                     double p = (1 - Math.pow(Math.sqrt(distance) / (explosionRadius), 3));
                     float damage = (float) (this.damage * p);
-                    DamageSources.applyDamage(entity, damage, ModSpellRegistry.PUTRESCENCE_MASS.get().getDamageSource(this, getOwner()));
                 }
             }
         }

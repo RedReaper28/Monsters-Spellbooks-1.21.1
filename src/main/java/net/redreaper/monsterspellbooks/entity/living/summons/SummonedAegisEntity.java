@@ -1,5 +1,7 @@
 package net.redreaper.monsterspellbooks.entity.living.summons;
 
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
+import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.entity.mobs.goals.*;
@@ -19,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.redreaper.monsterspellbooks.entity.living.AegisEntity;
 import net.redreaper.monsterspellbooks.init.ModEntities;
+import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 
 import java.util.UUID;
 
@@ -61,6 +64,11 @@ public class SummonedAegisEntity extends AegisEntity implements IMagicSummon {
     public void die(DamageSource pDamageSource) {
         this.onDeathHelper();
         super.die(pDamageSource);
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity pEntity) {
+        return Utils.doMeleeAttack(this, pEntity, ModSpellRegistry.SUMMON_AEGIS_PATROL.get().getDamageSource(this, getSummoner()));
     }
 
     @Override

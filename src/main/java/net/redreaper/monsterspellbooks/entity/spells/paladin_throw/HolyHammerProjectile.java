@@ -41,6 +41,7 @@ public class HolyHammerProjectile extends AbstractMagicProjectile implements Geo
     public HolyHammerProjectile(Level levelIn, LivingEntity shooter) {
         this(ModEntities.HOLY_HAMMER.get(), levelIn);
         setOwner(shooter);
+        setRicochetLevel(2);
     }
 
     @Override

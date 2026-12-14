@@ -164,9 +164,9 @@ public class ModItems {
             DancerSwordItem::new);
 
     public static final DeferredHolder<Item, Item> PRISMARINE_CLAYMORE = ITEMS.register("prismarine_claymore", () ->
-            new AxeItem(ModToolTiers.PRISMARINE, ItemPropertiesHelper.equipment().rarity(ModRarities.PRISMARINE_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.PRISMARINE_CLAYMORE))));
+            new AxeItem(ModToolTiers.PRISMARINE, new Item.Properties().rarity(ModRarities.PRISMARINE_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.PRISMARINE_CLAYMORE))));
     public static final DeferredItem<AxeItem>PRISMARINE_AXE=ITEMS.register("prismarine_axe", ()->
-            new AxeItem(ModToolTiers.PRISMARINE, ItemPropertiesHelper.equipment().rarity(ModRarities.PRISMARINE_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.PRISMARINE_AXE))));
+            new AxeItem(ModToolTiers.PRISMARINE, new Item.Properties().rarity(ModRarities.PRISMARINE_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.PRISMARINE_AXE))));
 
     public static final DeferredItem<Item>CULTIST_KNIFE=ITEMS.register("cultist_knife",
             CultistKnifeItem::new);
@@ -195,21 +195,21 @@ public class ModItems {
     public static final DeferredItem<HoeItem>ROSE_GOLD_HOE=ITEMS.register("rose_gold_hoe",
             ()->new HoeItem(ModToolTiers.ROSE_GOLD,new Item.Properties().attributes(HoeItem.createAttributes(ModToolTiers.ROSE_GOLD,0,-2))));
     public static final DeferredHolder<Item, Item> ORICHALCUM_DAGGER = ITEMS.register("orichalcum_dagger", () ->
-            new ExtendedSwordItem(ModToolTiers.ORICHALCUM, ItemPropertiesHelper.equipment().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_DAGGER))));
+            new ExtendedSwordItem(ModToolTiers.ORICHALCUM, new Item.Properties().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_DAGGER))));
     public static final DeferredHolder<Item, Item> ORICHALCUM_GREATSWORD = ITEMS.register("orichalcum_greatsword", () ->
-            new ExtendedSwordItem(ModToolTiers.ORICHALCUM, ItemPropertiesHelper.equipment().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_GREATSWORD))));
+            new ExtendedSwordItem(ModToolTiers.ORICHALCUM, new Item.Properties().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_GREATSWORD))));
     public static final DeferredHolder<Item, Item> ORICHALCUM_GREATAXE = ITEMS.register("orichalcum_greataxe", () ->
-            new ExtendedAxeItem(ModToolTiers.ORICHALCUM, ItemPropertiesHelper.equipment().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_GREATAXE))));
+            new ExtendedAxeItem(ModToolTiers.ORICHALCUM, new Item.Properties().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_GREATAXE))));
     public static final DeferredHolder<Item, Item> ORICHALCUM_WARHAMMER = ITEMS.register("orichalcum_warhammer", () ->
-            new ExtendedAxeItem(ModToolTiers.ORICHALCUM, ItemPropertiesHelper.equipment().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_WARHAMMER))));
+            new ExtendedAxeItem(ModToolTiers.ORICHALCUM, new Item.Properties().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_WARHAMMER))));
     public static final DeferredItem<AxeItem>ORICHALCUM_AXE=ITEMS.register("orichalcum_axe", ()->
-            new AxeItem(ModToolTiers.ORICHALCUM, ItemPropertiesHelper.equipment().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_AXE))));
+            new AxeItem(ModToolTiers.ORICHALCUM, new Item.Properties().attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.ORICHALCUM_AXE))));
     public static final DeferredHolder<Item, Item> DWARVEN_GREATAXE = ITEMS.register("dwarven_greataxe", () ->
-            new ExtendedAxeItem(ModToolTiers.DWARVEN_ALLOY, ItemPropertiesHelper.equipment().rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.DWARVEN_GREATAXE))));
+            new ExtendedAxeItem(ModToolTiers.DWARVEN_ALLOY, new Item.Properties().rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.DWARVEN_GREATAXE))));
     public static final DeferredHolder<Item, Item> DWARVEN_WARHAMMER = ITEMS.register("dwarven_warhammer", () ->
-            new ExtendedAxeItem(ModToolTiers.DWARVEN_ALLOY, ItemPropertiesHelper.equipment().rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.DWARVEN_WARHAMMER))));
+            new ExtendedAxeItem(ModToolTiers.DWARVEN_ALLOY, new Item.Properties().rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.DWARVEN_WARHAMMER))));
     public static final DeferredItem<AxeItem>DWARVEN_AXE=ITEMS.register("dwarven_axe", ()->
-            new AxeItem(ModToolTiers.DWARVEN_ALLOY, ItemPropertiesHelper.equipment().rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.DWARVEN_AXE))));
+            new AxeItem(ModToolTiers.DWARVEN_ALLOY, new Item.Properties().rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.DWARVEN_AXE))));
 
     public static final DeferredItem<SwordItem>SANGUINITE_DAGGER=ITEMS.register("sanguinite_dagger",
             SanguniteDaggerItem::new);
@@ -318,124 +318,124 @@ public class ModItems {
             CrossNecklaceItem::new);
 
     public static final DeferredHolder<Item, Item> FIERCE_DEITY_MASK = ITEMS.register("fierce_deity_mask", () ->
-            new FierceDeityMaskItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(Rarity.UNCOMMON).durability(ArmorItem.Type.HELMET.getDurability(30))));
+            new FierceDeityMaskItem(ArmorItem.Type.HELMET, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).durability(ArmorItem.Type.HELMET.getDurability(30))));
     public static final DeferredHolder<Item, Item> MAJORAS_MASK = ITEMS.register("majoras_mask", () ->
-            new MajorasMaskArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(Rarity.UNCOMMON).durability(ArmorItem.Type.HELMET.getDurability(30))));
+            new MajorasMaskArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).durability(ArmorItem.Type.HELMET.getDurability(30))));
     public static final DeferredHolder<Item, Item> WILDFIRE_CROWN = ITEMS.register("wildfire_crown", () ->
-            new WildFireCrownItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).fireResistant().rarity(ASRarities.ARID_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(30))));
+            new WildFireCrownItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).fireResistant().rarity(ASRarities.ARID_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(30))));
     public static final DeferredHolder<Item, Item> FUNGAL_CAP_RED = ITEMS.register("fun_gal_cap_red", () ->
-            new FunGalCapItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ASRarities.VERDANT_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(30))));
+            new FunGalCapItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ASRarities.VERDANT_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(30))));
     public static final DeferredHolder<Item, Item> FUNGAL_CAP_BLUE = ITEMS.register("fun_gal_cap_blue", () ->
-            new FunGalCapBlueItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ASRarities.VERDANT_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(30))));
+            new FunGalCapBlueItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ASRarities.VERDANT_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(30))));
     public static final DeferredHolder<Item, Item> FLESH_MAIDEN = ITEMS.register("flesh_maiden", () ->
-            new FleshMaidenArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ASRarities.ACCURSED_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(30))));
+            new FleshMaidenArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ASRarities.ACCURSED_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(30))));
 
     public static final DeferredHolder<Item, Item> NECROMANCER_HELMET = ITEMS.register("necromancer_helmet", () ->
-            new NecromancerArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(37))));
+            new NecromancerArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(37))));
     public static final DeferredHolder<Item, Item>NECROMANCER_CHESTPLATE = ITEMS.register("necromancer_chestplate", () ->
-            new NecromancerArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(37))));
+            new NecromancerArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(37))));
     public static final DeferredHolder<Item, Item> NECROMANCER_LEGGINGS = ITEMS.register("necromancer_leggings", () ->
-            new NecromancerArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(37))));
+            new NecromancerArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(37))));
     public static final DeferredHolder<Item, Item> NECROMANCER_BOOTS = ITEMS.register("necromancer_boots", () ->
-            new NecromancerArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(37))));
+            new NecromancerArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(37))));
 
     public static final DeferredHolder<Item, Item> ILLAGER_ENCHANTER_HELMET = ITEMS.register("illager_enchanter_helmet", () ->
-            new IllagerEnchanterArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new IllagerEnchanterArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_ENCHANTER_CHESTPLATE = ITEMS.register("illager_enchanter_chestplate", () ->
-            new IllagerEnchanterArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new IllagerEnchanterArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_ENCHANTER_LEGGINGS = ITEMS.register("illager_enchanter_leggings", () ->
-            new IllagerEnchanterArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new IllagerEnchanterArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_ENCHANTER_BOOTS = ITEMS.register("illager_enchanter_boots", () ->
-            new IllagerEnchanterArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new IllagerEnchanterArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final DeferredHolder<Item, Item> ILLAGER_EMBER_ROBE_HELMET = ITEMS.register("illager_ember_robe_helmet", () ->
-            new IllagerEmberRobeArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new IllagerEmberRobeArmorItem(ArmorItem.Type.HELMET, new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_EMBER_ROBE_CHESTPLATE = ITEMS.register("illager_ember_robe_chestplate", () ->
-            new IllagerEmberRobeArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new IllagerEmberRobeArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_EMBER_ROBE_LEGGINGS = ITEMS.register("illager_ember_robe_leggings", () ->
-            new IllagerEmberRobeArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new IllagerEmberRobeArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_EMBER_ROBE_BOOTS = ITEMS.register("illager_ember_robe_boots", () ->
-            new IllagerEmberRobeArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new IllagerEmberRobeArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final DeferredHolder<Item, Item> ILLAGER_ICEOLOGER_HELMET = ITEMS.register("illager_iceologer_helmet", () ->
-            new IllagerIceologerArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new IllagerIceologerArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_ICEOLOGER_CHESTPLATE = ITEMS.register("illager_iceologer_chestplate", () ->
-            new IllagerIceologerArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new IllagerIceologerArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_ICEOLOGER_LEGGINGS = ITEMS.register("illager_iceologer_leggings", () ->
-            new IllagerIceologerArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new IllagerIceologerArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> ILLAGER_ICEOLOGER_BOOTS = ITEMS.register("illager_iceologer_boots", () ->
-            new IllagerIceologerArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new IllagerIceologerArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final DeferredHolder<Item, Item> SANGUINITE_HERO_HOOD = ITEMS.register("sanguinite_hero_hood", () ->
-            new SanguiniteHeroArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new SanguiniteHeroArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> SANGUINITE_HERO_CHESTPLATE = ITEMS.register("sanguinite_hero_chestplate", () ->
-            new SanguiniteHeroArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new SanguiniteHeroArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> SANGUINITE_HERO_LEGGINGS = ITEMS.register("sanguinite_hero_leggings", () ->
-            new SanguiniteHeroArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new SanguiniteHeroArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> SANGUINITE_HERO_BOOTS = ITEMS.register("sanguinite_hero_boots", () ->
-            new SanguiniteHeroArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new SanguiniteHeroArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ModRarities.SANGUINITE_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final DeferredHolder<Item, Item> DWARVEN_ENGINEER_VISOR = ITEMS.register("dwarven_engineer_visor", () ->
-            new DwarvenEngineerArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new DwarvenEngineerArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> DWARVEN_ENGINEER_CHESTPLATE = ITEMS.register("dwarven_engineer_chestplate", () ->
-            new DwarvenEngineerArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new DwarvenEngineerArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> DWARVEN_ENGINEER_LEGGINGS = ITEMS.register("dwarven_engineer_leggings", () ->
-            new DwarvenEngineerArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new DwarvenEngineerArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> DWARVEN_ENGINEER_BOOTS = ITEMS.register("dwarven_engineer_boots", () ->
-            new DwarvenEngineerArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new DwarvenEngineerArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final DeferredHolder<Item, Item> HEROBRINE_CULTIST_HELMET = ITEMS.register("herobrine_cultist_helmet", () ->
-            new HerobrineCultistArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new HerobrineCultistArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> HEROBRINE_CULTIST_CHESTPLATE = ITEMS.register("herobrine_cultist_chestplate", () ->
-            new HerobrineCultistArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new HerobrineCultistArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> HEROBRINE_CULTIST_LEGGINGS = ITEMS.register("herobrine_cultist_leggings", () ->
-            new HerobrineCultistArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new HerobrineCultistArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().stacksTo(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> HEROBRINE_CULTIST_BOOTS = ITEMS.register("herobrine_cultist_boots", () ->
-            new HerobrineCultistArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new HerobrineCultistArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
 
     public static final DeferredHolder<Item, Item> DRAUGR_ELITE_HELMET = ITEMS.register("draugr_elite_helmet", () ->
-            new DraugrEliteArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(45))));
+            new DraugrEliteArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(45))));
     public static final DeferredHolder<Item, Item>DRAUGR_ELITE_CHESTPLATE = ITEMS.register("draugr_elite_chestplate", () ->
-            new DraugrEliteArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(45))));
+            new DraugrEliteArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(45))));
        public static final DeferredHolder<Item, Item> DRAUGR_ELITE_BOOTS = ITEMS.register("draugr_elite_boots", () ->
-            new DraugrEliteArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(45))));
+            new DraugrEliteArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(45))));
 
     public static final DeferredHolder<Item, Item> DEATH_KNIGHT_HELMET = ITEMS.register("death_knight_helmet", () ->
-            new DeathKnightArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(37))));
+            new DeathKnightArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(37))));
     public static final DeferredHolder<Item, Item>DEATH_KNIGHT_CHESTPLATE = ITEMS.register("death_knight_chestplate", () ->
-            new DeathKnightArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(37))));
+            new DeathKnightArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(37))));
     public static final DeferredHolder<Item, Item> DEATH_KNIGHT_LEGGINGS = ITEMS.register("death_knight_leggings", () ->
-            new DeathKnightArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(37))));
+            new DeathKnightArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(37))));
     public static final DeferredHolder<Item, Item> DEATH_KNIGHT_BOOTS = ITEMS.register("death_knight_boots", () ->
-            new DeathKnightArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(37))));
+            new DeathKnightArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(37))));
 
     public static final DeferredHolder<Item, Item> FORGE_MASTERPIECE_HELMET = ITEMS.register("forge_masterpiece_helmet", () ->
-            new ForgeMasterpieceArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new ForgeMasterpieceArmorItem(ArmorItem.Type.HELMET, new Item.Properties().stacksTo(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> FORGE_MASTERPIECE_CHESTPLATE = ITEMS.register("forge_masterpiece_chestplate", () ->
-            new ForgeMasterpieceArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new ForgeMasterpieceArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> FORGE_MASTERPIECE_LEGGINGS = ITEMS.register("forge_masterpiece_leggings", () ->
-            new ForgeMasterpieceArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new ForgeMasterpieceArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> FORGE_MASTERPIECE_BOOTS = ITEMS.register("forge_masterpiece_boots", () ->
-            new ForgeMasterpieceArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new ForgeMasterpieceArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ModRarities.BRIMSTONE_RARITY_PROXY.getValue()).fireResistant().durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final DeferredHolder<Item, Item> STARSCOURGE_HELMET = ITEMS.register("starscourge_helmet", () ->
-            new StarscourgeArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new StarscourgeArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> STARSCOURGE_CHESTPLATE = ITEMS.register("starscourge_chestplate", () ->
-            new StarscourgeArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new StarscourgeArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> STARSCOURGE_LEGGINGS = ITEMS.register("starscourge_leggings", () ->
-            new StarscourgeArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new StarscourgeArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> STARSCOURGE_BOOTS = ITEMS.register("starscourge_boots", () ->
-            new StarscourgeArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new StarscourgeArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final DeferredHolder<Item, Item> UNSTABLE_ROBES_HELMET = ITEMS.register("unstable_robes_helmet", () ->
-            new UnstableRobeArmorItem(ArmorItem.Type.HELMET, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
+            new UnstableRobeArmorItem(ArmorItem.Type.HELMET,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.HELMET.getDurability(48))));
     public static final DeferredHolder<Item, Item> UNSTABLE_ROBES_CHESTPLATE = ITEMS.register("unstable_robes_chestplate", () ->
-            new UnstableRobeArmorItem(ArmorItem.Type.CHESTPLATE, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
+            new UnstableRobeArmorItem(ArmorItem.Type.CHESTPLATE,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.CHESTPLATE.getDurability(48))));
     public static final DeferredHolder<Item, Item> UNSTABLE_ROBES_LEGGINGS = ITEMS.register("unstable_robes_leggings", () ->
-            new UnstableRobeArmorItem(ArmorItem.Type.LEGGINGS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
+            new UnstableRobeArmorItem(ArmorItem.Type.LEGGINGS,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.LEGGINGS.getDurability(48))));
     public static final DeferredHolder<Item, Item> UNSTABLE_ROBES_BOOTS = ITEMS.register("unstable_robes_boots", () ->
-            new UnstableRobeArmorItem(ArmorItem.Type.BOOTS, ItemPropertiesHelper.equipment(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
+            new UnstableRobeArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
     public static final Supplier<DeferredSpawnEggItem> AEGIS_SPAWN_EGG = ITEMS.register("aegis_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.AEGIS, 5526633, 9864548, ItemPropertiesHelper.material().stacksTo(64)));
     public static final Supplier<DeferredSpawnEggItem> DRIPPLER_SPAWN_EGG = ITEMS.register("drippler_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRIPPLER, 5641255, 9386054, ItemPropertiesHelper.material().stacksTo(64)));

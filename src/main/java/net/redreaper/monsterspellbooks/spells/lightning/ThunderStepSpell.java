@@ -5,11 +5,15 @@ import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.*;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
+import io.redspace.ironsspellbooks.api.util.CameraShakeData;
+import io.redspace.ironsspellbooks.api.util.CameraShakeManager;
 import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.capabilities.magic.RecastInstance;
 import io.redspace.ironsspellbooks.entity.spells.ChainLightning;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.spells.ender.TeleportSpell;
+import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -90,36 +94,35 @@ public class ThunderStepSpell extends AbstractSpell {
         if (!playerMagicData.getPlayerRecasts().hasRecastForSpell(this.getSpellId())) {
             playerMagicData.getPlayerRecasts().addRecast(new RecastInstance(this.getSpellId(), spellLevel, this.getRecastCount(spellLevel, entity), 160, castSource, (ICastDataSerializable)null), playerMagicData);
         }
-        var teleportData = (TeleportSpell.TeleportData) playerMagicData.getAdditionalCastData();
-
-        ChainLightning chainLightning = new ChainLightning(level, entity, entity);
-        chainLightning.setDamage(getDamage(spellLevel, entity)*2);
-        chainLightning.range = 5;
-        chainLightning.maxConnections = 5;
-        level.addFreshEntity(chainLightning);
-
+        TeleportSpell.TeleportData teleportData = (TeleportSpell.TeleportData)playerMagicData.getAdditionalCastData();
         Vec3 dest = null;
+
         if (teleportData != null) {
-            var potentialTarget = teleportData.getTeleportTargetPosition();
+            Vec3 potentialTarget = teleportData.getTeleportTargetPosition();
             dest = potentialTarget;
         }
 
         if (dest == null) {
-            dest = findTeleportLocation(spellLevel, level, entity);
+            dest = this.findTeleportLocation(spellLevel, level, entity);
+            MagicManager.spawnParticles(level, ParticleHelper.ELECTRIC_SPARKS, entity.getX(), entity.getY() + 1, entity.getZ(), 80, .25, .25, .25, 0.7f + 4 * .1f, false);
+            CameraShakeManager.addCameraShake(new CameraShakeData(level, 30, entity.position(), 4));
+            ChainLightning chainLightning = new ChainLightning(level, entity, entity);
+            chainLightning.setDamage(getDamage(spellLevel, entity)*2);
+            chainLightning.setPos(dest);
+            chainLightning.range = 5;
+            chainLightning.maxConnections = 5;
+            level.addFreshEntity(chainLightning);
         }
 
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new ThunderStepParticlePacket(entity.position(), dest));
-
-        if (entity.isPassenger()) {
-            entity.stopRiding();
-        }
         Utils.handleSpellTeleport(this, entity, dest);
+        entity.resetFallDistance();
+        level.playSound(null, dest.x, dest.y, dest.z, this.getCastFinishSound().get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+        playerMagicData.resetAdditionalCastData();
+
         entity.resetFallDistance();
         level.playSound(null, dest.x, dest.y, dest.z, getCastFinishSound().get(), SoundSource.NEUTRAL, 1f, 1f);
 
-        playerMagicData.resetAdditionalCastData();
-
-        super.onCast(level, spellLevel, entity, castSource, playerMagicData);
+        super.onCast(level, spellLevel, entity, castSource, playerMagicData);;
     }
 
     private Vec3 findTeleportLocation(int spellLevel, Level level, LivingEntity entity) {

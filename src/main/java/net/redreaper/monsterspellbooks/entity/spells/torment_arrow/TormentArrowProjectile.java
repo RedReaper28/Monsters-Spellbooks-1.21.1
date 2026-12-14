@@ -207,7 +207,6 @@ public class TormentArrowProjectile extends AbstractMagicProjectile {
     protected void onHitEntity(EntityHitResult entityHitResult) {
         Entity entity = entityHitResult.getEntity();
         if (!victims.contains(entity)) {
-            DamageSources.applyDamage(entity, damage, ModSpellRegistry.TORMENT_ARROW.get().getDamageSource(this, getOwner()));
             victims.add(entity);
         }
         if (getPierceLevel() != 0) {

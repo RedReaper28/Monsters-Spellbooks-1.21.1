@@ -134,33 +134,12 @@ public class UnstableTeleportSpell extends AbstractSpell {
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);;
     }
 
-    private boolean canHit(Entity owner, Entity target) {
-        return target != owner && target.isAlive() && target.isPickable() && !target.isSpectator();
-    }
-
     private Vec3 findTeleportLocation(int spellLevel, Level level, LivingEntity entity) {
         return TeleportSpell.findTeleportLocation(level, entity, getDistance(spellLevel, entity));
     }
 
     public float getRadius(int spellLevel, LivingEntity caster) {
         return 8 + spellLevel;
-    }
-
-    public static void particleCloud(Level level, Vec3 pos) {
-        if (level.isClientSide) {
-            double width = 10;
-            float height = 5;
-            for (int i = 0; i < 25; i++) {
-                double x = pos.x + Utils.random.nextDouble() * width * 2 - width;
-                double y = pos.y + height + Utils.random.nextDouble() * height * 1.2 * 2 - height * 1.2;
-                double z = pos.z + Utils.random.nextDouble() * width * 2 - width;
-                double dx = Utils.random.nextDouble() * .1 * (Utils.random.nextBoolean() ? 1 : -1);
-                double dy = Utils.random.nextDouble() * .1 * (Utils.random.nextBoolean() ? 1 : -1);
-                double dz = Utils.random.nextDouble() * .1 * (Utils.random.nextBoolean() ? 1 : -1);
-                level.addParticle(ModParticleHelper.ENDER_SMOKE, true, x, y, z, dx, dy, dz);
-                level.addParticle(ParticleRegistry.UNSTABLE_ENDER_PARTICLE.get(), true, x, y, z, -dx, -dy, -dz);
-            }
-        }
     }
 
     private float getDistance(int spellLevel, LivingEntity sourceEntity) {
