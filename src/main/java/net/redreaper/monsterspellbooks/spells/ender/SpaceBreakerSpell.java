@@ -126,10 +126,9 @@ public class SpaceBreakerSpell extends AbstractSpell {
                     triggerImpactFrame(entity);
                     triggerImpactFrame(livingTarget);
 
-
-                    ((LivingEntity) target).addEffect(new MobEffectInstance(ModMobEffects.PARALYSIS,60,1, true, true, true));
-                    ((LivingEntity) target).addEffect(new MobEffectInstance(ModMobEffects.STUNNED,60,0, true, true, true));
-                    ((LivingEntity) target).addEffect(new MobEffectInstance(MobEffects.BLINDNESS,60,0, true, true, true));
+                    livingTarget.addEffect(new MobEffectInstance(ModMobEffects.PARALYSIS,60,1, true, true, true));
+                    livingTarget.addEffect(new MobEffectInstance(ModMobEffects.STUNNED,60,0, true, true, true));
+                    livingTarget.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,60,0, true, true, true));
                     MagicManager.spawnParticles(level, ModParticleHelper.SPACE_SHARD, target.getX(), target.getY() + target.getBbHeight() * .5f, target.getZ(), 100, target.getBbWidth() * .5f, target.getBbHeight() * .5f, target.getBbWidth() * .5f, 1, false);
                     MagicManager.spawnParticles(level, ParticleHelper.UNSTABLE_ENDER, target.getX(), target.getY() + target.getBbHeight() * .5f, target.getZ(), 20, target.getBbWidth() * .5f, target.getBbHeight() * .5f, target.getBbWidth() * .5f, 0.3, false);
 
@@ -175,8 +174,7 @@ public class SpaceBreakerSpell extends AbstractSpell {
 
     private float getDamage(int spellLevel, LivingEntity caster)
     {
-        float baseDamage = ASUtils.getDamageForAttributes(this, caster, spellLevel, Attributes.ARMOR, 1);
-        return baseDamage;
+        return ASUtils.getDamageForAttributes(this, caster, spellLevel, Attributes.ARMOR, 1);
     }
 
     private String getDamageText(int spellLevel, LivingEntity caster)

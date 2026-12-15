@@ -16,9 +16,13 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.redreaper.monsterspellbooks.init.ModEntities;
 import net.redreaper.monsterspellbooks.init.ModParticleTypes;
+import net.redreaper.monsterspellbooks.init.ModSounds;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
+import net.redreaper.monsterspellbooks.particle.BubbleExplosionParticlePacket;
+import net.redreaper.monsterspellbooks.particle.ElectricExplosionParticlesPacket;
 import net.redreaper.monsterspellbooks.particle.RedstoneZapParticleOptions;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -77,23 +81,25 @@ public class RedstoneMinesProjectile extends AbstractMagicProjectile implements 
     }
 
     public void tick() {
-        super.tick();
-        AABB bb = this.getBoundingBox();
-        if (!this.level().isClientSide && this.tickCount > this.duration) {
-            float explosionRadius = getExplosionRadius();
-            var explosionRadiusSqr = explosionRadius * explosionRadius;
-            var entities = level().getEntities(this, this.getBoundingBox().inflate(explosionRadius));
-            Vec3 losPoint = Utils.raycastForBlock(this.level(), this.position(), this.position().add((double)0.0F, (double)2.0F, (double)0.0F), ClipContext.Fluid.NONE).getLocation();
-
-            for (Entity entity : entities) {
-                double distanceSqr = entity.distanceToSqr(bb.getCenter());
-                if (distanceSqr < explosionRadiusSqr && canHitEntity(entity) && Utils.hasLineOfSight(level(), losPoint, entity.getBoundingBox().getCenter(), true)) {
-                    DamageSources.applyDamage(entity, damage, ModSpellRegistry.REDSTONE_MINES.get().getDamageSource(this, getOwner()));
+        if (tickCount > duration) {
+            if (!this.level().isClientSide) {
+                impactParticles(xOld, yOld, zOld);
+                float explosionRadius = getExplosionRadius();
+                var explosionRadiusSqr = explosionRadius * explosionRadius;
+                var entities = level().getEntities(this, this.getBoundingBox().inflate(explosionRadius));
+                Vec3 losPoint = Utils.raycastForBlock(level(), this.position(), this.position().add(0, 2, 0), ClipContext.Fluid.NONE).getLocation();
+                for (Entity entity : entities) {
+                    double distanceSqr = entity.distanceToSqr(this.position());
+                    if (distanceSqr < explosionRadiusSqr && canHitEntity(entity) && Utils.hasLineOfSight(level(), losPoint, entity.getBoundingBox().getCenter(), true)) {
+                        double p = (1 - distanceSqr / explosionRadiusSqr);
+                        float damage = (float) (this.damage * p);
+                        DamageSources.applyDamage(entity, damage, ModSpellRegistry.REDSTONE_MINES.get().getDamageSource(this, getOwner()));
+                    }
                 }
+                PacketDistributor.sendToPlayersTrackingEntity(this, new ElectricExplosionParticlesPacket(this.position().subtract(getDeltaMovement().scale(0.5)), getExplosionRadius()));
+                this.level().playSound(null, this.blockPosition(), SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.NEUTRAL, 3.5F, (float)Utils.random.nextIntBetweenInclusive(9, 11) * 0.3F);
+                discard();
             }
-            this.level().playSound(null, this.blockPosition(), SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.NEUTRAL, 3.5F, (float)Utils.random.nextIntBetweenInclusive(9, 11) * 0.3F);
-            MagicManager.spawnParticles(this.level(), ModParticleTypes.REDSTONE_SPARKS_PARTICLE.get(), this.getX(), this.getY() + (double)this.getExplosionRadius(), this.getZ(), 100, (double)1.0F, (double)1.0F, (double)1.0F, (double)0.5F, true);
-            this.discard();
         }
     }
 

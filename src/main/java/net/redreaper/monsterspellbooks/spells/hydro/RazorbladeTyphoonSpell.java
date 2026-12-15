@@ -67,7 +67,7 @@ public class RazorbladeTyphoonSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(ModSounds.BRIMSTONE_BUZZSAW_SHOT.get());
+        return Optional.of(ModSounds.HYDRO_SHOT.get());
     }
 
     @Override

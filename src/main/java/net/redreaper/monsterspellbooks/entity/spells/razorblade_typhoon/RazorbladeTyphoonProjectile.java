@@ -91,7 +91,7 @@ public class RazorbladeTyphoonProjectile extends AbstractMagicProjectile impleme
 
     @Override
     public Optional<Holder<SoundEvent>> getImpactSound() {
-        return Optional.of(ModSounds.BRIMSTONE_BUZZSAW_HIT);
+        return Optional.of(ModSounds.HYDRO_IMPACT);
     }
 
     @Override

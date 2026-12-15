@@ -150,11 +150,35 @@
       "monsterspellbooks:spell_construct_summon"
     ]
   },
+  "spell_hydro_shot": {
+    "subtitles": "sounds.monsterspellbooks.spell_hydro_shot",
+    "sounds": [
+      "monsterspellbooks:spell_hydro_shot"
+    ]
+  },
+  "spell_hydro_explosion": {
+    "subtitles": "sounds.monsterspellbooks.spell_hydro_explosion",
+    "sounds": [
+      "monsterspellbooks:spell_hydro_explosion"
+    ]
+  },
+  "spell_hydro_impact": {
+    "subtitles": "sounds.monsterspellbooks.spell_hydro_impact",
+    "sounds": [
+      "monsterspellbooks:spell_hydro_impact"
+    ]
+  },
 
   "spell_necro_cast": {
   "subtitles": "sounds.monsterspellbooks.spell_necro_cast",
   "sounds": [
     "monsterspellbooks:spell_necro_cast"
+  ]
+  },
+  "spell_hydro_cast": {
+  "subtitles": "sounds.monsterspellbooks.spell_hydro_cast",
+  "sounds": [
+    "monsterspellbooks:spell_hydro_cast"
   ]
   },
 

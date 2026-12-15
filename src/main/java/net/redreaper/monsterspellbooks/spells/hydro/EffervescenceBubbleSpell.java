@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.spells.effervescence_bubble.EffervescenceBubbleProjectile;
+import net.redreaper.monsterspellbooks.init.ModSounds;
 
 import java.util.List;
 import java.util.Optional;
@@ -65,7 +66,7 @@ public class EffervescenceBubbleSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.FIREBALL_START.get());
+        return Optional.of(ModSounds.HYDRO_SHOT.get());
     }
 
     @Override

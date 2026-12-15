@@ -9,10 +9,10 @@ import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 public class BrimstoneFireballRenderer extends FireballRenderer {
     private final static ResourceLocation BASE_TEXTURE = MonstersSpellbooks.id("textures/entity/brimstone_fire_ball/brimstone_slag.png");
     private final static ResourceLocation[] FIRE_TEXTURES = {
+            MonstersSpellbooks.id("textures/entity/brimstone_fire_ball/fire_0.png"),
             MonstersSpellbooks.id("textures/entity/brimstone_fire_ball/fire_1.png"),
             MonstersSpellbooks.id("textures/entity/brimstone_fire_ball/fire_2.png"),
-            MonstersSpellbooks.id("textures/entity/brimstone_fire_ball/fire_3.png"),
-            MonstersSpellbooks.id("textures/entity/brimstone_fire_ball/fire_4.png")
+            MonstersSpellbooks.id("textures/entity/brimstone_fire_ball/fire_3.png")
     };
 
     public BrimstoneFireballRenderer(EntityRendererProvider.Context context, float scale) {

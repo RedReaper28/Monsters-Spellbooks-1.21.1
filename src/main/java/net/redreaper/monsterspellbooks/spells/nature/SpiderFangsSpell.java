@@ -82,24 +82,12 @@ public class SpiderFangsSpell extends AbstractSpell {
             Vec3 look = entity.getLookAngle();
 
             boolean hasIceSpellBook = ASUtils.hasCurio((Player) entity, ItemRegistry.ICE_SPELL_BOOK.get());
-            boolean hasPaleSpellBook = ASUtils.hasCurio((Player) entity, ModItems.DISEASE_ENCYCLOPEDIA.get());
             if (hasIceSpellBook) {
                 int[] angles = new int[]{15,-15};
                 for (int angle : angles) {
                     IceSpiderFangProjectile dagger = new IceSpiderFangProjectile(world, entity);
                     dagger.shoot(entity.getLookAngle());
                     dagger.setDamage(getDamageIce(spellLevel, entity));
-                    dagger.setPos(entity.position().add((double) 0.0F, (double) entity.getEyeHeight() - (double) dagger.getBbHeight() * (double) 0.5F, (double) 0.0F));
-                    Vec3 dir = look.yRot((float) Math.toRadians((double) angle));
-                    dagger.shoot(dir.x, dir.y, dir.z, 1.25F, 0.0F);
-                    world.addFreshEntity(dagger);
-                }
-            } else if (hasPaleSpellBook){
-                int[] angles2 = new int[]{0};
-                for (int angle : angles2) {
-                    ChaurusMandiblesProjectile dagger = new ChaurusMandiblesProjectile(world, entity);
-                    dagger.shoot(entity.getLookAngle());
-                    dagger.setDamage(getDamagePale(spellLevel, entity));
                     dagger.setPos(entity.position().add((double) 0.0F, (double) entity.getEyeHeight() - (double) dagger.getBbHeight() * (double) 0.5F, (double) 0.0F));
                     Vec3 dir = look.yRot((float) Math.toRadians((double) angle));
                     dagger.shoot(dir.x, dir.y, dir.z, 1.25F, 0.0F);

@@ -121,7 +121,6 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> BONE_DAGGER = registerSpell(new BoneDaggerSpell());
     public static final Supplier<AbstractSpell> SUMMON_DEATH_KNIGHT = registerSpell(new SummonDeathKnightSpell());
     public static final Supplier<AbstractSpell> FALL_CURSE = registerSpell(new FallCurseSpell());
-    public static final Supplier<AbstractSpell> GRAVEYARD_FISSURE = registerSpell(new GraveyardFissureSpell());
     public static final Supplier<AbstractSpell> LICHDOM = registerSpell(new LichdomSpell());
     public static final Supplier<AbstractSpell> LIFE_DRAIN = registerSpell(new LifeDrainSpell());
     public static final Supplier<AbstractSpell> RANCORCALL = registerSpell(new RancorCallSpell());

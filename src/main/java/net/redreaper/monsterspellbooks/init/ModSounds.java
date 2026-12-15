@@ -36,29 +36,33 @@ public class ModSounds {
     public static final Supplier<SoundEvent>EVOCATION_BOOST =registerSoundEvent("spell_evocation_boost");
     public static final Supplier<SoundEvent>SPORE_EXPLOSION =registerSoundEvent("spell_spore_explosion");
     public static final Supplier<SoundEvent>CONSTRUCT_SUMMON =registerSoundEvent("spell_construct_summon");
+    public static final Supplier<SoundEvent>HYDRO_SHOT =registerSoundEvent("spell_hydro_shot");
+    public static final Supplier<SoundEvent>HYDRO_EXPLOSION =registerSoundEvent("spell_hydro_explosion");
 
     public static DeferredHolder<SoundEvent,SoundEvent>BRIMSTONE_BUZZSAW_SHOT =registerSoundEvent("spell_brimstone_sawblade_shot");
     public static DeferredHolder<SoundEvent,SoundEvent>BRIMSTONE_BUZZSAW_HIT =registerSoundEvent("spell_brimstone_sawblade_hit");
     public static DeferredHolder<SoundEvent,SoundEvent>VOLT_ARROW_SHOT =registerSoundEvent("spell_volt_arrow_shot");
     public static DeferredHolder<SoundEvent,SoundEvent>VOLT_ARROW_HIT =registerSoundEvent("spell_volt_arrow_hit");
-    public static DeferredHolder<SoundEvent,SoundEvent> NECRO_CAST = registerSoundEvent("spell_necro_cast");
+    public static DeferredHolder<SoundEvent,SoundEvent>HYDRO_IMPACT =registerSoundEvent("spell_hydro_impact");
+    public static DeferredHolder<SoundEvent,SoundEvent>NECRO_CAST = registerSoundEvent("spell_necro_cast");
+    public static DeferredHolder<SoundEvent,SoundEvent>HYDRO_CAST = registerSoundEvent("spell_hydro_cast");
 
-    public static final Supplier<SoundEvent>WHISPERER_AMBIENT =registerSoundEvent("whisperer_ambient");
-    public static final Supplier<SoundEvent>WHISPERER_MELEE_ATTACK =registerSoundEvent("whisperer_melee_attack");
-    public static final Supplier<SoundEvent>WHISPERER_DEATH =registerSoundEvent("whisperer_death");
+    public static DeferredHolder<SoundEvent,SoundEvent>WHISPERER_AMBIENT =registerSoundEvent("whisperer_ambient");
+    public static DeferredHolder<SoundEvent,SoundEvent>WHISPERER_MELEE_ATTACK =registerSoundEvent("whisperer_melee_attack");
+    public static DeferredHolder<SoundEvent,SoundEvent>WHISPERER_DEATH =registerSoundEvent("whisperer_death");
 
-    public static final Supplier<SoundEvent>LEAPLEAF_AMBIENT =registerSoundEvent("leapleaf_ambient");
-    public static final Supplier<SoundEvent>LEAPLEAF_STEP =registerSoundEvent("leapleaf_step");
-    public static final Supplier<SoundEvent>LEAPLEAF_MELEE_ATTACK =registerSoundEvent("leapleaf_melee_attack");
-    public static final Supplier<SoundEvent>LEAPLEAF_LEAP =registerSoundEvent("leapleaf_leap");
-    public static final Supplier<SoundEvent>LEAPLEAF_HURT =registerSoundEvent("leapleaf_hurt");
-    public static final Supplier<SoundEvent>LEAPLEAF_DEATH =registerSoundEvent("leapleaf_death");
+    public static DeferredHolder<SoundEvent,SoundEvent>LEAPLEAF_AMBIENT =registerSoundEvent("leapleaf_ambient");
+    public static DeferredHolder<SoundEvent,SoundEvent>LEAPLEAF_STEP =registerSoundEvent("leapleaf_step");
+    public static DeferredHolder<SoundEvent,SoundEvent>LEAPLEAF_MELEE_ATTACK =registerSoundEvent("leapleaf_melee_attack");
+    public static DeferredHolder<SoundEvent,SoundEvent>LEAPLEAF_LEAP =registerSoundEvent("leapleaf_leap");
+    public static DeferredHolder<SoundEvent,SoundEvent>LEAPLEAF_HURT =registerSoundEvent("leapleaf_hurt");
+    public static DeferredHolder<SoundEvent,SoundEvent>LEAPLEAF_DEATH =registerSoundEvent("leapleaf_death");
 
-    public static final Supplier<SoundEvent>SOUL_WIZARD_HURT =registerSoundEvent("soul_wizard_hurt");
-    public static final Supplier<SoundEvent>BLASTLING_AMBIENT =registerSoundEvent("blastling_ambient");
-    public static final Supplier<SoundEvent>BLASTLING_STEP =registerSoundEvent("blastling_step");
-    public static final Supplier<SoundEvent>BLASTLING_HURT =registerSoundEvent("blastling_hurt");
-    public static final Supplier<SoundEvent>BLASTLING_DEATH =registerSoundEvent("blastling_death");
+    public static DeferredHolder<SoundEvent,SoundEvent>SOUL_WIZARD_HURT =registerSoundEvent("soul_wizard_hurt");
+    public static DeferredHolder<SoundEvent,SoundEvent>BLASTLING_AMBIENT =registerSoundEvent("blastling_ambient");
+    public static DeferredHolder<SoundEvent,SoundEvent>BLASTLING_STEP =registerSoundEvent("blastling_step");
+    public static DeferredHolder<SoundEvent,SoundEvent>BLASTLING_HURT =registerSoundEvent("blastling_hurt");
+    public static DeferredHolder<SoundEvent,SoundEvent>BLASTLING_DEATH =registerSoundEvent("blastling_death");
 
     public static final Supplier<SoundEvent>NAMELESS_ONE_DEATH =registerSoundEvent("nameless_one_death");
 

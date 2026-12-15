@@ -1,5 +1,6 @@
 package net.redreaper.monsterspellbooks.entity.spells.graveyard_fissure;
 
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.entity.spells.AoeEntity;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
@@ -58,7 +59,7 @@ public class GraveyardHand extends AoeEntity implements GeoEntity {
 
     @Override
     public void applyEffect(LivingEntity target) {
-            if (DamageSources.applyDamage(target, getDamage(), ModSpellRegistry.GRAVEYARD_FISSURE.get().getDamageSource(this, getOwner())) && getOwner() instanceof LivingEntity livingOwner) {
+            if (DamageSources.applyDamage(target, getDamage(), SpellRegistry.FANG_STRIKE_SPELL.get().getDamageSource(this, getOwner())) && getOwner() instanceof LivingEntity livingOwner) {
                 target.hurtMarked = true;
                 if (target.isDeadOrDying()) {
                     var oldVigor = livingOwner.getEffect(ModMobEffects.MANA_REGEN);

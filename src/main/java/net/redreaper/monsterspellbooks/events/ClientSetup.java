@@ -71,7 +71,6 @@ import net.redreaper.monsterspellbooks.entity.spells.blood_thorn.BloodThornRende
 import net.redreaper.monsterspellbooks.entity.spells.bone_dagger.BoneDaggerRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.brimstone_buzzsaw.BrimstoneBuzzsawRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.brimstone_rain.BrimstoneFireballRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.cauterizing_touch.CauterizingTouchRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.divine_intervention.DivineSwordRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.dragon_charge.DragonChargeRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.effervescence_bubble.EffervescenceBubbleRenderer;
@@ -140,7 +139,6 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.BLOOD_PIERCE_VISUAL_ENTITY.get(), BloodPierceRenderer::new);
         event.registerEntityRenderer(ModEntities.VITAL_BLAST_VISUAL_ENTITY.get(), VitalBlastRenderer::new);
         event.registerEntityRenderer(ModEntities.PALE_THORN_VISUAL_ENTITY.get(), PaleThornRenderer::new);
-        event.registerEntityRenderer(ModEntities.CAUTERIZING_TOUCH.get(), CauterizingTouchRenderer::new);
         event.registerEntityRenderer(ModEntities.BRIMSTONE_BUZZSAW_PROJECTILE.get(), BrimstoneBuzzsawRenderer::new);
         event.registerEntityRenderer(ModEntities.FRENZIED_BURST_VISUAL_ENTITY.get(), FrenziedBurstRenderer::new);
         event.registerEntityRenderer(ModEntities.SNOW_CLOUD.get(), NoopRenderer::new);

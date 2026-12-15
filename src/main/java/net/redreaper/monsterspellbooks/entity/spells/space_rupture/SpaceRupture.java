@@ -4,20 +4,21 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
+import io.redspace.ironsspellbooks.entity.spells.EarthquakeAoe;
+import io.redspace.ironsspellbooks.particle.ZapParticleOption;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.minecraft.core.Holder;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.init.ModEntities;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
@@ -27,21 +28,18 @@ import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.util.HashMap;
 import java.util.Optional;
-import java.util.UUID;
 
 public class SpaceRupture extends AbstractMagicProjectile implements GeoEntity {
     private final AnimatableInstanceCache cache;
     private final RawAnimation idle;
 
+
     public static final int lifetime = 200;
     int bounces;
-    HashMap<UUID, Integer> victims;
 
     public SpaceRupture(EntityType<? extends Projectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
-        this.victims = new HashMap<>();
         this.cache = GeckoLibUtil.createInstanceCache(this);
         this.idle = RawAnimation.begin().thenLoop("idle");
         this.setNoGravity(true);
@@ -50,12 +48,11 @@ public class SpaceRupture extends AbstractMagicProjectile implements GeoEntity {
     public SpaceRupture(Level level, LivingEntity shooter) {
         this(ModEntities.SPACE_RUPTURE.get(), level);
         setOwner(shooter);
+        setRicochetLevel(2);
     }
 
     @Override
-    public void trailParticles() {
-
-    }
+    public void trailParticles() {}
 
     @Override
     public void impactParticles(double x, double y, double z) {
@@ -63,11 +60,6 @@ public class SpaceRupture extends AbstractMagicProjectile implements GeoEntity {
     }
 
     @Override public float getSpeed() {return 2f;}
-
-    @Override
-    protected boolean canHitEntity(Entity pTarget) {
-        return super.canHitEntity(pTarget) && canHitVictim(pTarget);
-    }
 
     @Override
     public void tick() {
@@ -81,36 +73,10 @@ public class SpaceRupture extends AbstractMagicProjectile implements GeoEntity {
     }
 
     @Override
-    public void handleHitDetection() {
-        Vec3 vec3 = this.getDeltaMovement();
-        Vec3 pos = this.position();
-        Vec3 vec32 = pos.add(vec3);
-        HitResult hitresult = level().clip(new ClipContext(pos, vec32, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-        if (hitresult.getType() != HitResult.Type.MISS) {
-            onHit(hitresult);
-        } else {
-            var entities = level().getEntities(this, this.getBoundingBox().inflate(0.25f), this::canHitEntity);
-            for (Entity entity : entities) {
-                onHit(new EntityHitResult(entity, this.getBoundingBox().getCenter().add(entity.getBoundingBox().getCenter()).scale(0.5f)));
-            }
-        }
-    }
-
-    public boolean canHitVictim(Entity entity) {
-        var timestamp = victims.get(entity.getUUID());
-        return timestamp == null || entity.tickCount - timestamp >= 10;
-    }
-
-
-    @Override
-    protected void onHitEntity(EntityHitResult pResult) {
-        super.onHitEntity(pResult);
-        var target = pResult.getEntity();
-        if (target instanceof LivingEntity livingEntity) {
-            DamageSources.ignoreNextKnockback(livingEntity);
-        }
-        DamageSources.applyDamage(target, getDamage(), ModSpellRegistry.SPACE_RUPTURE.get().getDamageSource(this, getOwner()));
-        victims.put(target.getUUID(), target.tickCount);
+    protected void onHitEntity(@NotNull EntityHitResult entityHitResult) {
+        super.onHitEntity(entityHitResult);
+        DamageSources.applyDamage(entityHitResult.getEntity(), damage, ModSpellRegistry.SPACE_RUPTURE.get().getDamageSource(this, getOwner()));
+        consumeEntityImpact(entityHitResult, true);
     }
 
     @Override
@@ -118,10 +84,28 @@ public class SpaceRupture extends AbstractMagicProjectile implements GeoEntity {
         super.onHitBlock(pResult);
         float explosionRadius = getExplosionRadius();
         var entities = level().getEntities(this, this.getBoundingBox().inflate(explosionRadius));
+
+        EarthquakeAoe aoe = new EarthquakeAoe(this.level());
+        aoe.moveTo(pResult.getLocation());
+        aoe.setOwner(this.getOwner());
+        aoe.setCircular();
+        aoe.setRadius(explosionRadius);
+        aoe.setDuration(20);
+        aoe.setDamage(0.0F);
+        aoe.setSlownessAmplifier(0);
+        level().addFreshEntity(aoe);
+
+        Vec3 start = this.getBoundingBox().getCenter();
+        var dummyLightningBolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level());
+        dummyLightningBolt.setDamage(0);
+        dummyLightningBolt.setVisualOnly(true);
+
         for (Entity entity : entities) {
             double distance = entity.distanceToSqr(pResult.getLocation());
             if (distance < explosionRadius * explosionRadius && canHitEntity(entity)) {
                 if (Utils.hasLineOfSight(level(), pResult.getLocation(), entity.position().add(0, entity.getEyeHeight() * .5f, 0), true)) {
+                    Vec3 dest = this.getBoundingBox().getCenter();
+                    ((ServerLevel) level()).sendParticles(new ZapParticleOption(dest), start.x, start.y, start.z, 1, 0, 0, 0, 0);
                     double p = (1 - Math.pow(Math.sqrt(distance) / (explosionRadius), 3));
                     float damage = (float) (this.damage * p);
                     DamageSources.applyDamage(entity, damage, ModSpellRegistry.SPACE_RUPTURE.get().getDamageSource(this, getOwner()));

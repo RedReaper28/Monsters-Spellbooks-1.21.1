@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.living.summons.SummonedPrismarineKeeper;
+import net.redreaper.monsterspellbooks.init.ModSounds;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -67,16 +68,16 @@ public class SummonPrismarineSquadSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.RAISE_DEAD_START.value());
-    }
-
-    public int getSummonCount(int spellLevel, LivingEntity caster) {
-        return spellLevel;
+        return Optional.of(ModSounds.HYDRO_CAST.get());
     }
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.empty();
+        return Optional.of(SoundRegistry.RAISE_DEAD_FINISH.value());
+    }
+
+    public int getSummonCount(int spellLevel, LivingEntity caster) {
+        return spellLevel;
     }
 
     @Override

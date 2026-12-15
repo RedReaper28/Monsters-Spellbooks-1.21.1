@@ -7,8 +7,11 @@ import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.api.util.RaycastBuilder;
 import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.capabilities.magic.RecastInstance;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
+import io.redspace.ironsspellbooks.spells.ender.StarfallSpell;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -33,9 +36,10 @@ public class RedstoneMinesSpell extends AbstractSpell {
 
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
-        return List.of(Component.translatable("ui.irons_spellbooks.ring_count", getRings(spellLevel, caster)),
+        return List.of(Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 1)),
                 Component.translatable("ui.irons_spellbooks.radius", Utils.stringTruncation(getRadius(spellLevel, caster), 1)),
-                Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 1)));
+                Component.translatable("ui.irons_spellbooks.blast_count", this.getRecastCount(spellLevel, caster))
+        );
     }
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
@@ -73,25 +77,29 @@ public class RedstoneMinesSpell extends AbstractSpell {
         return Optional.of(SoundEvents.EVOKER_PREPARE_ATTACK);
     }
 
+    public int getRecastCount(int spellLevel, @Nullable LivingEntity entity) {
+        return 3;
+    }
+
     @Override
     public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        int rings = getRings(spellLevel, entity);
-        int count = 3;
-        Vec3 center = entity.getEyePosition();
-        for (int r = 0; r < rings; r++) {
-            float fangs = count + r * r;
-            for (int i = 0; i < fangs; i++) {
-                Vec3 spawn = center.add(new Vec3(3, 3, 1.5 * (r + 1)).yRot(entity.getYRot() * Mth.DEG_TO_RAD + ((15 / fangs) * i)));
-                spawn = Utils.moveToRelativeGroundLevel(world, spawn, 10);
-                if (!world.getBlockState(BlockPos.containing(spawn).below()).isAir()) {
-                    RedstoneMinesProjectile mine = new RedstoneMinesProjectile(world, entity);
-                    mine.setExplosionRadius(this.getRadius(spellLevel, entity));
-                    mine.setDamage(this.getDamage(spellLevel, entity));
-                    mine.moveTo(spawn.add(0, 0, 0));
-                    mine.setOwner(entity);
-                    world.addFreshEntity(mine);
-                }
-            }
+        var recasts = playerMagicData.getPlayerRecasts();
+        if (!recasts.hasRecastForSpell(getSpellId())) {
+            recasts.addRecast(new RecastInstance(getSpellId(), spellLevel, getRecastCount(spellLevel, entity), 120, castSource, null), playerMagicData);
+        }
+        if (!(playerMagicData.getAdditionalCastData() instanceof StarfallSpell.StarfallCastData)) {
+            Vec3 targetArea = Utils.moveToRelativeGroundLevel(world, RaycastBuilder.begin(world, entity)
+                    .range(40)
+                    .checkForBlocks(true)
+                    .build()
+                    .getLocation(), 12);
+            RedstoneMinesProjectile mine = new RedstoneMinesProjectile(world, entity);
+            mine.setExplosionRadius(this.getRadius(spellLevel, entity));
+            mine.setDamage(this.getDamage(spellLevel, entity));
+            mine.moveTo(targetArea.add(0, 1.5, 0));
+            mine.setOwner(entity);
+            world.addFreshEntity(mine);
+            playerMagicData.setAdditionalCastData(new StarfallSpell.StarfallCastData(targetArea));
         }
         super.onCast(world, spellLevel, entity, castSource, playerMagicData);
     }

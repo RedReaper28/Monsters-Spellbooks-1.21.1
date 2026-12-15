@@ -11,7 +11,7 @@ import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 
 import java.util.function.Supplier;
 
-public class ModBlocks {
+public class    ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(MonstersSpellbooks.MOD_ID);
 
     public static final DeferredBlock<Block>ROSE_GOLD_BLOCK=registerBlock("rose_gold_block",

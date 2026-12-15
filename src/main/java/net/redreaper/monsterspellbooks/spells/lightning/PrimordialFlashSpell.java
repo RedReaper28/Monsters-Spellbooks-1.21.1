@@ -13,10 +13,12 @@ import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.acetheeldritchking.aces_spell_utils.spells.ASSpellAnimations;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
+import net.acetheeldritchking.aces_spell_utils.utils.ImpactFrameHandler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +43,8 @@ public class PrimordialFlashSpell extends AbstractSpell {
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
                 Component.translatable("ui.irons_spellbooks.damage", getDamageText(spellLevel, caster)),
-                Component.translatable("ui.irons_spellbooks.blast_count", this.getRecastCount(spellLevel, caster)));
+                Component.translatable("ui.irons_spellbooks.blast_count", this.getRecastCount(spellLevel, caster))
+        );
     }
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
@@ -115,8 +118,13 @@ public class PrimordialFlashSpell extends AbstractSpell {
             {
                 if (DamageSources.applyDamage(target, getDamage(spellLevel, entity), this.getDamageSource(entity)))
                 {
+
+                    triggerImpactFrame(entity);
                     MagicManager.spawnParticles(level, ModParticleHelper.ANCIENT_SPARKS, target.getX(), target.getY() + target.getBbHeight() * .5f, target.getZ(), 50, target.getBbWidth() * .5f, target.getBbHeight() * .5f, target.getBbWidth() * .5f, .03, false);
                     EnchantmentHelper.doPostAttackEffects((ServerLevel) level, target, this.getDamageSource(entity));
+                    if (target instanceof LivingEntity livingTarget) {
+                        triggerImpactFrame(livingTarget);
+                    }
                 }
             }
         }
@@ -125,6 +133,13 @@ public class PrimordialFlashSpell extends AbstractSpell {
 
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
     }
+
+    private void triggerImpactFrame(LivingEntity entity) {
+        if (entity instanceof ServerPlayer serverPlayer) {
+            ImpactFrameHandler.trigger(serverPlayer, 15914496, 5192704, 0.8f, ImpactFrameHandler.DEFAULT_THRESHOLD, 10, 1, 0.1f);
+        }
+    }
+
 
     private float getDamage(int spellLevel, LivingEntity caster)
     {

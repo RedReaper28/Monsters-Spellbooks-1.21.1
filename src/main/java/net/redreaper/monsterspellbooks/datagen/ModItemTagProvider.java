@@ -57,12 +57,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
         ;
 
         tag(ItemTags.PICKAXES)
-                .add(ModItems.WHITE_GOLD_PICKAXE.get())
                 .add(ModItems.ROSE_GOLD_PICKAXE.get())
         ;
         tag(ItemTags.AXES)
                 .add(ModItems.GREAT_AXEBLADE.get())
-                .add(ModItems.WHITE_GOLD_AXE.get())
                 .add(ModItems.ROSE_GOLD_AXE.get())
                 .add(ModItems.ORICHALCUM_GREATAXE.get())
                 .add(ModItems.ORICHALCUM_AXE.get())
@@ -74,11 +72,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.GORE_CHILD.get())
         ;
         tag(ItemTags.SHOVELS)
-                .add(ModItems.WHITE_GOLD_SHOVEL.get())
                 .add(ModItems.ROSE_GOLD_SHOVEL.get())
         ;
         tag(ItemTags.HOES)
-                .add(ModItems.WHITE_GOLD_HOE.get())
                 .add(ModItems.ROSE_GOLD_HOE.get())
         ;
 

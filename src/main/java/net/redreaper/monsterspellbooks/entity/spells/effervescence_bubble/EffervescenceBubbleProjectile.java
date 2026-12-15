@@ -1,16 +1,12 @@
 package net.redreaper.monsterspellbooks.entity.spells.effervescence_bubble;
 
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
-import io.redspace.ironsspellbooks.registries.EntityRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -18,15 +14,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.redreaper.monsterspellbooks.init.ModEntities;
-import net.redreaper.monsterspellbooks.init.ModParticleTypes;
+import net.redreaper.monsterspellbooks.init.ModSounds;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import net.redreaper.monsterspellbooks.particle.BubbleExplosionParticlePacket;
-import net.redreaper.monsterspellbooks.particle.EnderExplosionParticlePacket;
 import net.redreaper.monsterspellbooks.particle.ModParticleHelper;
 
 import java.util.Optional;
@@ -68,7 +62,7 @@ public class EffervescenceBubbleProjectile extends AbstractMagicProjectile {
 
     @Override
     public float getSpeed() {
-        return 0.2f;
+        return 0.5f;
     }
 
     @Override
@@ -105,30 +99,32 @@ public class EffervescenceBubbleProjectile extends AbstractMagicProjectile {
                 }
             }
             PacketDistributor.sendToPlayersTrackingEntity(this, new BubbleExplosionParticlePacket(hitResult.getLocation().subtract(getDeltaMovement().scale(0.5)), getExplosionRadius()));
-            playSound(SoundEvents.DRAGON_FIREBALL_EXPLODE, 4.0F, (1.0F + (this.level().random.nextFloat() - this.level().random.nextFloat()) * 0.2F) * 0.7F);
+            playSound(ModSounds.HYDRO_EXPLOSION.get(), 4.0F, (1.0F + (this.level().random.nextFloat() - this.level().random.nextFloat()) * 0.2F) * 0.7F);
             this.discardHelper(hitResult);
         }
     }
 
     public void tick() {
-        super.tick();
-        AABB bb = this.getBoundingBox();
-        if (!this.level().isClientSide && this.tickCount > this.duration) {
-            float explosionRadius = getExplosionRadius();
-            var explosionRadiusSqr = explosionRadius * explosionRadius;
-            var entities = level().getEntities(this, this.getBoundingBox().inflate(explosionRadius));
-            Vec3 losPoint = Utils.raycastForBlock(this.level(), this.position(), this.position().add((double)0.0F, (double)2.0F, (double)0.0F), ClipContext.Fluid.NONE).getLocation();
-            for (Entity entity : entities) {
-                double distanceSqr = entity.distanceToSqr(bb.getCenter());
-                if (distanceSqr < explosionRadiusSqr && canHitEntity(entity) && Utils.hasLineOfSight(level(), losPoint, entity.getBoundingBox().getCenter(), true)) {
-                    double p = (1 - distanceSqr / explosionRadiusSqr);
-                    float damage = (float) (this.damage * p);
-                    DamageSources.applyDamage(entity, damage, ModSpellRegistry.EFFERVESCENCE_BUBBLE.get().getDamageSource(this, getOwner()));
+            if (tickCount > duration) {
+                if (!this.level().isClientSide) {
+                    impactParticles(xOld, yOld, zOld);
+                    float explosionRadius = getExplosionRadius();
+                    var explosionRadiusSqr = explosionRadius * explosionRadius;
+                    var entities = level().getEntities(this, this.getBoundingBox().inflate(explosionRadius));
+                    Vec3 losPoint = Utils.raycastForBlock(level(), this.position(), this.position().add(0, 2, 0), ClipContext.Fluid.NONE).getLocation();
+                    for (Entity entity : entities) {
+                        double distanceSqr = entity.distanceToSqr(this.position());
+                        if (distanceSqr < explosionRadiusSqr && canHitEntity(entity) && Utils.hasLineOfSight(level(), losPoint, entity.getBoundingBox().getCenter(), true)) {
+                            double p = (1 - distanceSqr / explosionRadiusSqr);
+                            float damage = (float) (this.damage * p);
+                            DamageSources.applyDamage(entity, damage, ModSpellRegistry.EFFERVESCENCE_BUBBLE.get().getDamageSource(this, getOwner()));
+                        }
+                    }
+                    PacketDistributor.sendToPlayersTrackingEntity(this, new BubbleExplosionParticlePacket(this.position().subtract(getDeltaMovement().scale(0.5)), getExplosionRadius()));
+                    playSound(ModSounds.HYDRO_EXPLOSION.get(), 4.0F, (1.0F + (this.level().random.nextFloat() - this.level().random.nextFloat()) * 0.2F) * 0.7F);
+                    discard();
                 }
             }
-            PacketDistributor.sendToPlayersTrackingEntity(this, new BubbleExplosionParticlePacket(this.position().subtract(getDeltaMovement().scale(0.5)), getExplosionRadius()));
-            this.level().playSound(null, this.blockPosition(), SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.NEUTRAL, 3.5F, (float)Utils.random.nextIntBetweenInclusive(9, 11) * 0.3F);
-            this.discard();
-        }
     }
+
 }

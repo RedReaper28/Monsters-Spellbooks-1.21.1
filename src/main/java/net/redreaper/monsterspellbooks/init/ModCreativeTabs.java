@@ -34,10 +34,7 @@ public class ModCreativeTabs {
                         output.accept(ModItems.PRISMARINE_AXE.get());
                         output.accept(ModItems.CULTIST_KNIFE.get());
                         output.accept(ModItems.ETERNAL_KNIFE.get());
-                        output.accept(ModItems.WHITE_GOLD_PICKAXE.get());
-                        output.accept(ModItems.WHITE_GOLD_AXE.get());
-                        output.accept(ModItems.WHITE_GOLD_SHOVEL.get());
-                        output.accept(ModItems.WHITE_GOLD_HOE.get());
+
                         output.accept(ModItems.ROSE_GOLD_PICKAXE.get());
                         output.accept(ModItems.ROSE_GOLD_AXE.get());
                         output.accept(ModItems.ROSE_GOLD_SHOVEL.get());
@@ -171,8 +168,6 @@ public class ModCreativeTabs {
                         output.accept(ModItems.DWARVEN_ALLOY_SCRAP);
                         output.accept(ModItems.DWARVEN_ALLOY_INGOT);
                         output.accept(ModItems.DWARVEN_ALLOY_NUGGET);
-                        output.accept(ModItems.WHITE_GOLD_INGOT);
-                        output.accept(ModItems.WHITE_GOLD_NUGGET);
                         output.accept(ModItems.RAW_SCORCHED_METAL);
                         output.accept(ModItems.SCORCHED_METAL_INGOT);
                         output.accept(ModItems.SCORCHED_METAL_NUGGET);

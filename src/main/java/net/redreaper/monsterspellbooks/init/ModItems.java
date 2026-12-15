@@ -77,10 +77,6 @@ public class ModItems {
             ()->new Item(new Item.Properties()));
     public static final DeferredItem<Item>DWARVEN_ALLOY_NUGGET= ITEMS.register("dwarven_alloy_nugget",
             ()->new Item(new Item.Properties()));
-    public static final DeferredItem<Item>WHITE_GOLD_INGOT= ITEMS.register("white_gold_ingot",
-            ()->new Item(new Item.Properties()));
-    public static final DeferredItem<Item>WHITE_GOLD_NUGGET= ITEMS.register("white_gold_nugget",
-            ()->new Item(new Item.Properties()));
     public static final DeferredItem<Item>RAW_SCORCHED_METAL= ITEMS.register("raw_scorched_metal",
             ()->new Item(new Item.Properties().fireResistant()));
     public static final DeferredItem<Item>SCORCHED_METAL_INGOT= ITEMS.register("scorched_metal_ingot",
@@ -178,15 +174,7 @@ public class ModItems {
     public static final DeferredItem<Item>DWARVEN_SHIELD=ITEMS.register("dwarven_shield",
             DwarvenRiotShieldItem::new);
 
-    public static final DeferredItem<PickaxeItem>WHITE_GOLD_PICKAXE=ITEMS.register("white_gold_pickaxe",
-            ()->new PickaxeItem(ModToolTiers.WHITE_GOLD,new Item.Properties().attributes(PickaxeItem.createAttributes(ModToolTiers.WHITE_GOLD,2,-2))));
-    public static final DeferredItem<AxeItem>WHITE_GOLD_AXE=ITEMS.register("white_gold_axe",
-            ()->new AxeItem(ModToolTiers.WHITE_GOLD,new Item.Properties().attributes(AxeItem.createAttributes(ModToolTiers.WHITE_GOLD,4,-2.5f))));
-    public static final DeferredItem<ShovelItem>WHITE_GOLD_SHOVEL=ITEMS.register("white_gold_shovel",
-            ()->new ShovelItem(ModToolTiers.WHITE_GOLD,new Item.Properties().attributes(ShovelItem.createAttributes(ModToolTiers.WHITE_GOLD,0,-2))));
-    public static final DeferredItem<HoeItem>WHITE_GOLD_HOE=ITEMS.register("white_gold_hoe",
-            ()->new HoeItem(ModToolTiers.WHITE_GOLD,new Item.Properties().attributes(HoeItem.createAttributes(ModToolTiers.WHITE_GOLD,0,-2))));
-    public static final DeferredItem<PickaxeItem>ROSE_GOLD_PICKAXE=ITEMS.register("rose_gold_pickaxe",
+       public static final DeferredItem<PickaxeItem>ROSE_GOLD_PICKAXE=ITEMS.register("rose_gold_pickaxe",
             ()->new PickaxeItem(ModToolTiers.ROSE_GOLD,new Item.Properties().attributes(PickaxeItem.createAttributes(ModToolTiers.ROSE_GOLD,4,-2))));
     public static final DeferredItem<AxeItem>ROSE_GOLD_AXE=ITEMS.register("rose_gold_axe",
             ()->new AxeItem(ModToolTiers.ROSE_GOLD,new Item.Properties().attributes(AxeItem.createAttributes(ModToolTiers.ROSE_GOLD,8,-3))));
