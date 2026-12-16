@@ -19,10 +19,10 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
 public class IllagerEnchanterArmorItem extends ModImbuableExtendedGeoArmorItem {
     public IllagerEnchanterArmorItem(Type slot, Properties settings) {
         super(ModExtendedArmorMaterials.ENCHANTER, slot, settings,
+                new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),
                 new AttributeContainer(AttributeRegistry.HOLY_SPELL_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(AttributeRegistry.EVOCATION_SPELL_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(IronsLibRegistries.AttributeRegistry.EXPERIENCE_GAINED,0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE)
+                new AttributeContainer(IronsLibRegistries.AttributeRegistry.EXPERIENCE_GAINED,0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
         );
     }
 

@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
+import net.redreaper.monsterspellbooks.item.extended.magic_bow.ExtendedBowItem;
 import net.redreaper.monsterspellbooks.item.extended.magic_bow.ImbueableBowItem;
 import org.jetbrains.annotations.NotNull;
 
@@ -24,7 +25,7 @@ public class RedSnakeBowItem extends ImbueableBowItem {
                         .durability(451)
                         .rarity(ASRarities.ARID_RARITY_PROXY.getValue())
                         .fireResistant()
-                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.RED_SNAKE)
+                        .attributes(ExtendedBowItem.createAttributes(ModExtendedWeaponTiers.RED_SNAKE)
                         )
         );
     }

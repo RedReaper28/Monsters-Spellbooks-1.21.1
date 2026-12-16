@@ -7,6 +7,8 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.phys.Vec3;
+import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
+import net.redreaper.monsterspellbooks.item.extended.magic_bow.ExtendedBowItem;
 import net.redreaper.monsterspellbooks.item.extended.magic_shield.ExtendedShieldItem;
 
 public class MithrilShieldItem extends ExtendedShieldItem {
@@ -14,9 +16,10 @@ public class MithrilShieldItem extends ExtendedShieldItem {
         super(
                 new Properties()
                         .stacksTo(1)
-                        .fireResistant()
                         .durability(1541)
                         .rarity(Rarity.RARE)
+                        .fireResistant()
+                        .attributes(ExtendedShieldItem.createAttributes(ModExtendedWeaponTiers.MITHRIL_SHIELD))
         );
     }
 

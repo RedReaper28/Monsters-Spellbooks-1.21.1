@@ -36,6 +36,7 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> BLOOD_PIERCE = registerSpell(new BloodPierceSpell());
     public static final Supplier<AbstractSpell> BLOOD_THORN = registerSpell(new BloodThornSpell());
     public static final Supplier<AbstractSpell> HYSTERIA = registerSpell(new HysteriaSpell());
+
     //ENDER
     public static final Supplier<AbstractSpell> CORRUPTED_BEACON_RAY = registerSpell(new CorruptedBeaconRaySpell());
     public static final Supplier<AbstractSpell> DRAGON_CHARGE = registerSpell(new DragonChargeSpell());

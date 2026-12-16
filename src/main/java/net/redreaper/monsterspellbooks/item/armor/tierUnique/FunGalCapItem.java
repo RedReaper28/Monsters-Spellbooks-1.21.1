@@ -36,8 +36,8 @@ public class FunGalCapItem extends PresetImbueArmorItem implements IPresetSpellC
     public FunGalCapItem(ArmorItem.Type slot, Properties settings) {
         super(ModExtendedArmorMaterials.FUNGAL_CAP, slot, settings, SpellDataRegistryHolder.of(
                 new SpellDataRegistryHolder(SpellRegistry.BLIGHT_SPELL, 9)),
-                new AttributeContainer(AttributeRegistry.NATURE_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE)
+                new AttributeContainer(AttributeRegistry.MAX_MANA, 150, AttributeModifier.Operation.ADD_VALUE),
+                new AttributeContainer(AttributeRegistry.NATURE_SPELL_POWER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
         );
     }
 

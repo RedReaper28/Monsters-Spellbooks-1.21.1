@@ -11,8 +11,6 @@ import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import java.util.function.Supplier;
 
 public class ModSounds {
-
-
     public static final DeferredRegister<SoundEvent>SOUND_EVENTS=
             DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, MonstersSpellbooks.MOD_ID);
 
@@ -24,7 +22,6 @@ public class ModSounds {
     public static final Supplier<SoundEvent>SOUL_SCREAM=registerSoundEvent("spell_soul_scream");
     public static final Supplier<SoundEvent>ENDERSENT_SMASH_CAST =registerSoundEvent("spell_endersent_smash_cast");
     public static final Supplier<SoundEvent>GRAVITY_WAVE =registerSoundEvent("spell_gravity_wave");
-    public static final Supplier<SoundEvent>GRAVEYARD_FISSURE =registerSoundEvent("spell_graveyard_fissure");
     public static final Supplier<SoundEvent>SOUL_WIZARD_SUMMON =registerSoundEvent("spell_soul_wizard_summon");
     public static final Supplier<SoundEvent>WHISPERER_SUMMON_START =registerSoundEvent("spell_whisperer_summon_start");
     public static final Supplier<SoundEvent>ENDER_COMET_CAST =registerSoundEvent("spell_ender_comet_cast");
@@ -36,16 +33,18 @@ public class ModSounds {
     public static final Supplier<SoundEvent>EVOCATION_BOOST =registerSoundEvent("spell_evocation_boost");
     public static final Supplier<SoundEvent>SPORE_EXPLOSION =registerSoundEvent("spell_spore_explosion");
     public static final Supplier<SoundEvent>CONSTRUCT_SUMMON =registerSoundEvent("spell_construct_summon");
-    public static final Supplier<SoundEvent>HYDRO_SHOT =registerSoundEvent("spell_hydro_shot");
-    public static final Supplier<SoundEvent>HYDRO_EXPLOSION =registerSoundEvent("spell_hydro_explosion");
+    public static DeferredHolder<SoundEvent,SoundEvent>SOUL_CASTING_FIELD =registerSoundEvent("spell_soul_casting_field");
 
     public static DeferredHolder<SoundEvent,SoundEvent>BRIMSTONE_BUZZSAW_SHOT =registerSoundEvent("spell_brimstone_sawblade_shot");
     public static DeferredHolder<SoundEvent,SoundEvent>BRIMSTONE_BUZZSAW_HIT =registerSoundEvent("spell_brimstone_sawblade_hit");
     public static DeferredHolder<SoundEvent,SoundEvent>VOLT_ARROW_SHOT =registerSoundEvent("spell_volt_arrow_shot");
     public static DeferredHolder<SoundEvent,SoundEvent>VOLT_ARROW_HIT =registerSoundEvent("spell_volt_arrow_hit");
-    public static DeferredHolder<SoundEvent,SoundEvent>HYDRO_IMPACT =registerSoundEvent("spell_hydro_impact");
     public static DeferredHolder<SoundEvent,SoundEvent>NECRO_CAST = registerSoundEvent("spell_necro_cast");
+    public static DeferredHolder<SoundEvent,SoundEvent>NECRO_IMPACT = registerSoundEvent("spell_necro_impact");
     public static DeferredHolder<SoundEvent,SoundEvent>HYDRO_CAST = registerSoundEvent("spell_hydro_cast");
+    public static DeferredHolder<SoundEvent,SoundEvent>HYDRO_SHOT =registerSoundEvent("spell_hydro_shot");
+    public static DeferredHolder<SoundEvent,SoundEvent>HYDRO_IMPACT =registerSoundEvent("spell_hydro_impact");
+    public static DeferredHolder<SoundEvent,SoundEvent>HYDRO_EXPLOSION =registerSoundEvent("spell_hydro_explosion");
 
     public static DeferredHolder<SoundEvent,SoundEvent>WHISPERER_AMBIENT =registerSoundEvent("whisperer_ambient");
     public static DeferredHolder<SoundEvent,SoundEvent>WHISPERER_MELEE_ATTACK =registerSoundEvent("whisperer_melee_attack");

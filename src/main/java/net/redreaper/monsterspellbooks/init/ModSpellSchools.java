@@ -42,15 +42,4 @@ public class ModSpellSchools  {
                     ModSounds.NECRO_CAST,
                     ModDamageTypes.NECRO_MAGIC
             ));
-
-    public static final Supplier<SchoolType> AERO = registerSchool(new SchoolType
-            (
-                    AERO_RESOURCE,
-                    io.redspace.ironsspellbooks.util.ModTags.EVOCATION_FOCUS,
-                    Component.translatable("school.monsterspellbooks.aero").withStyle(Style.EMPTY.withColor(11904458)),
-                    AttributeRegistry.EVOCATION_SPELL_POWER,
-                    AttributeRegistry.EVOCATION_MAGIC_RESIST,
-                    SoundRegistry.GUST_CAST,
-                    ISSDamageTypes.EVOCATION_MAGIC
-            ));
 }

@@ -20,10 +20,10 @@ public class DwarvenEngineerArmorItem extends ImbuableExtendedGeoArmorItem {
 
     public DwarvenEngineerArmorItem(Type slot, Properties settings) {
         super(ModExtendedArmorMaterials.DWARVEN_ENGINEER, slot, settings,
+                new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),
                 new AttributeContainer(AttributeRegistry.LIGHTNING_SPELL_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(ASAttributeRegistry.TECHNOMANCY_MAGIC_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, 0.05F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE)
+                new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, 0.05F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
         );
     }
 

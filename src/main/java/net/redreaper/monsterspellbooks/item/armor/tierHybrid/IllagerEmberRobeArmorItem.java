@@ -15,10 +15,10 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
 public class IllagerEmberRobeArmorItem extends ImbuableExtendedGeoArmorItem {
     public IllagerEmberRobeArmorItem(Type slot, Properties settings) {
         super(ModExtendedArmorMaterials.ENCHANTER, slot, settings,
+                new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),
                 new AttributeContainer(AttributeRegistry.EVOCATION_SPELL_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(ASAttributeRegistry.MAGIC_DAMAGE_CRIT_CHANCE,0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE)
+                new AttributeContainer(ASAttributeRegistry.MAGIC_DAMAGE_CRIT_CHANCE,0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
         );
     }
 

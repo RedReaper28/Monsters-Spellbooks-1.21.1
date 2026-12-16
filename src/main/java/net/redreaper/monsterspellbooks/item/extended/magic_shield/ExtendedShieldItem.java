@@ -18,18 +18,18 @@ public class ExtendedShieldItem extends ShieldItem {
     {
         var builder = ItemAttributeModifiers.builder()
                 .add(
-                        Attributes.ARMOR_TOUGHNESS,
+                        Attributes.ARMOR,
                         new AttributeModifier(BASE_ATTACK_DAMAGE_ID, pTier.getAttackDamageBonus(), AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.OFFHAND
                 )
                 .add(
-                        Attributes.ARMOR,
+                        Attributes.ARMOR_TOUGHNESS,
                         new AttributeModifier(BASE_ATTACK_SPEED_ID, pTier.getSpeed(), AttributeModifier.Operation.ADD_VALUE),
                         EquipmentSlotGroup.OFFHAND
                 );
         for (AttributeContainer holder : pTier.getAdditionalAttributes())
         {
-            builder.add(holder.attribute(), holder.createModifier(EquipmentSlot.MAINHAND.getName()), EquipmentSlotGroup.OFFHAND);
+            builder.add(holder.attribute(), holder.createModifier(EquipmentSlot.OFFHAND.getName()), EquipmentSlotGroup.OFFHAND);
         }
         return builder.build();
     }

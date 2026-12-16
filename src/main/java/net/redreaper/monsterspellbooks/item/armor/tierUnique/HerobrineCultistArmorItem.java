@@ -21,11 +21,10 @@ public class HerobrineCultistArmorItem extends ImbuableExtendedGeoArmorItem {
     public HerobrineCultistArmorItem(ArmorItem.Type slot, Properties settings) {
         super(ArmorMaterialRegistry.SCHOOL, slot, settings,
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 100, AttributeModifier.Operation.ADD_VALUE),
-                new AttributeContainer(ModAtributeRegistry.NECRO_MAGIC_POWER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(ASAttributeRegistry.RITUAL_MAGIC_POWER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.BLOOD_SPELL_POWER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.SPELL_POWER, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+                new AttributeContainer(ModAtributeRegistry.NECRO_MAGIC_POWER, 0.025, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                new AttributeContainer(ASAttributeRegistry.RITUAL_MAGIC_POWER, 0.025, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, 0.025, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                new AttributeContainer(AttributeRegistry.BLOOD_SPELL_POWER, 0.025, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
     }
 
     private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(

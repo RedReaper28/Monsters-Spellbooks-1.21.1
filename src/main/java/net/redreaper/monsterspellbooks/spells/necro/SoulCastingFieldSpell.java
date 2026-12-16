@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.spells.soul_casting_field.SoulCastingFieldAOE;
+import net.redreaper.monsterspellbooks.init.ModSounds;
 import net.redreaper.monsterspellbooks.init.ModSpellSchools;
 import org.joml.Vector3f;
 
@@ -63,8 +64,8 @@ public class SoulCastingFieldSpell extends AbstractSpell {
     }
 
     @Override
-    public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of(SoundRegistry.CLOUD_OF_REGEN_LOOP.get());
+    public Optional<SoundEvent> getCastFinishSound() {
+        return Optional.of(ModSounds.SOUL_CASTING_FIELD.get());
     }
 
     @Override

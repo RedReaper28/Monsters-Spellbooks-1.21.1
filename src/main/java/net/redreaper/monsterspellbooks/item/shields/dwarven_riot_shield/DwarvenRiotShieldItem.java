@@ -22,6 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.redreaper.monsterspellbooks.entity.spells.redstone_mines.RedstoneExplosionEntity;
 import net.redreaper.monsterspellbooks.init.ModDispatcher;
+import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
 import net.redreaper.monsterspellbooks.init.ModItems;
 import net.redreaper.monsterspellbooks.item.extended.magic_shield.ExtendedShieldItem;
 import net.redreaper.monsterspellbooks.utils.ModRarities;
@@ -38,10 +39,11 @@ public class DwarvenRiotShieldItem extends ExtendedShieldItem {
         super(
                 new Properties()
                         .stacksTo(1)
-                        .fireResistant()
                         .durability(1541)
                         .rarity(ModRarities.DWARVEN_RARITY_PROXY.getValue())
-                        );
+                        .fireResistant()
+                        .attributes(ExtendedShieldItem.createAttributes(ModExtendedWeaponTiers.DWARVEN_SHIELD))
+        );
     }
 
     public UseAnim getUseAnimation(ItemStack p_77661_1_) {

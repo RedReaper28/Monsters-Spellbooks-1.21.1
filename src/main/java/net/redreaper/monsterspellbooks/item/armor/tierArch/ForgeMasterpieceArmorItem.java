@@ -46,8 +46,9 @@ public class ForgeMasterpieceArmorItem extends ImbuableExtendedGeoArmorItem impl
     public ForgeMasterpieceArmorItem(Type slot, Properties settings) {
         super(ModExtendedArmorMaterials.FORGE_MASTERPIECE_ARMOR, slot, settings,
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),
-                new AttributeContainer(ASAttributeRegistry.MAGIC_DAMAGE_CRIT_CHANCE, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, 0.20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+                new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, 0.20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                new AttributeContainer(ASAttributeRegistry.MAGIC_DAMAGE_CRIT_CHANCE, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+    );
     }
 
     @Override

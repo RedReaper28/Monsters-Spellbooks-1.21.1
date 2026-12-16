@@ -150,6 +150,12 @@
       "monsterspellbooks:spell_construct_summon"
     ]
   },
+  "spell_soul_casting_field": {
+    "subtitles": "sounds.monsterspellbooks.spell_soul_casting_field",
+    "sounds": [
+      "monsterspellbooks:spell_soul_casting_field"
+    ]
+  },
   "spell_hydro_shot": {
     "subtitles": "sounds.monsterspellbooks.spell_hydro_shot",
     "sounds": [
@@ -173,6 +179,12 @@
   "subtitles": "sounds.monsterspellbooks.spell_necro_cast",
   "sounds": [
     "monsterspellbooks:spell_necro_cast"
+  ]
+  },
+  "spell_necro_impact": {
+  "subtitles": "sounds.monsterspellbooks.spell_necro_impact",
+  "sounds": [
+    "monsterspellbooks:spell_necro_impact"
   ]
   },
   "spell_hydro_cast": {
