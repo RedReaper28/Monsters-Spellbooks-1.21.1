@@ -80,6 +80,8 @@ import net.redreaper.monsterspellbooks.entity.spells.steam_stream.SteamStreamPro
 import net.redreaper.monsterspellbooks.entity.spells.stray_grasp.StrayGraspProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.thunderstorm_wave.AncientLightningStrike;
 import net.redreaper.monsterspellbooks.entity.spells.vile_slash.VileSlashProjectileNew;
+import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleChainEntity;
+import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleHookEntity;
 import net.redreaper.monsterspellbooks.entity.spells.vitaL_blast.VitalBlastVisualEntity;
 import net.redreaper.monsterspellbooks.entity.spells.void_arrows.VoidArrowProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.voltaic_multishot.VoltArrowProjectile;
@@ -96,6 +98,19 @@ import static net.minecraft.core.registries.Registries.ENTITY_TYPE;
 public class ModEntities {
     private static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ENTITY_TYPE, MonstersSpellbooks.MOD_ID);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VisceralGrappleChainEntity>> VISCERAL_GRAPPLE_CHAIN =
+            ENTITIES.register("visceral_grapple_chain", () -> EntityType.Builder.<VisceralGrappleChainEntity>of(VisceralGrappleChainEntity::new, MobCategory.MISC)
+                    .sized(0.5f, 0.5f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "visceral_grapple_chain").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VisceralGrappleHookEntity>> VISCERAL_CHAIN_HOOK =
+            ENTITIES.register("visceral_chain_hook", () -> EntityType.Builder.<VisceralGrappleHookEntity>of(VisceralGrappleHookEntity::new, MobCategory.MISC)
+                    .sized(1f, 1f)
+                    .clientTrackingRange(64)
+                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "visceral_chain_hook").toString()));
+
 
     public static final DeferredHolder<EntityType<?>, EntityType<DivineSwordProjectile>> DIVINE_SWORD =
             ENTITIES.register("divine_sword", () -> EntityType.Builder.<DivineSwordProjectile>of(DivineSwordProjectile::new, MobCategory.MISC)
@@ -461,7 +476,7 @@ public class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<HallowSlashProjectile>>HALLOW_SLASH_PROJECTILE =
             ENTITIES.register("hallow_slash", () -> EntityType.Builder.<HallowSlashProjectile>of(HallowSlashProjectile::new, MobCategory.MISC)
-                    .sized(2.5f, 1f)
+                    .sized(2.5f, .5f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "hallow_slash").toString()));
 

@@ -81,7 +81,7 @@ public class SpaceRuptureSpell extends AbstractSpell {
         SpaceRupture orb = new SpaceRupture(level, entity);
         RibbonHandler.attach(orb, new RibbonConfig(
                 new ColorRamp(new int[]{1114193,11362559,15652607}, Easing.LINEAR),
-                new Curve(0.18F, 0.18F, Easing.EASE_OUT_QUAD),
+                new Curve(.98F, .98F, Easing.EASE_OUT_QUAD),
                 new Curve(1.0F, 1.0F, Easing.LINEAR),
                 24,
                 true));

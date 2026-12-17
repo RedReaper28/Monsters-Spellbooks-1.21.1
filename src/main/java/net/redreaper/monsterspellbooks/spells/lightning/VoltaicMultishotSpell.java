@@ -127,9 +127,4 @@ public class VoltaicMultishotSpell extends AbstractSpell {
     public AnimationHolder getCastStartAnimation() {
         return SpellAnimations.BOW_CHARGE_ANIMATION;
     }
-
-    @Override
-    public AnimationHolder getCastFinishAnimation() {
-        return SpellAnimations.ONE_HANDED_HORIZONTAL_SWING_ANIMATION;
-    }
 }

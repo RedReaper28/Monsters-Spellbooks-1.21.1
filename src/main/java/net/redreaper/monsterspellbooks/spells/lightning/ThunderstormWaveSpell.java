@@ -44,7 +44,7 @@ public class ThunderstormWaveSpell extends AbstractSpell {
 
     public ThunderstormWaveSpell() {
         this.manaCostPerLevel = 5;
-        this.baseSpellPower = 8;
+        this.baseSpellPower = 4;
         this.spellPowerPerLevel = 1;
         this.castTime = 0;
         this.baseManaCost = 45;
@@ -101,7 +101,7 @@ public class ThunderstormWaveSpell extends AbstractSpell {
     }
 
     private float getDamage(int spellLevel, LivingEntity entity) {
-        return getSpellPower(spellLevel, entity);
+        return getSpellPower(spellLevel, entity) * 0.5f;
     }
 
     @Override

@@ -70,7 +70,6 @@ public class ElthorBeamEntity extends AoeEntity implements AntiMagicSusceptible 
 
     @Override
     public void applyEffect(LivingEntity target) {
-        DamageSources.applyDamage(target, getDamage(), ModSpellRegistry.RAIJIN_JUDGEMENT.get().getDamageSource(this, getOwner()));
     }
 
     @Override

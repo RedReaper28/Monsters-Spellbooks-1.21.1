@@ -8,6 +8,11 @@ import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import net.acetheeldritchking.aces_spell_utils.spells.ASSpellAnimations;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
+import net.acetheeldritchking.aces_spell_utils.utils.RibbonHandler;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.ColorRamp;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.Curve;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.Easing;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.RibbonConfig;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -60,6 +65,12 @@ public class HallowSlashSpell extends AbstractSpell {
     @Override
     public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         HallowSlashProjectile slash = new HallowSlashProjectile(world, entity);
+        RibbonHandler.attach(slash, new RibbonConfig(
+                new ColorRamp(new int[]{12812571,15046689,16383902}, Easing.LINEAR),
+                new Curve(.98F, .98F, Easing.EASE_OUT_QUAD),
+                new Curve(1000.0F, 1000.0F, Easing.LINEAR),
+                24,
+                true));
         slash.setPos(entity.getEyePosition());
         slash.shoot(entity.getLookAngle());
         slash.setDamage(getSpellPower(spellLevel, entity));

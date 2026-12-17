@@ -68,8 +68,6 @@ public class OverheatSpell extends AbstractSpell {
     public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         entity.addEffect(new MobEffectInstance(ModMobEffects.OVERHEAT, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));
 
-        entity.addEffect(new MobEffectInstance(MobEffectRegistry.REND, getDurationTicks(spellLevel, entity), getRendAmplifier(spellLevel, entity)));
-
         MagicManager.spawnParticles(level, ParticleHelper.FIRE, entity.getX(), entity.getY() + 1, entity.getZ(), 50, 0.2, 0.2, 0.2, 0.1, false);
         MagicManager.spawnParticles(level, new SwirlingParticleOptions(ParticleHelper.FIERY_SMOKE, new Vec3(0, 1, 0), new Vec3(1, 0, 0),
                 new Vec3(0.75, 0.75, 12), new Vec3(0.025, 0.025, -.05)), entity.getX(), entity.getY() + 1, entity.getZ(), 35, 0, 0.5, 0, 0.01, false);

@@ -36,6 +36,7 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> BLOOD_PIERCE = registerSpell(new BloodPierceSpell());
     public static final Supplier<AbstractSpell> BLOOD_THORN = registerSpell(new BloodThornSpell());
     public static final Supplier<AbstractSpell> HYSTERIA = registerSpell(new HysteriaSpell());
+    public static final Supplier<AbstractSpell> VISCERAL_GRAPPLE = registerSpell(new VisceralGrappleSpell());
 
     //ENDER
     public static final Supplier<AbstractSpell> CORRUPTED_BEACON_RAY = registerSpell(new CorruptedBeaconRaySpell());
@@ -101,7 +102,6 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> REDSTONE_CHAIN = registerSpell(new RedstoneChainSpell());
     public static final Supplier<AbstractSpell> REDSTONE_LASERS = registerSpell(new RedstoneLasersSpell());
     public static final Supplier<AbstractSpell> RAIGO = registerSpell(new RaigoSpell());
-    public static final Supplier<AbstractSpell> STATIC_CLEAVE = registerSpell(new StaticCleaveSpell());
     public static final Supplier<AbstractSpell> THUNDER_STEP = registerSpell(new ThunderStepSpell());
     public static final Supplier<AbstractSpell> THUNDERSTORM_WAVE = registerSpell(new ThunderstormWaveSpell());
     public static final Supplier<AbstractSpell> VOLTAIC_MULTISHOT = registerSpell(new VoltaicMultishotSpell());
@@ -129,7 +129,6 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> SOUL_CHAIN = registerSpell(new SoulChainSpell());
     public static final Supplier<AbstractSpell> SOUL_FIREBOLT = registerSpell(new SoulFireBoltSpell());
     public static final Supplier<AbstractSpell> SOUL_FIRE_TELEPORT = registerSpell(new SoulFireTeleportSpell());
-    public static final Supplier<AbstractSpell> SOUL_FORM = registerSpell(new SoulFormSpell());
     public static final Supplier<AbstractSpell> SOUL_SCORCH = registerSpell(new SoulScorchSpell());
     public static final Supplier<AbstractSpell> SPECTRAL_BLAST = registerSpell(new SpectralBlastSpell());
     public static final Supplier<AbstractSpell> SPIRIT_STRIKE = registerSpell(new SpiritStrikeSpell());

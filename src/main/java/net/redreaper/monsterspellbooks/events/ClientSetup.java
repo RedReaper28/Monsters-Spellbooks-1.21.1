@@ -113,6 +113,8 @@ import net.redreaper.monsterspellbooks.entity.spells.static_cleave.StaticCleaveR
 import net.redreaper.monsterspellbooks.entity.spells.stray_grasp.StrayGraspRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.torment_arrow.TormentArrowRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.vile_slash.VileSlashRenderer;
+import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleChainRenderer;
+import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralHookRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.vitaL_blast.VitalBlastRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.void_arrows.VoidArrowRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.voltaic_multishot.VoltArrowRenderer;
@@ -206,6 +208,9 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.OBSIDIAN_ARROW_VOLLEY_ENTITY.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.LEAF_CRYSTAL.get(), LeafCrystalRenderer::new);
         event.registerEntityRenderer(ModEntities.FROSTED_SNOWBOLT.get(), FrostedSnowboltRenderer::new);
+
+        event.registerEntityRenderer(ModEntities.VISCERAL_GRAPPLE_CHAIN.get(), VisceralGrappleChainRenderer::new);
+        event.registerEntityRenderer(ModEntities.VISCERAL_CHAIN_HOOK.get(), VisceralHookRenderer::new);
 
         event.registerEntityRenderer(ModEntities.VILE_SKELETON.get(), VileSkeletonRenderer::new);
         event.registerEntityRenderer(ModEntities.DWARVEN_SPHERE.get(), DwarvenSphereRenderer::new);

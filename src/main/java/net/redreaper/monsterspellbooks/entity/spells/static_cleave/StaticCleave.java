@@ -130,8 +130,6 @@ public class StaticCleave extends AbstractMagicProjectile implements AntiMagicSu
     @Override
     protected void onHitEntity(EntityHitResult pResult) {
         super.onHitEntity(pResult);
-        DamageSources.applyDamage(pResult.getEntity(), getDamage(),
-                ModSpellRegistry.STATIC_CLEAVE.get().getDamageSource(this, getOwner()));
         if (pResult.getEntity() instanceof LivingEntity livingTarget)
         {
             livingTarget.addEffect(new MobEffectInstance(ModMobEffects.PARALYSIS, 100, 3));
