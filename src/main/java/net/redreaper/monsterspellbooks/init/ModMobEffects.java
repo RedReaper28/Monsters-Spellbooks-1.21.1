@@ -109,15 +109,17 @@ public class ModMobEffects {
             .addAttributeModifier(Attributes.ATTACK_SPEED, MonstersSpellbooks.id("mobeffect_spirit_frostbite"), SpiritFrostbiteMobEffect.ATTACK_SLOWNESS_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(AttributeRegistry.MANA_REGEN, MonstersSpellbooks.id("mobeffect_spirit_frostbite"), SpiritFrostbiteMobEffect.MANA_SLOWNESS_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
-    public static final DeferredHolder<MobEffect, MobEffect> ENDERSENT_STRENGTH = MOB_EFFECT_DEFERRED_REGISTER.register("endersent_strength", () -> new EndersentStrengthMobEffect(MobEffectCategory.BENEFICIAL, 3311322)
-            .addAttributeModifier(Attributes.ATTACK_DAMAGE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.ATTACK_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(Attributes.ATTACK_SPEED, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.ATTACK_SPEED_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(Attributes.ATTACK_KNOCKBACK, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.ATTACK_KNOCKBACK_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE)
-            .addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.KNOCKBACK_RESISTANCE_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE)
-            .addAttributeModifier(Attributes.SCALE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.SCALE_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE)
-            .addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.BLOCK_RANGE_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(Attributes.ENTITY_INTERACTION_RANGE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.ENTITY_RANGE_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(Attributes.STEP_HEIGHT, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentStrengthMobEffect.STEP_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE));
+    public static final DeferredHolder<MobEffect, MobEffect> ENDERSENT_STRENGTH = MOB_EFFECT_DEFERRED_REGISTER.register("endersent_strength", () -> new EndersentAspectMobEffect(MobEffectCategory.BENEFICIAL, 3311322)
+            .addAttributeModifier(Attributes.ATTACK_DAMAGE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.ATTACK_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.ATTACK_SPEED, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.ATTACK_SPEED_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.ATTACK_KNOCKBACK, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.ATTACK_KNOCKBACK_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.KNOCKBACK_RESISTANCE_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(Attributes.SCALE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.SCALE_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.BLOCK_RANGE_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.ENTITY_INTERACTION_RANGE, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.ENTITY_RANGE_PER_LEVEL, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.STEP_HEIGHT, MonstersSpellbooks.id("mobeffect_endersent_strength"), EndersentAspectMobEffect.STEP_PER_LEVEL, AttributeModifier.Operation.ADD_VALUE));
+
+
 
     public static void register(IEventBus eventBus) {
         MOB_EFFECT_DEFERRED_REGISTER.register(eventBus);

@@ -55,7 +55,7 @@ public class VisceralGrappleSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(SoundRegistry.SHADOW_SLASH.get());
+        return Optional.of(SoundRegistry.BLOOD_EXPLOSION.get());
     }
 
     @Override

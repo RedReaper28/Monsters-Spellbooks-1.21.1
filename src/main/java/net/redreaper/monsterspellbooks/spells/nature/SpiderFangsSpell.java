@@ -20,9 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.CaveSpiderFangProjectile;
-import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.ChaurusMandiblesProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.IceSpiderFangProjectile;
-import net.redreaper.monsterspellbooks.init.ModItems;
 
 import java.util.List;
 import java.util.Optional;

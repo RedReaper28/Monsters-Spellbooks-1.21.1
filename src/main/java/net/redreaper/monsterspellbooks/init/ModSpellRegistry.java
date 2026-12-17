@@ -95,7 +95,6 @@ public class ModSpellRegistry {
     //LIGHTING
     public static final Supplier<AbstractSpell> PRIMORDIAL_FLASH = registerSpell(new PrimordialFlashSpell());
     public static final Supplier<AbstractSpell> DISCHARGE = registerSpell(new DischargeSpell());
-    public static final Supplier<AbstractSpell> RAIJIN_JUDGEMENT = registerSpell(new RaijinJudgementSpell());
     public static final Supplier<AbstractSpell> REDSTONE_BOLT = registerSpell(new RedstoneBoltSpell());
     public static final Supplier<AbstractSpell> REDSTONE_MINES = registerSpell(new RedstoneMinesSpell());
     public static final Supplier<AbstractSpell> GUARDIANS_NEUTRALIZER = registerSpell(new GuardiansNeutralizerSpell());

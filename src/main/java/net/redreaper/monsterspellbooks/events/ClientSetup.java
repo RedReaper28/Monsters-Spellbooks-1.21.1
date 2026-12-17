@@ -74,7 +74,6 @@ import net.redreaper.monsterspellbooks.entity.spells.brimstone_rain.BrimstoneFir
 import net.redreaper.monsterspellbooks.entity.spells.divine_intervention.DivineSwordRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.dragon_charge.DragonChargeRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.effervescence_bubble.EffervescenceBubbleRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.rajins_judment.ElthorBeamRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.forceful_wind.ForcefulWindRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.frenzied_burst.FrenziedBurstRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.frenzied_storm.FrenzyFireBallRenderer;
@@ -94,27 +93,22 @@ import net.redreaper.monsterspellbooks.entity.spells.paladin_throw.HolyHammerRen
 import net.redreaper.monsterspellbooks.entity.spells.pale_thorn.PaleThornRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.redstone_lasers.PlasmaBoltRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.poison_quill.PoisonQuillRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.putrescence_mass.PutrescenceMassRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.raigo.RaigoRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.rancorcall.RancorSkullRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.razorblade_typhoon.RazorbladeTyphoonRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.redstone_mines.RedstoneMinesRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.sangunite_eviceration.SanguiniteEviscerationRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.soul_casting_field.SoulCastingFieldRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.soul_firebolt.SoulFireBoltRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.space_breaker.SpaceBreakerRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.space_rupture.SpaceRuptureRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.spectral_blast.SpectralBlastRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.CaveSpiderFangRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.ChaurusMandiblesRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.IceSpiderFangRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.spinblade.DwarvenSpinbladeRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.static_cleave.StaticCleaveRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.stray_grasp.StrayGraspRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.torment_arrow.TormentArrowRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.vile_slash.VileSlashRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleChainRenderer;
-import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralHookRenderer;
+import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleHookRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.vitaL_blast.VitalBlastRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.void_arrows.VoidArrowRenderer;
 import net.redreaper.monsterspellbooks.entity.spells.voltaic_multishot.VoltArrowRenderer;
@@ -136,7 +130,6 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerRenderer(EntityRenderersEvent.RegisterRenderers event)
     {
-        event.registerEntityRenderer(ModEntities.SANGUINITE_EVISCERATION.get(), SanguiniteEviscerationRenderer::new);
         event.registerEntityRenderer(ModEntities.SPACE_BREAKER.get(), SpaceBreakerRenderer::new);
         event.registerEntityRenderer(ModEntities.BLOOD_PIERCE_VISUAL_ENTITY.get(), BloodPierceRenderer::new);
         event.registerEntityRenderer(ModEntities.VITAL_BLAST_VISUAL_ENTITY.get(), VitalBlastRenderer::new);
@@ -145,17 +138,13 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.FRENZIED_BURST_VISUAL_ENTITY.get(), FrenziedBurstRenderer::new);
         event.registerEntityRenderer(ModEntities.SNOW_CLOUD.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.POWDER_SNOW_SPLASH.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.PUTRESCENCE_FIELD.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.DISTORTION_FIELD.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.SOUL_FIRE_FIELD.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.STATIC_FIELD.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BRIMSTONE_FIELD.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_SWORD.get(), IceArsenalSwordRenderer::new);
         event.registerEntityRenderer(ModEntities.ANCIENT_FLASH.get(), AncientFlashRenderer::new);
         event.registerEntityRenderer(ModEntities.HALLOW_SLASH_PROJECTILE.get(), HallowSlashRenderer::new);
-        event.registerEntityRenderer(ModEntities.STATIC_CLEAVE.get(), StaticCleaveRenderer::new);
         event.registerEntityRenderer(ModEntities.SOUL_RIVER_PROJECTILE.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.PREDATORY_SCREAM.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BUBBLE_SPRAY_PROJECTILE.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.STEAM_STEAM.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.SPECTRAL_BLAST_VISUAL_ENTITY.get(), SpectralBlastRenderer::new);
@@ -163,7 +152,6 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.WITHER_NOVA_VISUAL_ENTITY.get(), WitherNovaRenderer::new);
         event.registerEntityRenderer(ModEntities.NAPALM_ORB.get(), NapalmOrbRenderer::new);
         event.registerEntityRenderer(ModEntities.REDSTONE_MINES.get(), RedstoneMinesRenderer::new);
-        event.registerEntityRenderer(ModEntities.PUTRESCENCE_MASS.get(), PutrescenceMassRenderer::new);
         event.registerEntityRenderer(ModEntities.BLAST_FUNGUS_PROJECTILE.get(), BlastFungusRenderer::new);
         event.registerEntityRenderer(ModEntities.EFFERVESCENCE_BUBBLE.get(), EffervescenceBubbleRenderer::new);
         event.registerEntityRenderer(ModEntities.SPACE_RUPTURE.get(), SpaceRuptureRenderer::new);
@@ -194,12 +182,9 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.POISON_QUILL.get(), PoisonQuillRenderer::new);
         event.registerEntityRenderer(ModEntities.CAVE_SPIDER_FANG.get(), CaveSpiderFangRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_SPIDER_FANG.get(), IceSpiderFangRenderer::new);
-        event.registerEntityRenderer(ModEntities.CHAURUS_MANDIBLES.get(), ChaurusMandiblesRenderer::new);
         event.registerEntityRenderer(ModEntities.GRAVEYARD_HAND.get(), GraveyardHandRenderer::new);
         event.registerEntityRenderer(ModEntities.SOUL_FIREBOLT_PROJECTILE.get(), SoulFireBoltRenderer::new);
-        event.registerEntityRenderer(ModEntities.ELTHOR_BEAM.get(), ElthorBeamRenderer::new);
         event.registerEntityRenderer(ModEntities.VOLT_ARROW_PROJECTILE.get(), VoltArrowRenderer::new);
-        event.registerEntityRenderer(ModEntities.TORMENT_ARROW_PROJECTILE.get(), TormentArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.DWARVEN_SPINBLADE.get(), DwarvenSpinbladeRenderer::new);
         event.registerEntityRenderer(ModEntities.SMALL_OBSIDIAN_ARROW_PROJECTILE.get(), SmallObsidianArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.VOID_ARROW_PROJECTILE.get(), VoidArrowRenderer::new);
@@ -210,7 +195,7 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.FROSTED_SNOWBOLT.get(), FrostedSnowboltRenderer::new);
 
         event.registerEntityRenderer(ModEntities.VISCERAL_GRAPPLE_CHAIN.get(), VisceralGrappleChainRenderer::new);
-        event.registerEntityRenderer(ModEntities.VISCERAL_CHAIN_HOOK.get(), VisceralHookRenderer::new);
+        event.registerEntityRenderer(ModEntities.VISCERAL_CHAIN_HOOK.get(), VisceralGrappleHookRenderer::new);
 
         event.registerEntityRenderer(ModEntities.VILE_SKELETON.get(), VileSkeletonRenderer::new);
         event.registerEntityRenderer(ModEntities.DWARVEN_SPHERE.get(), DwarvenSphereRenderer::new);

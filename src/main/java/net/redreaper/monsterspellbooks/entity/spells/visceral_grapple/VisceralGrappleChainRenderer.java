@@ -1,21 +1,21 @@
 package net.redreaper.monsterspellbooks.entity.spells.visceral_grapple;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.redspace.ironsspellbooks.IronsSpellbooks;
-import io.redspace.ironsspellbooks.render.RenderHelper;
 import io.redspace.ironsspellbooks.render.SpellRenderingHelper;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class VisceralGrappleChainRenderer extends EntityRenderer<VisceralGrappleChainEntity> {
-    public static final ResourceLocation CHAIN_TEXTURE = IronsSpellbooks.id("textures/entity/ender_chain.png");
+    public static final ResourceLocation CHAIN_TEXTURE = MonstersSpellbooks.id("textures/entity/visceral_grapple/visceral_chain.png");
 
     public VisceralGrappleChainRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -61,7 +61,7 @@ public class VisceralGrappleChainRenderer extends EntityRenderer<VisceralGrapple
         poseStack.pushPose();
         poseStack.translate(start.x, start.y, start.z);
 
-        var consumer = bufferSource.getBuffer(RenderHelper.CustomerRenderType.magicNoCull(texture));
+        var consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(texture));
 
         Vec3 direction = delta.normalize();
         Quaternionf rotation = new Quaternionf().rotationTo(

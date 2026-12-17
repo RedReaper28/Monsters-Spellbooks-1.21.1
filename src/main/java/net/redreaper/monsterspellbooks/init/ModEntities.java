@@ -19,7 +19,6 @@ import net.redreaper.monsterspellbooks.entity.living.illagers.IllagerFireologerE
 import net.redreaper.monsterspellbooks.entity.living.illagers.IllagerIceologerEntity;
 import net.redreaper.monsterspellbooks.entity.living.summons.*;
 import net.redreaper.monsterspellbooks.entity.spells.ancient_flash.AncientFlash;
-import net.redreaper.monsterspellbooks.entity.spells.ancient_lightning_lance.StaticField;
 import net.redreaper.monsterspellbooks.entity.spells.blast_fungus.BlastFungusProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.blizzard_aspect.PowderSnowSplash;
 import net.redreaper.monsterspellbooks.entity.spells.blizzard_aspect.SnowCloud;
@@ -33,7 +32,6 @@ import net.redreaper.monsterspellbooks.entity.spells.bubble_spray.BubbleSprayPro
 import net.redreaper.monsterspellbooks.entity.spells.divine_intervention.DivineSwordProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.dragon_charge.DragonChargeProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.effervescence_bubble.EffervescenceBubbleProjectile;
-import net.redreaper.monsterspellbooks.entity.spells.rajins_judment.ElthorBeamEntity;
 import net.redreaper.monsterspellbooks.entity.spells.forceful_wind.ForcefulWindProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.frenzied_burst.FrenziedBurstVisualEntity;
 import net.redreaper.monsterspellbooks.entity.spells.frenzied_storm.SmallFrenzyFireBall;
@@ -54,15 +52,11 @@ import net.redreaper.monsterspellbooks.entity.spells.obsidian_arsenal.SmallObsid
 import net.redreaper.monsterspellbooks.entity.spells.paladin_throw.HolyHammerProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.pale_thorn.PaleThornVisualEntity;
 import net.redreaper.monsterspellbooks.entity.spells.poison_quill.PoisonQuillProjectile;
-import net.redreaper.monsterspellbooks.entity.spells.predatory_scream.PredatoryScreamProjectile;
-import net.redreaper.monsterspellbooks.entity.spells.putrescence_mass.PutrescenceField;
-import net.redreaper.monsterspellbooks.entity.spells.putrescence_mass.PutrescenceMass;
 import net.redreaper.monsterspellbooks.entity.spells.raigo.RaigoProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.rancorcall.RancorSkull;
 import net.redreaper.monsterspellbooks.entity.spells.razorblade_typhoon.RazorbladeTyphoonProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.redstone_lasers.RedstoneBolt;
 import net.redreaper.monsterspellbooks.entity.spells.redstone_mines.RedstoneMinesProjectile;
-import net.redreaper.monsterspellbooks.entity.spells.sangunite_eviceration.SanguiniteEvisceration;
 import net.redreaper.monsterspellbooks.entity.spells.soul_casting_field.SoulCastingFieldAOE;
 import net.redreaper.monsterspellbooks.entity.spells.soul_chain.SoulChain;
 import net.redreaper.monsterspellbooks.entity.spells.soul_firebolt.SoulFireBoltProjectile;
@@ -72,10 +66,8 @@ import net.redreaper.monsterspellbooks.entity.spells.space_rupture.DistortionFie
 import net.redreaper.monsterspellbooks.entity.spells.space_rupture.SpaceRupture;
 import net.redreaper.monsterspellbooks.entity.spells.spectral_blast.SpectralBlastVisualEntity;
 import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.CaveSpiderFangProjectile;
-import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.ChaurusMandiblesProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.spider_fangs.IceSpiderFangProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.spinblade.DwarvenSpinbladeProjectile;
-import net.redreaper.monsterspellbooks.entity.spells.static_cleave.StaticCleave;
 import net.redreaper.monsterspellbooks.entity.spells.steam_stream.SteamStreamProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.stray_grasp.StrayGraspProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.thunderstorm_wave.AncientLightningStrike;
@@ -89,7 +81,6 @@ import net.redreaper.monsterspellbooks.entity.spells.water_trident.WaterTridentP
 import net.redreaper.monsterspellbooks.entity.spells.wind_charge.ExtendedWindCharge;
 import net.redreaper.monsterspellbooks.entity.spells.wither_bomb.WitherBombProjectile;
 import net.redreaper.monsterspellbooks.entity.spells.wither_nova.WitherNovaVisualEntity;
-import net.redreaper.monsterspellbooks.entity.spells.torment_arrow.TormentArrowProjectile;
 
 import java.util.function.Supplier;
 
@@ -191,12 +182,6 @@ public class ModEntities {
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "herobrine_cultist_assassin").toString()));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<TormentArrowProjectile>> TORMENT_ARROW_PROJECTILE =
-            ENTITIES.register("torment_arrow", () -> EntityType.Builder.<TormentArrowProjectile>of(TormentArrowProjectile::new, MobCategory.MISC)
-                    .sized(.8f, .8f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "torment_arrow").toString()));
-
     public static final DeferredHolder<EntityType<?>, EntityType<DwarvenSpinbladeProjectile>> DWARVEN_SPINBLADE =
             ENTITIES.register("dwarven_spinblade", () -> EntityType.Builder.<DwarvenSpinbladeProjectile>of(DwarvenSpinbladeProjectile::new, MobCategory.MISC)
                     .sized(.8f, .8f)
@@ -235,12 +220,6 @@ public class ModEntities {
                     .sized(.8f, .8f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "volt_arrow").toString()));
-
-    public static final DeferredHolder<EntityType<?>, EntityType<ElthorBeamEntity>> ELTHOR_BEAM =
-            ENTITIES.register("elthor_beam", () -> EntityType.Builder.<ElthorBeamEntity>of(ElthorBeamEntity::new, MobCategory.MISC)
-                    .sized(2, 14f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "elthor_beam").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<RedstoneBolt>> PLASMA_BOLT =
             ENTITIES.register("plasma_bolt", () -> EntityType.Builder.<RedstoneBolt>of(RedstoneBolt::new, MobCategory.MISC)
@@ -332,12 +311,6 @@ public class ModEntities {
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "ice_spider_fang").toString()));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<ChaurusMandiblesProjectile>> CHAURUS_MANDIBLES =
-            ENTITIES.register("chaurus_mandibles", () -> EntityType.Builder.<ChaurusMandiblesProjectile>of(ChaurusMandiblesProjectile::new, MobCategory.MISC)
-                    .sized(3f, 0.5F)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "chaurus_mandibles").toString()));
-
     public static final DeferredHolder<EntityType<?>, EntityType<RancorSkull>> RANCOR_SKULL =
             ENTITIES.register("rancor_skull", () -> EntityType.Builder.<RancorSkull>of(RancorSkull::new, MobCategory.MISC)
                     .sized(1, 1)
@@ -398,11 +371,6 @@ public class ModEntities {
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "space_rupture").toString()));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<SanguiniteEvisceration>>SANGUINITE_EVISCERATION =
-            ENTITIES.register("sanguinite_evisceration", () -> EntityType.Builder.<SanguiniteEvisceration>of(SanguiniteEvisceration::new, MobCategory.MISC)
-                    .sized(2f, 1f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "sanguinite_evisceration").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<BloodPierceVisualEntity>> BLOOD_PIERCE_VISUAL_ENTITY =
             ENTITIES.register("blood_pierce", () -> EntityType.Builder.<BloodPierceVisualEntity>of(BloodPierceVisualEntity::new, MobCategory.MISC)
@@ -480,23 +448,12 @@ public class ModEntities {
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "hallow_slash").toString()));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<StaticCleave>> STATIC_CLEAVE =
-            ENTITIES.register("static_cleave", () -> EntityType.Builder.<StaticCleave>of(StaticCleave::new, MobCategory.MISC)
-                    .sized(3f, 1.5f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "static_cleave").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SpectralBlastVisualEntity>> SPECTRAL_BLAST_VISUAL_ENTITY =
             ENTITIES.register("spectral_blast", () -> EntityType.Builder.<SpectralBlastVisualEntity>of(SpectralBlastVisualEntity::new, MobCategory.MISC)
                     .sized(1f, 1f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "spectral_blast").toString()));
-
-    public static final DeferredHolder<EntityType<?>, EntityType<PredatoryScreamProjectile>> PREDATORY_SCREAM =
-            ENTITIES.register("predatory_scream", () -> EntityType.Builder.<PredatoryScreamProjectile>of(PredatoryScreamProjectile::new, MobCategory.MISC)
-                    .sized(1f, 1f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "predatory_scream").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<LifeDrainProjectile>> SOUL_RIVER_PROJECTILE =
             ENTITIES.register("life_drain", () -> EntityType.Builder.<LifeDrainProjectile>of(LifeDrainProjectile::new, MobCategory.MISC)
@@ -533,12 +490,6 @@ public class ModEntities {
                     .sized(0.75F, 0.75F)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "napalm_orb").toString()));
-    public static final DeferredHolder<EntityType<?>, EntityType<PutrescenceField>> PUTRESCENCE_FIELD =
-            ENTITIES.register("putrescence_field", () -> EntityType.Builder.<PutrescenceField>of(PutrescenceField::new, MobCategory.MISC)
-                    .sized(4f, 1.2f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "putrescence_field").toString()));
-
     public static final DeferredHolder<EntityType<?>, EntityType<BrimstoneField>> BRIMSTONE_FIELD =
             ENTITIES.register("brimstone_field", () -> EntityType.Builder.<BrimstoneField>of(BrimstoneField::new, MobCategory.MISC)
                     .sized(4f, 1.2f)
@@ -549,22 +500,11 @@ public class ModEntities {
                     .sized(4f, 12f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "distortion_field").toString()));
-    public static final DeferredHolder<EntityType<?>, EntityType<StaticField>> STATIC_FIELD =
-            ENTITIES.register("static_field", () -> EntityType.Builder.<StaticField>of(StaticField::new, MobCategory.MISC)
-                    .sized(4f, 1.2f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "static_field").toString()));
     public static final DeferredHolder<EntityType<?>, EntityType<SoulFireField>> SOUL_FIRE_FIELD =
             ENTITIES.register("soul_fire_field", () -> EntityType.Builder.<SoulFireField>of(SoulFireField::new, MobCategory.MISC)
                     .sized(4f, 1.2f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "soul_fire_field").toString()));
-    public static final DeferredHolder<EntityType<?>, EntityType<PutrescenceMass>> PUTRESCENCE_MASS =
-            ENTITIES.register("putrescence_mass", () -> EntityType.Builder.<PutrescenceMass>of(PutrescenceMass::new, MobCategory.MISC)
-                    .sized(0.75F, 0.75F)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "putrescence_mass").toString()));
-
     public static final DeferredHolder<EntityType<?>, EntityType<EffervescenceBubbleProjectile>> EFFERVESCENCE_BUBBLE =
             ENTITIES.register("effervescence_bubble", () -> EntityType.Builder.<EffervescenceBubbleProjectile>of(EffervescenceBubbleProjectile::new, MobCategory.MISC)
                     .sized(0.75F, 0.75F)

@@ -13,7 +13,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
-import net.redreaper.monsterspellbooks.effect.EndersentStrengthMobEffect;
+import net.redreaper.monsterspellbooks.effect.EndersentAspectMobEffect;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
 
 import java.util.List;
@@ -72,23 +72,23 @@ public class EndersentFormSpell extends AbstractSpell {
     }
 
     private float getAttackDamage (int spellLevel, LivingEntity entity) {
-        return EndersentStrengthMobEffect.ATTACK_PER_LEVEL* 100;
+        return EndersentAspectMobEffect.ATTACK_PER_LEVEL* 100;
     }
 
     private float getAttackSpeed (int spellLevel, LivingEntity entity) {
-        return EndersentStrengthMobEffect.ATTACK_SPEED_PER_LEVEL* -100;
+        return EndersentAspectMobEffect.ATTACK_SPEED_PER_LEVEL* -100;
     }
 
     private float getAttackKnockback (int spellLevel, LivingEntity entity) {
-        return EndersentStrengthMobEffect.ATTACK_KNOCKBACK_PER_LEVEL* 100;
+        return EndersentAspectMobEffect.ATTACK_KNOCKBACK_PER_LEVEL* 100;
     }
 
     private float getKnockbackResistance (int spellLevel, LivingEntity entity) {
-        return EndersentStrengthMobEffect.KNOCKBACK_RESISTANCE_PER_LEVEL* 100;
+        return EndersentAspectMobEffect.KNOCKBACK_RESISTANCE_PER_LEVEL* 100;
     }
 
     private float getScale (int spellLevel, LivingEntity entity) {
-        return EndersentStrengthMobEffect.SCALE_PER_LEVEL* 100;
+        return EndersentAspectMobEffect.SCALE_PER_LEVEL* 100;
     }
 
     private int getDurationTicks(int spellLevel, LivingEntity entity){

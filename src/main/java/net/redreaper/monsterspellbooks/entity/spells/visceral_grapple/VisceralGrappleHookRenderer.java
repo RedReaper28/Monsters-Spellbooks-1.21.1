@@ -8,10 +8,10 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 
 @OnlyIn(Dist.CLIENT)
-public class VisceralHookRenderer extends EntityRenderer<VisceralGrappleHookEntity> {
+public class VisceralGrappleHookRenderer extends EntityRenderer<VisceralGrappleHookEntity> {
     public static final ResourceLocation HOOK_TEXTURE = MonstersSpellbooks.id("textures/entity/visceral_grapple/visceral_chain_hook.png");
 
-    public VisceralHookRenderer(EntityRendererProvider.Context context) {
+    public VisceralGrappleHookRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.shadowRadius = 0f;
     }

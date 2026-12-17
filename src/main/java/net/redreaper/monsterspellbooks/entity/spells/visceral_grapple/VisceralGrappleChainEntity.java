@@ -1,6 +1,7 @@
 package net.redreaper.monsterspellbooks.entity.spells.visceral_grapple;
 
 import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.entity.mobs.AntiMagicSusceptible;
@@ -112,9 +113,18 @@ public class VisceralGrappleChainEntity extends EnderChain implements AntiMagicS
                 return;
             }
             applyPull(victim);
-        }
+        } else {
+            chainParticlesAround(this.position(), 3);
+            }
 
         repositionParts();
+    }
+
+    private void chainParticlesAround(Vec3 pos, int count) {
+        for (int i = 0; i < count; i++) {
+            Vec3 random = Utils.getRandomVec3(0.05);
+            level().addParticle(ParticleHelper.BLOOD, pos.x + random.x, pos.y + random.y, pos.z + random.z, random.x, random.y, random.z);
+        }
     }
 
     public Vec3 getChainAnchor(Entity owner, float partialTick){
@@ -158,7 +168,6 @@ public class VisceralGrappleChainEntity extends EnderChain implements AntiMagicS
         } else {
             this.playSound(SoundRegistry.BLOOD_NEEDLE_IMPACT.get());
         }
-        invulnerableTime = 10;
         return true;
     }
 

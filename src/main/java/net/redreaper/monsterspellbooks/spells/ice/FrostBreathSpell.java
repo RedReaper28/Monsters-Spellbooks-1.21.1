@@ -68,23 +68,21 @@ public class FrostBreathSpell extends AbstractSpell {
     }
 
     public Optional<SoundEvent> getCastStartSound() {
-        return Optional.of((SoundEvent) SoundRegistry.GUST_CAST.get());
+        return Optional.of(SoundRegistry.GUST_CAST.get());
     }
 
     public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
         Vec3 origin = entity.getEyePosition();
         Vec3 forward = entity.getForward();
-        double offset = (double)0.5F;
+        double offset = 0.5F;
         int numberOfEntities = 3;
-        Vec3 right = (new Vec3(forward.z, (double)0.0F, -forward.x)).normalize();
+        Vec3 right = (new Vec3(forward.z, 0.0F, -forward.x)).normalize();
 
         for(int i = 0; i < numberOfEntities; ++i) {
             FrostBreathEntity fireball = new FrostBreathEntity(world, entity);
             fireball.setDamage(this.getDamage(spellLevel, entity) / 3.0F);
-            fireball.setExplosionRadius((float)this.getRadius(spellLevel, entity));
-            fireball.setPos(origin.add(forward.scale((double)0.5F)).add(right.scale(offset * (double)i)).subtract((double)0.0F, (double)(fireball.getBbHeight() / 2.0F), (double)0.0F));
+            fireball.setPos(origin.add(forward.scale(0.5F)).add(right.scale(offset * (double)i)).subtract((double)0.0F, (double)(fireball.getBbHeight() / 2.0F), (double)0.0F));
             fireball.shoot(entity.getLookAngle());
-            fireball.setInfinitePiercing();
             world.addFreshEntity(fireball);
         }
 
