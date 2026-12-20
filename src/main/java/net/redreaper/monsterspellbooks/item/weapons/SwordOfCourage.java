@@ -6,7 +6,6 @@ import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
 import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.item.UniqueItem;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,11 +25,16 @@ public class SwordOfCourage extends MagicSwordItem implements UniqueItem {
     public SwordOfCourage() {
         super(
                 ModExtendedWeaponTiers.HALLOWED_STEEL,
-                ItemPropertiesHelper.equipment(1).fireResistant().rarity(Rarity.UNCOMMON).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.HALLOWED_STEEL)),
+                new Properties()
+                        .stacksTo(1)
+                        .rarity(Rarity.UNCOMMON)
+                        .fireResistant()
+                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.HALLOWED_STEEL)),
                 SpellDataRegistryHolder.of(
-                        new SpellDataRegistryHolder(ModSpellRegistry.HALLOW_SLASH, 10))
+                        new SpellDataRegistryHolder(ModSpellRegistry.HALLOW_SLASH, 5))
         );
     }
+
 
     public void initializeSpellContainer(ItemStack itemStack) {
         if (itemStack == null) {

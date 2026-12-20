@@ -34,7 +34,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.SANGUINITE_BLOCK.get())
                 .add(ModBlocks.ILLAGERITE_BLOCK.get())
                 .add(ModBlocks.DWARVEN_ALLOY_BLOCK.get())
-                .add(ModBlocks.WHITE_GOLD_BLOCK.get())
                 .add(ModBlocks.SCORCHED_METAL_ORE.get())
                 .add(ModBlocks.RAW_SCORCHED_METAL_BLOCK.get())
                 .add(ModBlocks.SCORCHED_METAL_BLOCK.get())

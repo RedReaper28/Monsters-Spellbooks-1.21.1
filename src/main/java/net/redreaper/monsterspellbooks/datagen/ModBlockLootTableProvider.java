@@ -32,7 +32,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ILLAGERITE_BLOCK.get());
         dropSelf(ModBlocks.SANGUINITE_BLOCK.get());
         dropSelf(ModBlocks.DWARVEN_ALLOY_BLOCK.get());
-        dropSelf(ModBlocks.WHITE_GOLD_BLOCK.get());
         dropSelf(ModBlocks.RAW_SCORCHED_METAL_BLOCK.get());
         dropSelf(ModBlocks.SCORCHED_METAL_BLOCK.get());
         dropSelf(ModBlocks.NETHER_PYRITE_BLOCK.get());

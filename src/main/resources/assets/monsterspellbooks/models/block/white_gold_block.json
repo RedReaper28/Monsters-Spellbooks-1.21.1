@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "monsterspellbooks:block/white_gold_block"
-  }
-}

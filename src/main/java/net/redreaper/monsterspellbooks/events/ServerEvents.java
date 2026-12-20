@@ -48,16 +48,12 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.redreaper.monsterspellbooks.effect.HemorrhageMobEffect;
-import net.redreaper.monsterspellbooks.effect.StaticMobEffect;
-import net.redreaper.monsterspellbooks.effect.VoidTouchedEffect;
 import net.redreaper.monsterspellbooks.entity.living.summons.RancorPhantomEntity;
 import net.redreaper.monsterspellbooks.init.*;
-import net.redreaper.monsterspellbooks.item.curios.elemental_charm.DwarvenPowerCoreItem;
 import net.redreaper.monsterspellbooks.item.curios.spellbooks.DiseaseEncyclopediaItem;
 import net.redreaper.monsterspellbooks.item.curios.spellbooks.FrenzyKingBookItem;
 import net.redreaper.monsterspellbooks.item.curios.spellbooks.reaper_lantern.ReaperLanternSpellBook;
 import net.redreaper.monsterspellbooks.item.weapons.*;
-import net.redreaper.monsterspellbooks.item.weapons.magmatic_macuahuitl.MagmaticMacuahuitlItem;
 
 import java.util.Objects;
 
@@ -67,11 +63,9 @@ public class ServerEvents {
     public static void onLivingHealEvent(LivingHealEvent event) {
         MobEffectInstance antihealEffect = event.getEntity().getEffect(ModMobEffects.HEAL_CUT);
         MobEffectInstance antiheal2Effect = event.getEntity().getEffect(ModMobEffects.ACIDIC_VENOM);
-        MobEffectInstance disabledEffect = event.getEntity().getEffect(MobEffectRegistry.HEARTSTOP);
 
         if (antihealEffect != null) {event.setCanceled(true);}
         if (antiheal2Effect!= null) {event.setCanceled(true);}
-        if (disabledEffect != null) {event.setCanceled(true);}
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -351,7 +345,7 @@ public class ServerEvents {
             {
                 if (target instanceof LivingEntity livingTarget)
                 {
-                    livingAttacker.addEffect(new MobEffectInstance(MobEffectRegistry.VIGOR, 30*20, 2, false, false, true));
+                    Utils.addEffectStack(livingAttacker, MobEffectRegistry.VIGOR, 10, 30 * 20);
                 }
                 if (attacker instanceof Player player)
                 {

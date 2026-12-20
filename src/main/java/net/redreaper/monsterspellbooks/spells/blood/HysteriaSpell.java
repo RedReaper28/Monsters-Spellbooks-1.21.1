@@ -29,7 +29,7 @@ public class HysteriaSpell extends AbstractSpell {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
-                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getSpellPower(spellLevel, caster) * 10, 1)),
+                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDurationTicks(spellLevel, caster), 1)),
                 Component.translatable("attribute.modifier.plus.1", Utils.stringTruncation(getPercentAttackDamage(spellLevel, caster), 0), Component.translatable("attribute.name.generic.attack_damage")),
                 Component.translatable("attribute.modifier.plus.1", Utils.stringTruncation(getPercentSpellPower(spellLevel, caster), 0), Component.translatable("attribute.name.generic.attack_speed")),
                 Component.translatable("attribute.modifier.plus.1", Utils.stringTruncation(getPercentSpeed(spellLevel, caster), 0), Component.translatable("attribute.name.generic.movement_speed"))
@@ -40,7 +40,7 @@ public class HysteriaSpell extends AbstractSpell {
             .setMinRarity(SpellRarity.RARE)
             .setSchoolResource(SchoolRegistry.BLOOD_RESOURCE)
             .setMaxLevel(3)
-            .setCooldownSeconds(160)
+            .setCooldownSeconds(60)
             .build();
 
     public HysteriaSpell() {
@@ -79,7 +79,7 @@ public class HysteriaSpell extends AbstractSpell {
     private float getPercentSpeed(int spellLevel, LivingEntity entity) {return spellLevel * BloodLustMobEffect.SPEED_PER_LEVEL * 100;}
 
     private int getDurationTicks(int spellLevel, LivingEntity entity){
-        return (int) (30 * 20 * getEntityPowerMultiplier(entity));
+        return (int) (10 * 20 * getEntityPowerMultiplier(entity));
     }
 
     public AnimationHolder getCastStartAnimation() {

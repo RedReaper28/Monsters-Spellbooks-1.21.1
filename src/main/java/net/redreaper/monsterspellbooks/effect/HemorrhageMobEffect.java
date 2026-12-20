@@ -116,8 +116,12 @@ public class HemorrhageMobEffect extends MagicMobEffect implements ISyncedMobEff
         }
 
         @Nullable Entity attacker = EFFECT_CREDIT.remove(livingEntity);
+
+        double percent2 = damageFor(attacker) * 0.01;
+        double percent = (livingEntity.getMaxHealth() * percent2);
         double baseDamage = damageFor(attacker);
-        float damage = (float) (baseDamage);
+
+        float damage = (float) percent;
 
         var source = new DamageSource(level.damageSources().damageTypes.getHolderOrThrow(ISSDamageTypes.BLOOD_MAGIC), attacker);
         livingEntity.invulnerableTime = 0; // ensure explosion can hit after the damage that procs it
@@ -142,7 +146,7 @@ public class HemorrhageMobEffect extends MagicMobEffect implements ISyncedMobEff
 
 
     public static double damageFor(@Nullable Entity entity) {
-        double baseDamage = 5;
+        double baseDamage = 10;
         if (entity instanceof LivingEntity livingAttacker) {
             baseDamage = baseDamage * livingAttacker.getAttributeValue(AttributeRegistry.SPELL_POWER) * livingAttacker.getAttributeValue(AttributeRegistry.BLOOD_SPELL_POWER);
         }

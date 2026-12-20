@@ -28,7 +28,7 @@ public class ModExtendedArmorMaterials {
             25,
             SoundEvents.ARMOR_EQUIP_NETHERITE,
             () -> Ingredient.of(ModItems.VOID_OBSIDIAN_INGOT.get()),
-            3,
+            3.0f,
             0F);
 
     public static DeferredHolder<ArmorMaterial,ArmorMaterial>FORGE_MASTERPIECE_ARMOR=register("forge_masterpiece_armor",
@@ -36,7 +36,7 @@ public class ModExtendedArmorMaterials {
             25,
             SoundRegistry.FIRE_CAST,
             () -> Ingredient.of(ModItems.SCORCHED_METAL_INGOT.get()),
-            1.5f,
+            0.5f,
             0F);
 
     public static DeferredHolder<ArmorMaterial,ArmorMaterial>SANGUINITE_ARMOR=register("sanguinite_armor",
@@ -44,7 +44,7 @@ public class ModExtendedArmorMaterials {
             25,
             SoundRegistry.BLOOD_EXPLOSION,
             () -> Ingredient.of(ModItems.SANGUINITE_INGOT.get()),
-            0,
+            0.5f,
             0F);
 
     //HYBRID
@@ -53,7 +53,7 @@ public class ModExtendedArmorMaterials {
             25,
             SoundRegistry.LIGHTNING_CAST,
             () -> Ingredient.of(ModItems.DWARVEN_ALLOY_PLATE.get()),
-            2,
+            2.0f,
             0F);
 
     public static DeferredHolder<ArmorMaterial,ArmorMaterial>FROST_DEATHSILVER=register("frost_deathsilver",
@@ -61,7 +61,7 @@ public class ModExtendedArmorMaterials {
             20,
             SoundRegistry.ICE_CAST,
             () -> Ingredient.of(ModItems.DEATHSILVER_INGOT.get()),
-            2,
+            2.0f,
             0);
 
     public static DeferredHolder<ArmorMaterial,ArmorMaterial>ENCHANTER=register("enchanter",
@@ -113,13 +113,12 @@ public class ModExtendedArmorMaterials {
             0,
             0);
 
-
     public static DeferredHolder<ArmorMaterial,ArmorMaterial>DEATHSILVER=register("deathsilver",
             spellcounterArmorMap(),
             10,
             SoundEvents.ARMOR_EQUIP_NETHERITE,
             () -> Ingredient.of(ModItems.DEATHSILVER_INGOT.get()),
-            3,
+            3.5f,
             0);
 
     public static DeferredHolder<ArmorMaterial,ArmorMaterial>FLESH_MAIDEN=register("flesh_maiden",

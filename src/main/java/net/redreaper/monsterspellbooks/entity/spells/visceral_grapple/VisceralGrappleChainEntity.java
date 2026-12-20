@@ -101,9 +101,6 @@ public class VisceralGrappleChainEntity extends EnderChain implements AntiMagicS
 
         setPos(getOwner().position().add(0,getOwner().getBbHeight()*0.5,0));
 
-        if (invulnerableTime > 0) {
-            invulnerableTime--;
-        }
         if (warmup < VISUAL_WARMUP_TIME) {
             warmup++;
         }
