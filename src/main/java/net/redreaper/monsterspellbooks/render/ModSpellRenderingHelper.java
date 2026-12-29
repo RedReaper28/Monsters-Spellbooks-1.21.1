@@ -36,8 +36,8 @@ public class ModSpellRenderingHelper {
     public static final ResourceLocation CORRUPTED_CORE = MonstersSpellbooks.id("textures/entity/corrupted_beacon_ray/beacon_beam.png");
     public static final ResourceLocation CORRUPTED_TWISTING_GLOW = MonstersSpellbooks.id("textures/entity/corrupted_beacon_ray/twisting_glow.png");
 
-    public static final ResourceLocation PLASMA_CORE = MonstersSpellbooks.id("textures/entity/plasma_pulse/beacon_beam.png");
-    public static final ResourceLocation PLASMA_TWISTING_GLOW = MonstersSpellbooks.id("textures/entity/plasma_pulse/twisting_glow.png");
+    public static final ResourceLocation GUARDIAN_CORE = MonstersSpellbooks.id("textures/entity/guardians_neutralizer/beacon_beam.png");
+    public static final ResourceLocation GUARDIAN_TWISTING_GLOW = MonstersSpellbooks.id("textures/entity/guardians_neutralizer/twisting_glow.png");
 
     public static final ResourceLocation ELTHOR_BEAM = MonstersSpellbooks.id("textures/entity/elthor/beam2.png");
 
@@ -52,6 +52,9 @@ public class ModSpellRenderingHelper {
 
         if (ModSpellRegistry.CORRUPTED_BEACON_RAY.get().getSpellId().equals(spellData.getCastingSpellId())) {
             renderCorruptedRay(castingMob, poseStack, bufferSource, partialTicks);
+        }
+        if (ModSpellRegistry.GUARDIANS_NEUTRALIZER.get().getSpellId().equals(spellData.getCastingSpellId())) {
+            renderCGuardianRay(castingMob, poseStack, bufferSource, partialTicks);
         }
     }
 
@@ -215,7 +218,8 @@ public class ModSpellRenderingHelper {
         poseStack.popPose();
     }
 
-    public static void renderPlasmaRay(LivingEntity entity, PoseStack poseStack, MultiBufferSource bufferSource, float partialTicks) {
+    public static void renderCGuardianRay(LivingEntity entity, PoseStack poseStack, MultiBufferSource bufferSource, float partialTicks) {
+
         poseStack.pushPose();
         poseStack.translate(0, entity.getEyeHeight() * .8f, 0);
 
@@ -257,9 +261,9 @@ public class ModSpellRenderingHelper {
                     Mth.cos(deltaTicks * .8f) * .02f
             );
             end = new Vec3(0, 0, Math.min(j, distance)).add(wiggle);
-            VertexConsumer inner = bufferSource.getBuffer(RenderType.entityTranslucent(PLASMA_CORE, true));
+            VertexConsumer inner = bufferSource.getBuffer(RenderType.entityTranslucent(GUARDIAN_CORE, true));
             drawHull(start, end, radius, radius, pose, inner, r, g, b, a, min, max);
-            VertexConsumer outer = bufferSource.getBuffer(RenderType.entityTranslucent(PLASMA_TWISTING_GLOW));
+            VertexConsumer outer = bufferSource.getBuffer(RenderType.entityTranslucent(GUARDIAN_TWISTING_GLOW));
             drawQuad(start, end, radius * 4f, 0, pose, outer, r, g, b, a, min, max);
             drawQuad(start, end, 0, radius * 4f, pose, outer, r, g, b, a, min, max);
             start = end;

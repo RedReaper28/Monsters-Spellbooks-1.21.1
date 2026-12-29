@@ -13,11 +13,13 @@ import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.network.particles.ShockwaveParticlesPacket;
 import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import net.acetheeldritchking.aces_spell_utils.spells.ASSpellAnimations;
+import net.acetheeldritchking.aces_spell_utils.utils.RoarHandler;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.Easing;
+import net.acetheeldritchking.aces_spell_utils.vfx.roar.RoarConfig;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -58,7 +60,7 @@ public class FrenzySurgeSpell extends AbstractSpell {
         this.manaCostPerLevel = 1;
         this.baseSpellPower = 5;
         this.spellPowerPerLevel = 1;
-        this.castTime = 30 - 5;
+        this.castTime = 25 - 5;
         this.baseManaCost = 5;
     }
 
@@ -114,8 +116,15 @@ public class FrenzySurgeSpell extends AbstractSpell {
                 DamageSources.applyDamage(target, this.getDamage(spellLevel, entity), this.getDamageSource(entity));
                 livingEntity.addEffect(new MobEffectInstance(ModMobEffects.MADNESS, i, getFrenzyAmplifier(spellLevel, entity)));
                 MagicManager.spawnParticles(level, ModParticleHelper.FRENZY_FIRE, livingEntity.getX(), livingEntity.getY() + livingEntity.getBbHeight() * .5f, livingEntity.getZ(), 50, livingEntity.getBbWidth() * .5f, livingEntity.getBbHeight() * .5f, livingEntity.getBbWidth() * .5f, .03, false);
+                if (!level.isClientSide()) {
+                    RoarHandler.trigger(target, RoarConfig.zoom(1.0F, 0.5F, 30, Easing.EASE_OUT_QUAD));
+                }
             }
         });
+
+        if (!level.isClientSide()) {
+            RoarHandler.trigger(entity, RoarConfig.zoom(1.0F, 0.5F, 30, Easing.EASE_OUT_QUAD));
+        }
     }
 
     public float getRadius(int spellLevel, LivingEntity caster) {

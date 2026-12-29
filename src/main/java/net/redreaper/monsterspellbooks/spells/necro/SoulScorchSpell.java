@@ -29,7 +29,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 
-@AutoSpellConfig
 public class SoulScorchSpell extends AbstractSpell {
     private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "soul_scorch");
 
@@ -49,8 +48,8 @@ public class SoulScorchSpell extends AbstractSpell {
             .build();
 
     public SoulScorchSpell() {
-        this.manaCostPerLevel = 5;
-        this.baseSpellPower = 8;
+        this.manaCostPerLevel = 3;
+        this.baseSpellPower = 5;
         this.spellPowerPerLevel = 1;
         this.castTime = 20;
         this.baseManaCost = 50;
@@ -127,13 +126,12 @@ public class SoulScorchSpell extends AbstractSpell {
 
     @Override
     public SpellDamageSource getDamageSource(@Nullable Entity projectile, Entity attacker) {
-        return super.getDamageSource(projectile, attacker);
+        return super.getDamageSource(projectile, attacker).setFireTicks(60);
     }
 
     private float getDamage(int spellLevel, LivingEntity caster) {
-        return getSpellPower(spellLevel/2, caster);
+        return baseSpellPower * getEntityPowerMultiplier(caster);
     }
-
 
     public float getRadius(int spellLevel, LivingEntity caster) {
         return spellLevel*0.5f;

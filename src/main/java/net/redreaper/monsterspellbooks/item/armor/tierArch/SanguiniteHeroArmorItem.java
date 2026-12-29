@@ -28,10 +28,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.redreaper.monsterspellbooks.entity.armor.SanguiniteHeroArmorModel;
-import net.redreaper.monsterspellbooks.init.ModExtendedArmorMaterials;
-import net.redreaper.monsterspellbooks.init.ModItems;
-import net.redreaper.monsterspellbooks.init.ModKeybinds;
-import net.redreaper.monsterspellbooks.init.ModMobEffects;
+import net.redreaper.monsterspellbooks.init.*;
 import net.redreaper.monsterspellbooks.item.armor.custom.KeybindArmor;
 import net.redreaper.monsterspellbooks.item.armor.custom.MessageArmorKey;
 import org.jetbrains.annotations.NotNull;
@@ -69,8 +66,8 @@ public class SanguiniteHeroArmorItem extends ImbuableChestplateArmorItem impleme
     }
 
     private void evaluateArmorEffects(Player player) {
-        if (!player.hasEffect(MobEffects.MOVEMENT_SPEED)) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 5*20, 1, false, false, false));
+        if (!player.hasEffect(ModMobEffects.SANGUINITE_HASTE)) {
+            player.addEffect(new MobEffectInstance(ModMobEffects.SANGUINITE_HASTE, 5*20, 0, false, false, false));
         }
     }
 
@@ -84,7 +81,7 @@ public class SanguiniteHeroArmorItem extends ImbuableChestplateArmorItem impleme
     public void onKeyPacket(Player player, ItemStack itemStack, int Type) {
         if (player != null) {
             if (Type == 5 && isWearingFullSet(player) && !player.getCooldowns().isOnCooldown((Item) ModItems.SANGUINITE_HERO_CHESTPLATE.get())) {
-                player.addEffect(new MobEffectInstance(ModMobEffects.BLOODLUST, 5*20, 0, true, true, true));
+                player.addEffect(new MobEffectInstance(ModMobEffects.SANGUINITE_VAMPIRISM, 7*20, 0, false, true, true));
                 player.getCooldowns().addCooldown(ModItems.SANGUINITE_HERO_CHESTPLATE.get(), 20*20);
 
                 if (player.level() instanceof ServerLevel serverLevel) {
@@ -107,7 +104,7 @@ public class SanguiniteHeroArmorItem extends ImbuableChestplateArmorItem impleme
                     serverLevel.sendParticles(ParticleHelper.BLOOD, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
 
                     try {
-                        serverLevel.playSound(null, x, y, z, SoundRegistry.HEARTSTOP_CAST, SoundSource.PLAYERS, 1.5F, 1.0F);
+                        serverLevel.playSound(null, x, y, z, ModSounds.SPELL_GROWL.get(), SoundSource.PLAYERS, 1.5F, 1.0F);
                     }
                     catch (Exception ignored) {
                     }

@@ -78,7 +78,7 @@ public class OverheatSpell extends AbstractSpell {
     }
 
     private float getPercentAttackDamage(int spellLevel, LivingEntity entity) {
-        return spellLevel * OverheatMobEffect.ATTACK_DAMAGE_PER_LEVEL * 100;
+        return spellLevel * OverheatMobEffect.PERCENT_PER_AMPLIFIER * 100;
     }
 
     private int getDurationTicks(int spellLevel, LivingEntity entity){

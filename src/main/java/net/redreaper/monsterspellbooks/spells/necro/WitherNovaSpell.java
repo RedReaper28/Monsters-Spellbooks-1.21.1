@@ -100,9 +100,9 @@ public class WitherNovaSpell extends AbstractSpell {
         var hitResult = Utils.raycastForEntity(level, entity, entity.getEyePosition(), entity.getEyePosition().add(forward.scale(getRange(spellLevel))), true, .50f, Utils::canHitWithRaycast);
         if (hitResult.getType() == HitResult.Type.ENTITY) {
             Entity target = ((EntityHitResult) hitResult).getEntity();
-            if (target instanceof LivingEntity) {
+            if (target instanceof LivingEntity livingTarget) {
                 if (DamageSources.applyDamage(target, getDamage(spellLevel, entity), getDamageSource(entity))) {
-                    ((LivingEntity) target).addEffect(new MobEffectInstance(ModMobEffects.SOUL_REND,20,0, false, true, true));
+                    livingTarget.addEffect(new MobEffectInstance(ModMobEffects.SOUL_REND,20,0, false, true, true));
                 }
             }
         }

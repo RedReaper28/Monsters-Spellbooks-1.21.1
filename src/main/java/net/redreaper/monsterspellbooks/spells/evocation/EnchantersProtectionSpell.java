@@ -9,6 +9,7 @@ import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData;
+import io.redspace.ironsspellbooks.effect.OakskinEffect;
 import io.redspace.ironsspellbooks.network.particles.HealParticlesPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -22,6 +23,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
+import net.redreaper.monsterspellbooks.effect.EnchantersProtectionMobEffect;
+import net.redreaper.monsterspellbooks.effect.EnchantersStrengthMobEffect;
+import net.redreaper.monsterspellbooks.init.ModMobEffects;
 import net.redreaper.monsterspellbooks.init.ModSounds;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -35,6 +39,8 @@ public class EnchantersProtectionSpell extends AbstractSpell {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
+                Component.translatable("ui.irons_spellbooks.damage_reduction", Utils.stringTruncation(getPercentDamage(spellLevel, caster), 0)),
+                Component.translatable("ui.monsterspellbooks.enchanters_protection", Utils.stringTruncation(EnchantersProtectionMobEffect.getPercentForAmplifier(getAmplifier(spellLevel, caster), caster) * 100, 1)),
                 Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDurationTicks(spellLevel, caster), 1))
         );
     }
@@ -79,16 +85,17 @@ public class EnchantersProtectionSpell extends AbstractSpell {
         if (playerMagicData.getAdditionalCastData() instanceof TargetEntityCastData healTargetingData) {
             var targetEntity = healTargetingData.getTarget((ServerLevel) world);
             if (targetEntity != null) {
-                targetEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, getDurationTicks(spellLevel, entity), 1));
-                targetEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, getDurationTicks(spellLevel, entity), 1));
-                targetEntity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, getDurationTicks(spellLevel, entity), 3));
-                targetEntity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, getDurationTicks(spellLevel, entity), 3));
-                targetEntity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, getDurationTicks(spellLevel, entity), 0));
+                targetEntity.addEffect(new MobEffectInstance(ModMobEffects.ENCHANTERS_PROTECTION, getDurationTicks(spellLevel, entity), getAmplifier(spellLevel,entity)));
                 PacketDistributor.sendToPlayersTrackingEntityAndSelf(targetEntity, new HealParticlesPacket(targetEntity.position()));
             }
         }
 
         super.onCast(world, spellLevel, entity, castSource, playerMagicData);
+    }
+
+    public int getAmplifier(int spellLevel, LivingEntity caster) {
+        int base = 8 - 1; // 20%
+        return (int) (base * getEntityPowerMultiplier(caster));
     }
 
     @Override
@@ -109,6 +116,11 @@ public class EnchantersProtectionSpell extends AbstractSpell {
     private int getDurationTicks(int spellLevel, LivingEntity entity){
         return (int) (30 * 20 * getEntityPowerMultiplier(entity));
     }
+
+    private float getPercentDamage(int spellLevel, LivingEntity entity) {
+        return EnchantersProtectionMobEffect.getReductionAmount(getAmplifier(spellLevel, entity), entity) * 100;
+    }
+
     @Override
     public Vector3f getTargetingColor() {
         return new Vector3f(.85f, 0, 0);

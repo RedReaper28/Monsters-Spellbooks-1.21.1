@@ -4,9 +4,14 @@ import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.*;
+import io.redspace.ironsspellbooks.api.util.RaycastBuilder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.DamageSources;
+import io.redspace.ironsspellbooks.network.casting.SyncCastingMobAimingDataPacket;
+import io.redspace.ironsspellbooks.network.particles.BloodSiphonParticlesPacket;
+import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import io.redspace.ironsspellbooks.spells.CastingMobAimingData;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -15,9 +20,12 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.spells.guardians_neutralizer.GuardiansNeutralizerVisualEntity;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
@@ -34,7 +42,7 @@ public class GuardiansNeutralizerSpell extends AbstractSpell {
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
                 Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 2)),
-                Component.translatable("ui.irons_spellbooks.distance", Utils.stringTruncation(getRange(spellLevel, caster), 1)),
+                Component.translatable("ui.irons_spellbooks.distance", Utils.stringTruncation(getRange(spellLevel), 1)),
                 Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDuration(spellLevel, caster), 2))
         );
     }
@@ -61,7 +69,7 @@ public class GuardiansNeutralizerSpell extends AbstractSpell {
 
     @Override
     public CastType getCastType() {
-        return CastType.LONG;
+        return CastType.CONTINUOUS;
     }
 
     @Override
@@ -78,48 +86,70 @@ public class GuardiansNeutralizerSpell extends AbstractSpell {
     public Optional<SoundEvent> getCastStartSound() {return Optional.of(ModSounds.GUARDIAN_LASER.get());}
 
     @Override
-    public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        super.onCast(world, spellLevel, entity, castSource, playerMagicData);
+    public Optional<SoundEvent> getCastFinishSound() {
+        return Optional.empty();
     }
+
 
     @Override
     public void onServerCastTick(Level level, int spellLevel, LivingEntity entity, @Nullable MagicData playerMagicData) {
-        if (playerMagicData != null && (playerMagicData.getCastDurationRemaining() + 1) % 5 == 0) {
-            shot(level, spellLevel, entity);
+        super.onServerCastTick(level, spellLevel, entity, playerMagicData);
+        if (playerMagicData != null && playerMagicData.getAdditionalCastData() instanceof CastingMobAimingData aimData && entity instanceof Mob mob) {
+            var target = mob.getTarget();
+            if (target != null) {
+                aimData.updateAim(target, .15f);
+            }
+            PacketDistributor.sendToPlayersTrackingEntity(entity, new SyncCastingMobAimingDataPacket(entity.getId(), aimData));
         }
     }
 
-    public void shot(Level level, int spellLevel, LivingEntity entity) {
-        var hitResult = Utils.raycastForEntity(level, entity, getRange(spellLevel, entity), true, .15f);
-        level.addFreshEntity(new GuardiansNeutralizerVisualEntity(level, entity.getEyePosition(), hitResult.getLocation(), entity));
-        if (hitResult.getType() == HitResult.Type.ENTITY) {
-            int i = getDuration(spellLevel, entity);
-            Entity target = ((EntityHitResult) hitResult).getEntity();
-            if (target instanceof LivingEntity) {
-                DamageSources.applyDamage(target, this.getDamage(spellLevel, entity), this.getDamageSource(entity));
-                ((LivingEntity) target).addEffect(new MobEffectInstance(ModMobEffects.PARALYSIS,i,getAmplifier(spellLevel, entity), false, true, true));
-                ((LivingEntity) target).addEffect(new MobEffectInstance(ModMobEffects.STUNNED,i,getAmplifier(spellLevel, entity), false, true, true));
-                MagicManager.spawnParticles(level, ParticleHelper.ELECTRICITY, hitResult.getLocation().x, target.getY(), hitResult.getLocation().z, 4, 0, 0, 0, .3, true);
-            }
-        } else if (hitResult.getType() == HitResult.Type.BLOCK) {
-            MagicManager.spawnParticles(level, ParticleHelper.ELECTRICITY, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z, 4, 0, 0, 0, .3, true);
+    @Override
+    public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
+        Vec3 forward = entity.getForward();
+        if (playerMagicData.getAdditionalCastData() instanceof CastingMobAimingData aimData && entity instanceof Mob mob) {
+            forward = aimData.getForward(entity);
         }
-        MagicManager.spawnParticles(level, ParticleHelper.ELECTRIC_SPARKS, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z, 50, 0, 0, 0, .3, false);
+        var hitResult = RaycastBuilder.begin(level, entity)
+                .start(entity.getEyePosition())
+                .end(entity.getEyePosition().add(forward.scale(getRange(spellLevel))))
+                .checkForBlocks(true)
+                .bbInflation(.15f)
+                .filter(Utils::canHitWithRaycast)
+                .build();
+
+        if (hitResult.getType() == HitResult.Type.ENTITY) {
+            Entity target = ((EntityHitResult) hitResult).getEntity();
+            if (target.canBeHitByProjectile()) {
+                if (DamageSources.applyDamage(target, getDamage(spellLevel, entity), getDamageSource(entity))) {
+                    if (target instanceof LivingEntity livingTarget)
+                    {
+                        Utils.addEffectStack(livingTarget, ModMobEffects.GUARDIAN_CURSE, 30, getDuration(spellLevel, entity));
+                    }
+                }
+            }
+        }
+        super.onCast(level, spellLevel, entity, castSource, playerMagicData);
     }
 
     public int getDuration(int spellLevel, LivingEntity caster) {
-        return (int) (getSpellPower(spellLevel, caster) * 2);
+        return (int) (getSpellPower(spellLevel, caster) * 20);
     }
 
-    public int getAmplifier(int spellLevel, LivingEntity entity) {
-        return 2 + (spellLevel - 1) / 2;
-    }
-
-    public static float getRange(int level, LivingEntity caster) {
-        return 15;
+    public static float getRange(int level) {
+        return 12;
     }
 
     private float getDamage(int spellLevel, LivingEntity caster) {
-        return 1f + getSpellPower(spellLevel, caster) * 1;
+        return 1f + getSpellPower(spellLevel, caster) * 0.5f;
+    }
+
+    @Override
+    public boolean shouldAIStopCasting(int spellLevel, Mob mob, LivingEntity target) {
+        return mob.distanceToSqr(target) > (getRange(spellLevel) * getRange(spellLevel)) * 1.2;
+    }
+
+    @Override
+    public boolean stopSoundOnCancel() {
+        return true;
     }
 }

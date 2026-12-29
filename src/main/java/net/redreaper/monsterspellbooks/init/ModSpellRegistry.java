@@ -4,10 +4,9 @@ import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
-import net.redreaper.monsterspellbooks.spells.aero.*;
 import net.redreaper.monsterspellbooks.spells.blood.*;
 import net.redreaper.monsterspellbooks.spells.ender.*;
-import net.redreaper.monsterspellbooks.spells.evocation.EnchantersBoostSpell;
+import net.redreaper.monsterspellbooks.spells.evocation.EnchantersStrengthSpell;
 import net.redreaper.monsterspellbooks.spells.evocation.EnchantersProtectionSpell;
 import net.redreaper.monsterspellbooks.spells.evocation.SpellOfUndyingSpell;
 import net.redreaper.monsterspellbooks.spells.fire.*;
@@ -42,7 +41,6 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> CORRUPTED_BEACON_RAY = registerSpell(new CorruptedBeaconRaySpell());
     public static final Supplier<AbstractSpell> DRAGON_CHARGE = registerSpell(new DragonChargeSpell());
     public static final Supplier<AbstractSpell> ENDERSENT_SMASH = registerSpell(new EndersentSmashSpell());
-    public static final Supplier<AbstractSpell> ENDERSENT_FORM = registerSpell(new EndersentFormSpell());
     public static final Supplier<AbstractSpell> FIRMAMENT_SPLITTER = registerSpell(new FirmamentSplitterSpell());
     public static final Supplier<AbstractSpell> GRAVITY_WELL = registerSpell(new GravityWellSpell());
     public static final Supplier<AbstractSpell> SPACE_BREAKER = registerSpell(new SpaceBreakerSpell());
@@ -51,7 +49,7 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> VOID_ARROWS = registerSpell(new VoidArrowsSpell());
 
     //EVOCATION
-    public static final Supplier<AbstractSpell> ENCHANTERS_BOOST = registerSpell(new EnchantersBoostSpell());
+    public static final Supplier<AbstractSpell> ENCHANTERS_BOOST = registerSpell(new EnchantersStrengthSpell());
     public static final Supplier<AbstractSpell> ENCHANTERS_PROTECTION = registerSpell(new EnchantersProtectionSpell());
     public static final Supplier<AbstractSpell> SPELL_OF_UNDYING = registerSpell(new SpellOfUndyingSpell());
 

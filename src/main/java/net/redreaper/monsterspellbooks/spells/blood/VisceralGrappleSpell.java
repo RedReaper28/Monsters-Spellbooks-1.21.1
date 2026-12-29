@@ -6,14 +6,12 @@ import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.*;
 import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.capabilities.magic.RecastInstance;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleChainEntity;
@@ -74,9 +72,6 @@ public class VisceralGrappleSpell extends AbstractSpell {
     }
 
     public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        if(entity instanceof Player player && !playerMagicData.getPlayerRecasts().hasRecastForSpell(getSpellId())){
-            playerMagicData.getPlayerRecasts().addRecast(new RecastInstance(getSpellId(), spellLevel, 3, 80, castSource, null), playerMagicData);
-        }
         VisceralGrappleHookEntity projectile = new VisceralGrappleHookEntity(world, entity);
         projectile.setPos(entity.position().add(0,entity.getEyeHeight(),0));
         projectile.setDamage(10);

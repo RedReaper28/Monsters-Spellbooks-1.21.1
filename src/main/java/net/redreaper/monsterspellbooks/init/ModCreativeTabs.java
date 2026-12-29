@@ -244,7 +244,6 @@ public class ModCreativeTabs {
                         output.accept(ModBlocks.SANGUINITE_BLOCK);
                         output.accept(ModBlocks.ILLAGERITE_BLOCK);
                         output.accept(ModBlocks.DWARVEN_ALLOY_BLOCK);
-                        output.accept(ModBlocks.WHITE_GOLD_BLOCK);
                         output.accept(ModBlocks.SCORCHED_METAL_ORE);
                         output.accept(ModBlocks.RAW_SCORCHED_METAL_BLOCK);
                         output.accept(ModBlocks.SCORCHED_METAL_BLOCK);

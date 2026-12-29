@@ -12,9 +12,7 @@ import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nullable;
 
 public class FrostCoatingMobEffect extends MagicMobEffect implements ISyncedMobEffect {
-    public static final float ARMOR_PER_LEVEL =  .025f;
-    public static final float ARMOR_TOUGH_PER_LEVEL =  .025f;
-    public static final float SPELL_RESISTANCE_PER_LEVEL =  .025f;
+    public static final float PERCENT_PER_AMPLIFIER = .025f;
 
     public FrostCoatingMobEffect(MobEffectCategory mobEffectCategory, int color) {
         super(mobEffectCategory, color);
@@ -40,6 +38,6 @@ public class FrostCoatingMobEffect extends MagicMobEffect implements ISyncedMobE
     }
 
     public static float getPercentForAmplifier(int amplifier, @Nullable LivingEntity livingEntity) {
-        return (1 + amplifier) * ARMOR_PER_LEVEL;
+        return (1 + amplifier) * PERCENT_PER_AMPLIFIER;
     }
 }

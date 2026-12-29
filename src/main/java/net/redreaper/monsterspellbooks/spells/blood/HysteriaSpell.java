@@ -8,6 +8,9 @@ import io.redspace.ironsspellbooks.api.util.AnimationHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import net.acetheeldritchking.aces_spell_utils.utils.RoarHandler;
+import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.Easing;
+import net.acetheeldritchking.aces_spell_utils.vfx.roar.RoarConfig;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -69,6 +72,10 @@ public class HysteriaSpell extends AbstractSpell {
         entity.addEffect(new MobEffectInstance(ModMobEffects.BLOODLUST, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));
         entity.addEffect(new MobEffectInstance(ModMobEffects.CURSE, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));
         entity.addEffect(new MobEffectInstance(MobEffectRegistry.HEARTSTOP, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));
+
+        if (!level.isClientSide()) {
+            RoarHandler.trigger(entity, RoarConfig.zoom(1.0F, 0.5F, 30, Easing.EASE_OUT_QUAD));
+        }
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
     }
 

@@ -10,19 +10,19 @@ import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData;
 import io.redspace.ironsspellbooks.network.particles.HealParticlesPacket;
-import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
+import net.redreaper.monsterspellbooks.effect.EnchantersStrengthMobEffect;
+import net.redreaper.monsterspellbooks.init.ModMobEffects;
 import net.redreaper.monsterspellbooks.init.ModSounds;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -30,12 +30,13 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.Optional;
 
-public class EnchantersBoostSpell extends AbstractSpell {
-    private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "enchanters_boost");
+public class EnchantersStrengthSpell extends AbstractSpell {
+    private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "enchanters_strength");
 
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
+                Component.translatable("ui.monsterspellbooks.enchanters_strength", Utils.stringTruncation(EnchantersStrengthMobEffect.getPercentForAmplifier(getAmplifier(spellLevel, caster), caster) * 100, 1)),
                 Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDurationTicks(spellLevel, caster), 1))
         );
     }
@@ -47,7 +48,7 @@ public class EnchantersBoostSpell extends AbstractSpell {
             .setCooldownSeconds(10)
             .build();
 
-    public EnchantersBoostSpell() {
+    public EnchantersStrengthSpell() {
         this.manaCostPerLevel = 5;
         this.baseSpellPower = 5;
         this.spellPowerPerLevel = 2;
@@ -80,8 +81,7 @@ public class EnchantersBoostSpell extends AbstractSpell {
         if (playerMagicData.getAdditionalCastData() instanceof TargetEntityCastData healTargetingData) {
             var targetEntity = healTargetingData.getTarget((ServerLevel) world);
             if (targetEntity != null) {
-                targetEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, getDurationTicks(spellLevel, entity), 2));
-                targetEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, getDurationTicks(spellLevel, entity), 1));
+                targetEntity.addEffect(new MobEffectInstance(ModMobEffects.ENCHANTERS_STRENGTH, getDurationTicks(spellLevel, entity), getAmplifier(spellLevel,entity)));
                 PacketDistributor.sendToPlayersTrackingEntityAndSelf(targetEntity, new HealParticlesPacket(targetEntity.position()));
             }
         }
@@ -97,6 +97,11 @@ public class EnchantersBoostSpell extends AbstractSpell {
         } else {
             return null;
         }
+    }
+
+    public int getAmplifier(int spellLevel, LivingEntity caster) {
+        int base = 8 - 1; // 20%
+        return (int) (base * getEntityPowerMultiplier(caster));
     }
 
     @Override

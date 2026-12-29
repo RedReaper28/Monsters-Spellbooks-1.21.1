@@ -35,8 +35,6 @@ public class    ModBlocks {
             ()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).sound(SoundType.COPPER)));
     public static final DeferredBlock<Block>DWARVEN_ALLOY_BLOCK =registerBlock("dwarven_alloy_block",
             ()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK).sound(SoundType.NETHERITE_BLOCK)));
-    public static final DeferredBlock<Block>WHITE_GOLD_BLOCK=registerBlock("white_gold_block",
-            ()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)));
     public static final DeferredBlock<Block>SCORCHED_METAL_ORE =registerBlock("scorched_metal_ore",
             ()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE).sound(SoundType.GILDED_BLACKSTONE)));
     public static final DeferredBlock<Block>RAW_SCORCHED_METAL_BLOCK=registerBlock("raw_scorched_metal_block",

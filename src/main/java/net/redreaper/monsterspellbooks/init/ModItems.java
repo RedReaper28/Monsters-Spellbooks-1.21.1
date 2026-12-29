@@ -45,6 +45,7 @@ import net.redreaper.monsterspellbooks.item.weapons.necromancer_trident.Necroman
 import net.redreaper.monsterspellbooks.item.weapons.paadin_hammer.PaladinHammerItem;
 import net.redreaper.monsterspellbooks.utils.ModRarities;
 
+import java.util.Collection;
 import java.util.function.Supplier;
 
 public class ModItems {
@@ -453,6 +454,9 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> NECRO_UPGRADE_ORB = ITEMS.register("necro_upgrade_orb", () ->
             new UpgradeOrbItem(ItemPropertiesHelper.material().rarity(Rarity.UNCOMMON).component(ComponentRegistry.UPGRADE_ORB_TYPE, ModUpgradeTypeRegistry.NECRO_SPELL_POWER)));
 
+    public static Collection<DeferredHolder<Item, ? extends Item>> getIronsItems() {
+        return ITEMS.getEntries();
+    }
 
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);

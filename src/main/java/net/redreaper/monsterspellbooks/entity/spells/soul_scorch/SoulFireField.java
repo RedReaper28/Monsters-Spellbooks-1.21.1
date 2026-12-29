@@ -1,5 +1,6 @@
 package net.redreaper.monsterspellbooks.entity.spells.soul_scorch;
 
+import io.redspace.ironslib.soulfire.SoulFireHooks;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.entity.spells.AoeEntity;
@@ -35,6 +36,7 @@ public class SoulFireField extends AoeEntity {
             damageSource = new DamageSource(DamageSources.getHolderFromResource(target, ISSDamageTypes.FIRE_FIELD), this, getOwner());
         }
         if (!DamageSources.isFriendlyFireBetween(this.getOwner(), target)) {
+            SoulFireHooks.onInsideSoulFire(target);
             DamageSources.ignoreNextKnockback(target);
             if (target.hurt(damageSource, getDamage())) {
                 target.addEffect(new MobEffectInstance(ModMobEffects.SOUL_REND, 30,1));

@@ -62,7 +62,7 @@ public class EffervescenceBubbleProjectile extends AbstractMagicProjectile {
 
     @Override
     public float getSpeed() {
-        return 0.5f;
+        return 0.25f;
     }
 
     @Override
@@ -105,7 +105,8 @@ public class EffervescenceBubbleProjectile extends AbstractMagicProjectile {
     }
 
     public void tick() {
-            if (tickCount > duration) {
+        super.tick();
+        if (tickCount > duration) {
                 if (!this.level().isClientSide) {
                     impactParticles(xOld, yOld, zOld);
                     float explosionRadius = getExplosionRadius();
