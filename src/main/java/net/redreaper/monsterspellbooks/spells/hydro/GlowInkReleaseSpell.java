@@ -38,7 +38,7 @@ public class GlowInkReleaseSpell extends AbstractSpell {
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.COMMON)
-            .setSchoolResource(ASSchoolRegistry.HYDRO_RESOURCE)
+            .setSchoolResource(ASSchoolRegistry.AQUA_RESOURCE)
             .setMaxLevel(5)
             .setCooldownSeconds(60)
             .build();

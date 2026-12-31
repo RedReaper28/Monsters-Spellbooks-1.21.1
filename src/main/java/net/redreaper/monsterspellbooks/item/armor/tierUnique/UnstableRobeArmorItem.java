@@ -1,40 +1,30 @@
 package net.redreaper.monsterspellbooks.item.armor.tierUnique;
 
+import io.redspace.ironsspellbooks.item.armor.ExtendedArmorItem;
+import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
-import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
 import io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.registries.ArmorMaterialRegistry;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.redreaper.monsterspellbooks.entity.armor.UnstableRobesArmorModel;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
-import net.redreaper.monsterspellbooks.item.armor.custom.PresetImbueArmorItem;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 
-public class UnstableRobeArmorItem extends PresetImbueArmorItem implements IPresetSpellContainer {
+public class UnstableRobeArmorItem extends ExtendedArmorItem {
     public UnstableRobeArmorItem(Type slot, Properties settings) {
-        super(ArmorMaterialRegistry.SCHOOL, slot, settings, SpellDataRegistryHolder.of(
-                new SpellDataRegistryHolder(ModSpellRegistry.UNSTABLE_TELEPORT, 1)),
+        super(ArmorMaterialRegistry.SCHOOL, slot, settings.component(ComponentRegistry.IMBUED_SPELL_CONTAINER, ImbuedContainer.create(true, new SkillData(ModSpellRegistry.UNSTABLE_TELEPORT, 1, true))),
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),
                 new AttributeContainer(AttributeRegistry.ENDER_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(Attributes.MOVEMENT_SPEED, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
         );
-
-    }
-
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            Item var3 = itemStack.getItem();
-        }
-
-        super.initializeSpellContainer(itemStack);
     }
 
     @Override

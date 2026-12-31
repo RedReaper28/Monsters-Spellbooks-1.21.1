@@ -159,9 +159,9 @@ repositories {
 
 dependencies {
     // ISS ***************************************************************************************************
-    implementation("io.redspace:irons_spellbooks:1.21.1-4.0.0-SNAPSHOT")
+    implementation("io.redspace:irons_spellbooks:1.21.1-4.0.0")
 
-    // PATREON LIB
+    // IRONS LIB
     implementation "io.redspace:irons_lib:${irons_lib_version}"
 
     // SKILLCAST

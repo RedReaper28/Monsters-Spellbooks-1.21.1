@@ -25,14 +25,13 @@ import java.util.Optional;
 public class RazorbladeTyphoonSpell extends AbstractSpell {
     private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "razor_typhoon");
 
-    @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getSpellPower(spellLevel, caster), 1)));
     }
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.UNCOMMON)
-            .setSchoolResource(ASSchoolRegistry.HYDRO_RESOURCE)
+            .setSchoolResource(ASSchoolRegistry.AQUA_RESOURCE)
             .setMaxLevel(8)
             .setCooldownSeconds(60)
             .build();
@@ -81,12 +80,10 @@ public class RazorbladeTyphoonSpell extends AbstractSpell {
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
     }
 
-    @Override
     public SpellDamageSource getDamageSource(Entity projectile, Entity attacker) {
         return super.getDamageSource(projectile, attacker).setIFrames(0);
     }
 
-    @Override
     public AnimationHolder getCastStartAnimation() {
         return SpellAnimations.ANIMATION_CHARGED_CAST;
     }

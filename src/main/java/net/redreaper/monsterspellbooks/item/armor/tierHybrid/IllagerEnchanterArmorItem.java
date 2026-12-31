@@ -13,10 +13,9 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.armor.IllagerEnchanterArmorModel;
 import net.redreaper.monsterspellbooks.init.ModExtendedArmorMaterials;
-import net.redreaper.monsterspellbooks.item.armor.custom.ModImbuableExtendedGeoArmorItem;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
-public class IllagerEnchanterArmorItem extends ModImbuableExtendedGeoArmorItem {
+public class IllagerEnchanterArmorItem extends ImbuableExtendedGeoArmorItem {
     public IllagerEnchanterArmorItem(Type slot, Properties settings) {
         super(ModExtendedArmorMaterials.ENCHANTER, slot, settings,
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),

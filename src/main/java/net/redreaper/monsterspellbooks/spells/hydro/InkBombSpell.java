@@ -23,7 +23,6 @@ import java.util.Optional;
 public class InkBombSpell extends AbstractSpell {
     private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "ink_bomb");
 
-    @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         return List.of(
                 Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 2)),
@@ -33,7 +32,7 @@ public class InkBombSpell extends AbstractSpell {
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.COMMON)
-            .setSchoolResource(ASSchoolRegistry.HYDRO_RESOURCE)
+            .setSchoolResource(ASSchoolRegistry.AQUA_RESOURCE)
             .setMaxLevel(8)
             .setCooldownSeconds(15)
             .build();

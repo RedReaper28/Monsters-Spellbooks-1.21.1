@@ -3,9 +3,9 @@ package net.redreaper.monsterspellbooks.item.armor.tierArch;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
-import io.redspace.ironsspellbooks.item.armor.ImbuableChestplateArmorItem;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import net.acetheeldritchking.aces_spell_utils.items.example.items.armor.ImbuableExtendedGeoArmorItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -36,7 +36,7 @@ import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 import java.util.List;
 
-public class StarscourgeArmorItem extends ImbuableChestplateArmorItem implements IDisableJacket, KeybindArmor {
+public class StarscourgeArmorItem extends ImbuableExtendedGeoArmorItem implements IDisableJacket, KeybindArmor {
     public StarscourgeArmorItem(Type slot, Properties settings) {
         super(ModExtendedArmorMaterials.STARSCOURGE_ARMOR, slot, settings,
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),
