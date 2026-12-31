@@ -19,6 +19,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.init.ModEntities;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
+import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -83,7 +84,7 @@ public class FrostBreathEntity extends AbstractMagicProjectile {
         Entity entity = entityHitResult.getEntity();
         if (!victims.contains(entity.getUUID())) {
             victims.add(entity.getUUID());
-            if (DamageSources.applyDamage(entity, damage, SpellRegistry.MAGIC_ARROW_SPELL.get().getDamageSource(this, getOwner())) && entity instanceof LivingEntity livingEntity)
+            if (DamageSources.applyDamage(entity, damage, ModSpellRegistry.FROST_BREATH.get().getDamageSource(this, getOwner())) && entity instanceof LivingEntity livingEntity)
                 livingEntity.addEffect(new MobEffectInstance(ModMobEffects.SPIRIT_FROSTBITE, 160, 1));
         }
         consumeEntityImpact(entityHitResult, true);

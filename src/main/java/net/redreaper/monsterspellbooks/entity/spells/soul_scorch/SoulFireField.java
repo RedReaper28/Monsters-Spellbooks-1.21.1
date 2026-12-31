@@ -36,10 +36,12 @@ public class SoulFireField extends AoeEntity {
             damageSource = new DamageSource(DamageSources.getHolderFromResource(target, ISSDamageTypes.FIRE_FIELD), this, getOwner());
         }
         if (!DamageSources.isFriendlyFireBetween(this.getOwner(), target)) {
-            SoulFireHooks.onInsideSoulFire(target);
             DamageSources.ignoreNextKnockback(target);
             if (target.hurt(damageSource, getDamage())) {
+                target.setRemainingFireTicks(100);
                 target.addEffect(new MobEffectInstance(ModMobEffects.SOUL_REND, 30,1));
+                SoulFireHooks.onInsideSoulFire(target);
+
             }
         }
     }

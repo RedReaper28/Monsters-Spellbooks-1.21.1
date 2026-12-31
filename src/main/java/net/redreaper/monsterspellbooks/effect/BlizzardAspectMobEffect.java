@@ -1,11 +1,13 @@
 package net.redreaper.monsterspellbooks.effect;
 
-import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.effect.MagicMobEffect;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
+import io.redspace.skillcasting.relation.Allyship;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.redreaper.monsterspellbooks.entity.spells.blizzard_aspect.PowderSnowSplash;
-import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 
 import javax.annotation.Nullable;
 
@@ -22,12 +24,12 @@ public class BlizzardAspectMobEffect extends MagicMobEffect {
     @Override
     public boolean applyEffectTick(LivingEntity entity, int pAmplifier) {
         var radiusSqr = 400; //20
-        entity.level().getEntitiesOfClass(LivingEntity.class, entity.getBoundingBox().inflate(10, 6, 10),
+        entity.level().getEntitiesOfClass(LivingEntity.class, entity.getBoundingBox().inflate(20, 12, 20),
                         livingEntity -> livingEntity != entity &&
                                 horizontalDistanceSqr(livingEntity, entity) < radiusSqr &&
                                 livingEntity.isPickable() &&
                                 !livingEntity.isSpectator() &&
-                                !Utils.shouldHealEntity(entity, livingEntity) &&
+                                Allyship.canTarget(entity, livingEntity) &&
                                 Utils.hasLineOfSight(entity.level(), entity, livingEntity, false)
                 )
                 .forEach(targetEntity -> {
@@ -48,7 +50,7 @@ public class BlizzardAspectMobEffect extends MagicMobEffect {
     }
 
     public static float getDamageFromAmplifier(int effectAmplifier, @Nullable LivingEntity caster) {
-        var power = caster == null ? 1 : ModSpellRegistry.BLIZZARD_ASPECT.get().getEntityPowerMultiplier(caster);
+        var power = caster == null ? 1 : SpellRegistry.THUNDERSTORM_SPELL.get().getSpellPowerMultiplier(CasterRef.entity(caster));
         return (((effectAmplifier)));
     }
 }

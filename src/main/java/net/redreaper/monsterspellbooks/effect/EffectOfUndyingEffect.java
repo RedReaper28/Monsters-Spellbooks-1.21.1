@@ -5,7 +5,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 
 public class EffectOfUndyingEffect extends MagicMobEffect {
     public EffectOfUndyingEffect() {
-        super(MobEffectCategory.HARMFUL, 15391620);
+        super(MobEffectCategory.BENEFICIAL, 15391620);
 
     }
 }

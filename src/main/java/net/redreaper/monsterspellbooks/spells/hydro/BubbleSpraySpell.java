@@ -1,14 +1,12 @@
 package net.redreaper.monsterspellbooks.spells.hydro;
 
-import io.redspace.ironsspellbooks.api.config.DefaultConfig;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.spells.*;
-import io.redspace.ironsspellbooks.api.util.AnimationHolder;
-import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.damage.SpellDamageSource;
-import io.redspace.ironsspellbooks.entity.spells.AbstractConeProjectile;
-import io.redspace.ironsspellbooks.registries.SoundRegistry;
-import io.redspace.ironsspellbooks.spells.EntityCastData;
+import io.redspace.ironsspellbooks.config.spell_config.DefaultConfig;
+import io.redspace.ironsspellbooks.data.MagicData;
+import io.redspace.ironsspellbooks.spells.*;
+import io.redspace.ironsspellbooks.util.Utils;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.skillcasting.cast.CastSource;
+import io.redspace.skillcasting.cast.CastType;
 import net.acetheeldritchking.aces_spell_utils.registries.ASSchoolRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -21,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.spells.bubble_spray.BubbleSprayProjectile;
 import net.redreaper.monsterspellbooks.init.ModSounds;
-import net.redreaper.monsterspellbooks.init.ModSpellSchools;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -37,7 +34,7 @@ public class BubbleSpraySpell extends AbstractSpell {
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.UNCOMMON)
-            .setSchoolResource(ASSchoolRegistry.HYDRO_RESOURCE)
+            .setSchoolResource(ASSchoolRegistry.AQUA_RESOURCE)
             .setMaxLevel(10)
             .setCooldownSeconds(12)
             .build();

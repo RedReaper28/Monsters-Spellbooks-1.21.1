@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.utils;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.registries.EntityRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;

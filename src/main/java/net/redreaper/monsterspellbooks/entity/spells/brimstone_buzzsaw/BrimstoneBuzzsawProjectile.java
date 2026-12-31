@@ -1,6 +1,7 @@
 package net.redreaper.monsterspellbooks.entity.spells.brimstone_buzzsaw;
 
 import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.DamageSources;
@@ -23,10 +24,14 @@ import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import net.redreaper.monsterspellbooks.particle.ModParticleHelper;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public class BrimstoneBuzzsawProjectile extends AbstractMagicProjectile implements AntiMagicSusceptible {
     private int lifetimeInTicks = 20 * 10;
+    protected final List<UUID> victims = new ArrayList<>();
     int bounces;
 
     public BrimstoneBuzzsawProjectile(EntityType<? extends BrimstoneBuzzsawProjectile> entityType, Level level) {
@@ -122,14 +127,12 @@ public class BrimstoneBuzzsawProjectile extends AbstractMagicProjectile implemen
 
     @Override
     protected void onHitEntity(EntityHitResult pResult) {
-        super.onHitEntity(pResult);
+        Entity entity = pResult.getEntity();
 
-        DamageSources.applyDamage(pResult.getEntity(), getDamage(),
-                ModSpellRegistry.BRIMSTONE_BUZZSAW.get().getDamageSource(this, getOwner()));
-
-        if (pResult.getEntity() instanceof LivingEntity livingTarget)
-        {
-            livingTarget.addEffect(new MobEffectInstance(ModMobEffects.BRIMSTONE_FLAME, 400, 3));
+        if (!victims.contains(entity.getUUID())) {
+            victims.add(entity.getUUID());
+            if (DamageSources.applyDamage(entity, damage, ModSpellRegistry.BRIMSTONE_BUZZSAW.get().getDamageSource(this, getOwner())) && entity instanceof LivingEntity livingEntity)
+                livingEntity.addEffect(new MobEffectInstance(ModMobEffects.BRIMSTONE_FLAME, 160, 0));
         }
     }
 
@@ -152,10 +155,6 @@ public class BrimstoneBuzzsawProjectile extends AbstractMagicProjectile implemen
             this.discard();
         }
 
-    }
-
-    protected boolean canHitEntity(Entity entity) {
-        return entity != getOwner() && super.canHitEntity(entity);
     }
 
     public void onAntiMagic(MagicData playerMagicData) {

@@ -126,7 +126,7 @@ public class SoulScorchSpell extends AbstractSpell {
 
     @Override
     public SpellDamageSource getDamageSource(@Nullable Entity projectile, Entity attacker) {
-        return super.getDamageSource(projectile, attacker).setFireTicks(60);
+        return super.getDamageSource(projectile, attacker).setFireTicks(100);
     }
 
     private float getDamage(int spellLevel, LivingEntity caster) {

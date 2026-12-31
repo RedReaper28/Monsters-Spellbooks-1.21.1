@@ -1,7 +1,10 @@
 package net.redreaper.monsterspellbooks.init;
 
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.SchoolType;
+import io.redspace.skillcasting.skill.AbstractSkill;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.spells.blood.*;
@@ -19,59 +22,92 @@ import net.redreaper.monsterspellbooks.spells.necro.*;
 import net.redreaper.monsterspellbooks.spells.technomancy.SpinbladeSpell;
 import net.redreaper.monsterspellbooks.spells.technomancy.SummonDwarvenDronesSpell;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
-import static io.redspace.ironsspellbooks.api.registry.SpellRegistry.SPELL_REGISTRY_KEY;
+import static io.redspace.skillcasting.registry.SkillcastingRegistries.SKILL_REGISTRY;
 
 public class ModSpellRegistry {
-    public static final DeferredRegister<AbstractSpell> SPELLS = DeferredRegister.create(SPELL_REGISTRY_KEY, MonstersSpellbooks.MOD_ID);
+    private static final DeferredRegister<AbstractSkill> SPELLS = DeferredRegister.create(SKILL_REGISTRY, MonstersSpellbooks.MOD_ID);
 
+    private static final Map<SchoolType, List<io.redspace.ironsspellbooks.spells.AbstractSpell>> SCHOOLS_TO_SPELLS = new HashMap<>();
 
-    public static Supplier<AbstractSpell> registerSpell(AbstractSpell spell) {
-        return SPELLS.register(spell.getSpellName(), () -> spell);
+    public static void register(IEventBus eventBus) {
+        SPELLS.register(eventBus);
     }
 
     //BLOOD
-    public static final Supplier<AbstractSpell> BLOOD_PIERCE = registerSpell(new BloodPierceSpell());
-    public static final Supplier<AbstractSpell> BLOOD_THORN = registerSpell(new BloodThornSpell());
-    public static final Supplier<AbstractSpell> HYSTERIA = registerSpell(new HysteriaSpell());
-    public static final Supplier<AbstractSpell> VISCERAL_GRAPPLE = registerSpell(new VisceralGrappleSpell());
+    public static final DeferredHolder<AbstractSkill, BloodPierceSpell> BLOOD_PIERCE =
+            registerSpell("blood_pierce", BloodPierceSpell::new);
+    public static final DeferredHolder<AbstractSkill, BloodThornSpell> BLOOD_THORN =
+            registerSpell("blood_thorn", BloodThornSpell::new);
+    public static final DeferredHolder<AbstractSkill, HysteriaSpell> HYSTERIA =
+            registerSpell("hysteria", HysteriaSpell::new);
+    public static final DeferredHolder<AbstractSkill, VisceralGrappleSpell> VISCERAL_GRAPPLE =
+            registerSpell("visceral_grapple", VisceralGrappleSpell::new);
 
     //ENDER
-    public static final Supplier<AbstractSpell> CORRUPTED_BEACON_RAY = registerSpell(new CorruptedBeaconRaySpell());
-    public static final Supplier<AbstractSpell> DRAGON_CHARGE = registerSpell(new DragonChargeSpell());
-    public static final Supplier<AbstractSpell> ENDERSENT_SMASH = registerSpell(new EndersentSmashSpell());
-    public static final Supplier<AbstractSpell> FIRMAMENT_SPLITTER = registerSpell(new FirmamentSplitterSpell());
-    public static final Supplier<AbstractSpell> GRAVITY_WELL = registerSpell(new GravityWellSpell());
-    public static final Supplier<AbstractSpell> SPACE_BREAKER = registerSpell(new SpaceBreakerSpell());
-    public static final Supplier<AbstractSpell> SPACE_RUPTURE = registerSpell(new SpaceRuptureSpell());
-    public static final Supplier<AbstractSpell> UNSTABLE_TELEPORT = registerSpell(new UnstableTeleportSpell());
-    public static final Supplier<AbstractSpell> VOID_ARROWS = registerSpell(new VoidArrowsSpell());
+    public static final DeferredHolder<AbstractSkill, CorruptedBeaconRaySpell> CORRUPTED_BEACON_RAY =
+            registerSpell("corrupted_beacon_ray", CorruptedBeaconRaySpell::new);
+    public static final DeferredHolder<AbstractSkill, DragonChargeSpell> DRAGON_CHARGE =
+            registerSpell("dragon_charge", DragonChargeSpell::new);
+    public static final DeferredHolder<AbstractSkill, EndersentSmashSpell> ENDERSENT_SMASH =
+            registerSpell("endersent_smash", EndersentSmashSpell::new);
+    public static final DeferredHolder<AbstractSkill, GravityWellSpell> GRAVITY_WELL =
+            registerSpell("gravity_well", GravityWellSpell::new);
+    public static final DeferredHolder<AbstractSkill, SpaceBreakerSpell> SPACE_BREAKER =
+            registerSpell("space_breaker", SpaceBreakerSpell::new);
+    public static final DeferredHolder<AbstractSkill, SpaceRuptureSpell> SPACE_RUPTURE =
+            registerSpell("space_rupture", SpaceRuptureSpell::new);
+    public static final DeferredHolder<AbstractSkill, UnstableTeleportSpell> UNSTABLE_TELEPORT =
+            registerSpell("unstable_teleport", UnstableTeleportSpell::new);
+    public static final DeferredHolder<AbstractSkill, VoidArrowsSpell> VOID_ARROWS =
+            registerSpell("void_arrows", VoidArrowsSpell::new);
 
     //EVOCATION
-    public static final Supplier<AbstractSpell> ENCHANTERS_BOOST = registerSpell(new EnchantersStrengthSpell());
-    public static final Supplier<AbstractSpell> ENCHANTERS_PROTECTION = registerSpell(new EnchantersProtectionSpell());
-    public static final Supplier<AbstractSpell> SPELL_OF_UNDYING = registerSpell(new SpellOfUndyingSpell());
+    public static final DeferredHolder<AbstractSkill, EnchantersStrengthSpell> ENCHANTERS_STRENGTH =
+            registerSpell("enchanters_strength", EnchantersStrengthSpell::new);
+    public static final DeferredHolder<AbstractSkill, EnchantersProtectionSpell> ENCHANTERS_PROTECTION =
+            registerSpell("enchanters_protection", EnchantersProtectionSpell::new);
+    public static final DeferredHolder<AbstractSkill, SpellOfUndyingSpell> SPELL_OF_UNDYING =
+            registerSpell("spell_of_undying", SpellOfUndyingSpell::new);
 
     //FIRE
-    public static final Supplier<AbstractSpell> BRIMSTONE_BUZZSAW = registerSpell(new BrimstoneBuzzsawSpell());
-    public static final Supplier<AbstractSpell> BRIMSTONE_RAIN = registerSpell(new BrimstoneRainSpell());
-    public static final Supplier<AbstractSpell> BRIMSTONE_WRATH = registerSpell(new BrimstoneWrathSpell());
-    public static final Supplier<AbstractSpell> FRENZIED_BURST = registerSpell(new FrenziedBurstSpell());
-    public static final Supplier<AbstractSpell> FRENZIED_STORM = registerSpell(new FrenziedStormSpell());
-    public static final Supplier<AbstractSpell> FRENZY_SURGE = registerSpell(new FrenzySurgeSpell());
-    public static final Supplier<AbstractSpell> NAPALM_ORB = registerSpell(new NapalmOrbSpell());
-    public static final Supplier<AbstractSpell> OVERHEAT = registerSpell(new OverheatSpell());
-    public static final Supplier<AbstractSpell> WRATH = registerSpell(new WrathSpell());
+    public static final DeferredHolder<AbstractSkill, BrimstoneBuzzsawSpell> BRIMSTONE_BUZZSAW =
+            registerSpell("brimstone_buzzsaw", BrimstoneBuzzsawSpell::new);
+    public static final DeferredHolder<AbstractSkill, BrimstoneRainSpell> BRIMSTONE_RAIN =
+            registerSpell("brimstone_rain", BrimstoneRainSpell::new);
+    public static final DeferredHolder<AbstractSkill, BrimstoneWrathSpell> BRIMSTONE_WRATH =
+            registerSpell("brimstone_wrath", BrimstoneWrathSpell::new);
+    public static final DeferredHolder<AbstractSkill, FrenziedBurstSpell> FRENZIED_BURST =
+            registerSpell("frenzied_burst", FrenziedBurstSpell::new);
+    public static final DeferredHolder<AbstractSkill, FrenziedStormSpell> FRENZIED_STORM =
+            registerSpell("frenzied_storm", FrenziedStormSpell::new);
+    public static final DeferredHolder<AbstractSkill, FrenzySurgeSpell> FRENZY_SURGE =
+            registerSpell("frenzy_surge", FrenzySurgeSpell::new);
+    public static final DeferredHolder<AbstractSkill, NapalmOrbSpell> NAPALM_ORB =
+            registerSpell("napalm_orb", NapalmOrbSpell::new);
+    public static final DeferredHolder<AbstractSkill, OverheatSpell> OVERHEAT =
+            registerSpell("overheat", OverheatSpell::new);
+    public static final DeferredHolder<AbstractSkill, WrathSpell> WRATH =
+            registerSpell("wrath", WrathSpell::new);
 
     //HOLY
-    public static final Supplier<AbstractSpell> DIVINE_INTERVENTION = registerSpell(new DivineInterventionSpell());
-    public static final Supplier<AbstractSpell> HALLOW_SLASH = registerSpell(new HallowSlashSpell());
-    public static final Supplier<AbstractSpell> PALADIN_THROW = registerSpell(new PaladinThrowSpell());
-    public static final Supplier<AbstractSpell> SUMMON_AEGIS_PATROL = registerSpell(new SummonAegisPatrolSpell());
+    public static final DeferredHolder<AbstractSkill, DivineInterventionSpell> DIVINE_INTERVENTION =
+            registerSpell("divine_intervention", DivineInterventionSpell::new);
+    public static final DeferredHolder<AbstractSkill, HallowSlashSpell> HALLOW_SLASH =
+            registerSpell("hallow_slash", HallowSlashSpell::new);
+    public static final DeferredHolder<AbstractSkill, PaladinThrowSpell> PALADIN_THROW =
+            registerSpell("paladin_throw", PaladinThrowSpell::new);
+    public static final DeferredHolder<AbstractSkill, SummonAegisPatrolSpell> SUMMON_AEGIS_PATROL =
+            registerSpell("summon_aegis_patrol", SummonAegisPatrolSpell::new);
 
     //HYDRO
-    public static final Supplier<AbstractSpell> BUBBLE_SPRAY = registerSpell(new BubbleSpraySpell());
+    public static final DeferredHolder<AbstractSkill, BubbleSpraySpell> BUBBLE_SPRAY =
+            registerSpell("bubble_spray", BubbleSpraySpell::new);
+
     public static final Supplier<AbstractSpell> EFFERVESCENCE_BUBBLE = registerSpell(new EffervescenceBubbleSpell());
     public static final Supplier<AbstractSpell> GLOW_INK_RELEASE = registerSpell(new GlowInkReleaseSpell());
     public static final Supplier<AbstractSpell> INK_BOMB = registerSpell(new InkBombSpell());
@@ -140,8 +176,7 @@ public class ModSpellRegistry {
     public static final Supplier<AbstractSpell> SPINBLADE = registerSpell(new SpinbladeSpell());
     public static final Supplier<AbstractSpell> SUMMON_DWARVEN_DRONES = registerSpell(new SummonDwarvenDronesSpell());
 
-    public static void register(IEventBus eventBus)
-    {
-        SPELLS.register(eventBus);
+    private static <T extends AbstractSpell> DeferredHolder<AbstractSkill, T> registerSpell(String name, Supplier<T> skill) {
+        return SPELLS.register(name, skill);
     }
 }
