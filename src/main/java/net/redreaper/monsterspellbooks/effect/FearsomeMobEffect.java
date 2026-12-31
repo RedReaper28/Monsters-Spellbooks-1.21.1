@@ -14,7 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
 
-import static io.redspace.ironsspellbooks.api.util.Utils.random;
+import static io.redspace.ironsspellbooks.util.Utils.random;
 
 @EventBusSubscriber
 public class FearsomeMobEffect extends MagicMobEffect implements ISyncedMobEffect {

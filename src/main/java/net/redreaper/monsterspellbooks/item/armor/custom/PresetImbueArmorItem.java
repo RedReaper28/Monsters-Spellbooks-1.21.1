@@ -3,7 +3,7 @@ package net.redreaper.monsterspellbooks.item.armor.custom;
 import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
+import io.redspace.skillcasting.skill.SkillData;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.armor.ExtendedGeoArmorItem;
 import net.minecraft.core.Holder;
@@ -17,7 +17,7 @@ import java.util.List;
 
 public abstract class PresetImbueArmorItem extends ModImbuableExtendedGeoArmorItem implements IPresetSpellContainer {
 
-    List<SpellData> spellData = null;
+    List<SkillData> spellData = null;
     SpellDataRegistryHolder[] spellDataRegistryHolders;
 
     public PresetImbueArmorItem(Holder<ArmorMaterial> pMaterial, Type pType, Properties pProperties, SpellDataRegistryHolder[] spellDataRegistryHolders, AttributeContainer... attributes) {
@@ -25,7 +25,7 @@ public abstract class PresetImbueArmorItem extends ModImbuableExtendedGeoArmorIt
         this.spellDataRegistryHolders = spellDataRegistryHolders;
     }
 
-    public List<SpellData> getSpells() {
+    public List<SkillData> getSpells() {
         if (spellData == null) {
             spellData = Arrays.stream(spellDataRegistryHolders).map(SpellDataRegistryHolder::getSpellData).toList();
             spellDataRegistryHolders = null;

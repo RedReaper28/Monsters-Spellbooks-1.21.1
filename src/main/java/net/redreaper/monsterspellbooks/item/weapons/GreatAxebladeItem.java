@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.item.weapons;
 
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
+import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import net.minecraft.world.item.Rarity;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
 import net.redreaper.monsterspellbooks.item.extended.magic_axe.ExtendedAxeItem;

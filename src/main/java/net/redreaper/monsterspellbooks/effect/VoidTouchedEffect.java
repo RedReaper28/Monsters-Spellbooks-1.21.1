@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.effect;
 
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.effect.ISyncedMobEffect;
 import io.redspace.ironsspellbooks.effect.MagicMobEffect;
 import io.redspace.ironsspellbooks.network.particles.FieryExplosionParticlesPacket;

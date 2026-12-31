@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.utils.goals;
 
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.entity.mobs.wizards.GenericAnimatedWarlockAttackGoal;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.world.entity.LivingEntity;

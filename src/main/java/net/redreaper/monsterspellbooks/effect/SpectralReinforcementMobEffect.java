@@ -1,8 +1,8 @@
 package net.redreaper.monsterspellbooks.effect;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.damage.SpellDamageSource;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
+import io.redspace.ironsspellbooks.spells.SpellDamageSource;
 import io.redspace.ironsspellbooks.effect.MagicMobEffect;
 import io.redspace.ironsspellbooks.entity.spells.wisp.WispEntity;
 import net.minecraft.world.effect.MobEffectCategory;

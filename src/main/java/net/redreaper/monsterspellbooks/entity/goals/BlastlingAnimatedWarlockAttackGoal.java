@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.entity.goals;
 
-import io.redspace.ironsspellbooks.entity.mobs.goals.melee.AttackKeyframe;
+import io.redspace.skillcasting.animation.AttackKeyframe;
 import io.redspace.ironsspellbooks.entity.mobs.wizards.GenericAnimatedWarlockAttackGoal;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.world.entity.LivingEntity;

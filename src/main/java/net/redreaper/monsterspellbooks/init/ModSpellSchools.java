@@ -1,7 +1,7 @@
 package net.redreaper.monsterspellbooks.init;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.spells.SchoolType;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.spells.SchoolType;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.ChatFormatting;
@@ -14,7 +14,7 @@ import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 
 import java.util.function.Supplier;
 
-import static io.redspace.ironsspellbooks.api.registry.SchoolRegistry.SCHOOL_REGISTRY_KEY;
+import static io.redspace.ironsspellbooks.registries.SchoolRegistry.SCHOOL_REGISTRY_KEY;
 
 public class ModSpellSchools  {
     private static final DeferredRegister<SchoolType> MONSTER_SCHOOLS = DeferredRegister.create(SCHOOL_REGISTRY_KEY, MonstersSpellbooks.MOD_ID);

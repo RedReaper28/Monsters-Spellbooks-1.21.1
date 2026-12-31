@@ -1,8 +1,9 @@
 package net.redreaper.monsterspellbooks.item.curios.necklace;
 
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.compat.Curios;
 import io.redspace.ironsspellbooks.item.curios.SimpleDescriptiveCurio;
 import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
@@ -22,7 +23,7 @@ public class ColdConjurerTalisman extends SimpleDescriptiveCurio {
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation id, ItemStack stack) {
         Multimap<Holder<Attribute>, AttributeModifier> attr = LinkedHashMultimap.create();
         attr.put(AttributeRegistry.ICE_SPELL_POWER, new AttributeModifier(id, 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        attr.put(AttributeRegistry.SUMMON_DAMAGE, new AttributeModifier(id, (double)0.10F, AttributeModifier.Operation.ADD_VALUE));
+        attr.put(SkillcastingAttributes.SUMMON_DAMAGE, new AttributeModifier(id, (double)0.10F, AttributeModifier.Operation.ADD_VALUE));
         return attr;
     }
 }

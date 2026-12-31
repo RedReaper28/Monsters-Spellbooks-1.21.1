@@ -1,8 +1,8 @@
 package net.redreaper.monsterspellbooks.item.weapons.arcane_flintlock;
 
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.data.MagicData;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.entity.spells.firebolt.FireboltProjectile;
 import io.redspace.ironsspellbooks.util.MinecraftInstanceHelper;
 import net.minecraft.ChatFormatting;
@@ -59,7 +59,7 @@ public class DecrepitFlintlock extends ProjectileWeaponItem {
             level.addFreshEntity(firebolt);
 
             int manaConsume = MAX_MANA_COST + getManaOnUse(stack, player);
-            MagicData playerMana = MagicData.getPlayerMagicData(player);
+            MagicData playerMana = MagicData.get(player);
             if (!player.isCreative()) {
                 playerMana.addMana(-(f * manaConsume));
             }
@@ -112,7 +112,7 @@ public class DecrepitFlintlock extends ProjectileWeaponItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player,   InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
-        MagicData magicData = MagicData.getPlayerMagicData(player);
+        MagicData magicData = MagicData.get(player);
         if (magicData.getMana() < (MAX_MANA_COST + getManaOnUse(itemstack, player)) && !player.isCreative()) {
             if (player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable("ui.monsterspellbooks.magic_weapon_not_enough_mana").withStyle(ChatFormatting.RED)));

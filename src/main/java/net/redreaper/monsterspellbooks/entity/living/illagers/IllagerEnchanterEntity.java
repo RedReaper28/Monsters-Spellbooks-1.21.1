@@ -1,8 +1,9 @@
 package net.redreaper.monsterspellbooks.entity.living.illagers;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.entity.mobs.SupportMob;
 import io.redspace.ironsspellbooks.entity.mobs.goals.*;
 import net.minecraft.sounds.SoundEvent;
@@ -88,7 +89,7 @@ public class IllagerEnchanterEntity extends AbstractSpellCastingIllager implemen
                 .add(Attributes.ATTACK_KNOCKBACK, 0.0)
                 .add(Attributes.MAX_HEALTH, 20.0)
                 .add(Attributes.FOLLOW_RANGE, 30.0)
-                .add(AttributeRegistry.CAST_TIME_REDUCTION, 2)
+                .add(SkillcastingAttributes.CAST_TIME_REDUCTION, 2)
                 .add(Attributes.MOVEMENT_SPEED, .25);
     }
 

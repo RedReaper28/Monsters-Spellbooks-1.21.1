@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.effect;
 
-import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.data.MagicData;
 import io.redspace.ironsspellbooks.effect.MagicMobEffect;
 import io.redspace.ironsspellbooks.network.SyncManaPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,7 +20,7 @@ public class SoulRendMobEffect extends MagicMobEffect {
     @Override
     public void applyInstantenousEffect(@Nullable Entity pSource, @Nullable Entity pIndirectSource, LivingEntity livingEntity, int pAmplifier, double pHealth) {
         int manaAdd = (int) (pAmplifier * -0.5f);
-        MagicData pmg = MagicData.getPlayerMagicData(livingEntity);
+        MagicData pmg = MagicData.get(livingEntity);
         if (pmg.getMana() > 100) {
             pmg.setMana(pmg.getMana() + manaAdd);
             if (livingEntity instanceof ServerPlayer serverPlayer) {

@@ -1,7 +1,7 @@
 package net.redreaper.monsterspellbooks.init;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import io.redspace.ironsspellbooks.player.ExtendedKeyMapping;
+import io.redspace.skillcasting.client.keybinds.ExtendedKeyMapping;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

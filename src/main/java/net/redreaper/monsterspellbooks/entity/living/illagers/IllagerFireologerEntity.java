@@ -1,8 +1,9 @@
 package net.redreaper.monsterspellbooks.entity.living.illagers;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.entity.mobs.goals.SpellBarrageGoal;
 import io.redspace.ironsspellbooks.entity.mobs.goals.WizardAttackGoal;
 import io.redspace.ironsspellbooks.entity.mobs.goals.WizardRecoverGoal;
@@ -91,7 +92,7 @@ public class IllagerFireologerEntity extends AbstractSpellCastingIllager impleme
                 .add(Attributes.ATTACK_KNOCKBACK, 0.0)
                 .add(Attributes.MAX_HEALTH, 30.0)
                 .add(Attributes.FOLLOW_RANGE, 32)
-                .add(AttributeRegistry.CAST_TIME_REDUCTION, 1.5)
+                .add(SkillcastingAttributes.CAST_TIME_REDUCTION, 1.5)
                 .add(Attributes.MOVEMENT_SPEED, .25);
     }
 

@@ -1,9 +1,9 @@
 package net.redreaper.monsterspellbooks.item.weapons.necromancer_trident;
 
-import io.redspace.ironsspellbooks.api.item.curios.AffinityData;
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
+import io.redspace.ironsspellbooks.data.AffinityData;
+import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.data.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.item.UniqueItem;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
@@ -84,7 +84,7 @@ public class NecromancerTridentItem extends MagicSwordItem implements UniqueItem
             level.addFreshEntity(spiritArrow);
 
             int manaConsume = MAX_MANA_COST + getManaOnUse(stack, player);
-            MagicData playerMana = MagicData.getPlayerMagicData(player);
+            MagicData playerMana = MagicData.get(player);
             if (!player.isCreative()) {
                 playerMana.addMana(-(f * manaConsume));
             }
@@ -126,7 +126,7 @@ public class NecromancerTridentItem extends MagicSwordItem implements UniqueItem
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
-        MagicData magicData = MagicData.getPlayerMagicData(player);
+        MagicData magicData = MagicData.get(player);
         if (magicData.getMana() < (MAX_MANA_COST + getManaOnUse(itemstack, player)) && !player.isCreative()) {
             if (player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable("ui.monsterspellbooks.magic_weapon_not_enough_mana").withStyle(ChatFormatting.RED)));

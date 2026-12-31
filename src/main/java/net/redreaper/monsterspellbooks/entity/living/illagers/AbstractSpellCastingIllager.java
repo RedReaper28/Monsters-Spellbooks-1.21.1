@@ -3,14 +3,14 @@ package net.redreaper.monsterspellbooks.entity.living.illagers;
 import com.google.common.collect.Maps;
 import io.redspace.ironsspellbooks.IronsSpellbooks;
 import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.data.MagicData;
 import io.redspace.ironsspellbooks.api.magic.SpellSelectionManager;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import io.redspace.ironsspellbooks.api.spells.CastSource;
-import io.redspace.ironsspellbooks.api.spells.CastType;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.skillcasting.cast.CastSource;
+import io.redspace.skillcasting.cast.CastType;
+import io.redspace.skillcasting.skill.SkillData;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData;
 import io.redspace.ironsspellbooks.spells.ender.TeleportSpell;
 import io.redspace.ironsspellbooks.spells.fire.BurningDashSpell;
@@ -56,7 +56,7 @@ public class AbstractSpellCastingIllager extends AbstractIllager implements GeoE
     private final MagicData playerMagicData = new MagicData(true);
     private static final AttributeModifier SPEED_MODIFIER_DRINKING = new AttributeModifier(IronsSpellbooks.id("potion_slowdown"), -0.15D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
-    private @Nullable SpellData castingSpell;
+    private @Nullable SkillData castingSpell;
     private final HashMap<String, AbstractSpell> spells = Maps.newHashMap();
     private int drinkTime;
     public boolean hasUsedSingleAttack;
@@ -318,7 +318,7 @@ public class AbstractSpellCastingIllager extends AbstractIllager implements GeoE
             cancelCastAnimation = false;
         }
 
-        castingSpell = new SpellData(spell, spellLevel);
+        castingSpell = new SkillData(spell, spellLevel);
 
         if (getTarget() != null) {
             forceLookAtTarget(getTarget());

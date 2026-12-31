@@ -1,7 +1,7 @@
 package net.redreaper.monsterspellbooks.init;
 
-import io.redspace.ironsspellbooks.api.attribute.MagicPercentAttribute;
-import io.redspace.ironsspellbooks.api.attribute.MagicRangedAttribute;
+import net.neoforged.neoforge.common.PercentageAttribute;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.bus.api.IEventBus;
@@ -40,21 +40,21 @@ public class ModAtributeRegistry {
     private static DeferredHolder<Attribute, Attribute> registerResistanceAttribute(String id)
     {
         return ATTRIBUTES.register(id + "_magic_resist", () ->
-                (new MagicPercentAttribute ("attribute.monsterspellbooks." + id + "_magic_resist",
+                (new PercentageAttribute ("attribute.monsterspellbooks." + id + "_magic_resist",
                         1.0D, -100, 100).setSyncable(true)));
     }
 
     private static DeferredHolder<Attribute, Attribute> registerPowerAttribute(String id)
     {
         return ATTRIBUTES.register(id + "_spell_power", () ->
-                (new MagicPercentAttribute ("attribute.monsterspellbooks." + id + "_spell_power",
+                (new PercentageAttribute ("attribute.monsterspellbooks." + id + "_spell_power",
                         1.0D, -100, 100).setSyncable(true)));
     }
 
     private static DeferredHolder<Attribute, Attribute> registerAttribute(String id)
     {
         return ATTRIBUTES.register(id, () ->
-                (new MagicPercentAttribute("attribute.aces_spell_utils." + id,
+                (new PercentageAttribute("attribute.aces_spell_utils." + id,
                         1.0D, -100, 100).setSyncable(true)));
     }
 }

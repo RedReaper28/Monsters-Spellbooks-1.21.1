@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.item.staves.frozen_commander;
 
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
+import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.weapons.ASWeaponTiers;
 import net.acetheeldritchking.aces_spell_utils.items.weapons.MagicGunItem;
@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.redreaper.monsterspellbooks.init.ModDispatcher;
 import net.redreaper.monsterspellbooks.init.ModStaffMaterials;
 
-public class FrozenCommanderStaffItem extends MagicGunItem {
+public class FrozenCommanderStaffItem extends wither_nova {
     public final ModDispatcher dispatcher = new ModDispatcher();
     public FrozenCommanderStaffItem() {
         super(

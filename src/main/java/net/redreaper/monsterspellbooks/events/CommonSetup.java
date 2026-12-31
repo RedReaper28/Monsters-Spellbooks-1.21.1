@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.events;
 
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.util.Utils;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.level.levelgen.Heightmap;

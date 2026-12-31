@@ -1,6 +1,7 @@
 package net.redreaper.monsterspellbooks.item.armor.tierHybrid;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import net.acetheeldritchking.aces_spell_utils.entity.render.armor.EmissiveGenericCustomArmorRenderer;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.armor.ImbuableExtendedGeoArmorItem;
@@ -23,7 +24,7 @@ public class DwarvenEngineerArmorItem extends ImbuableExtendedGeoArmorItem {
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 125, AttributeModifier.Operation.ADD_VALUE),
                 new AttributeContainer(AttributeRegistry.LIGHTNING_SPELL_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(ASAttributeRegistry.TECHNOMANCY_MAGIC_POWER,0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.CAST_TIME_REDUCTION, 0.05F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                new AttributeContainer(SkillcastingAttributes.CAST_TIME_REDUCTION, 0.05F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
         );
     }
 

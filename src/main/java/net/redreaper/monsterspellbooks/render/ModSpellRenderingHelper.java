@@ -3,8 +3,8 @@ package net.redreaper.monsterspellbooks.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.data.MagicData;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData;
 import io.redspace.ironsspellbooks.spells.CastingMobAimingData;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -67,7 +67,7 @@ public class ModSpellRenderingHelper {
         Vec3 start = Vec3.ZERO;
         Vec3 end;
         Vec3 rayEndPos;
-        if (entity instanceof Mob mob && MagicData.getPlayerMagicData(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
+        if (entity instanceof Mob mob && MagicData.get(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
             rayEndPos = aimingData.getAimPosition(partialTicks);
         } else {
             rayEndPos = Utils.raycastForEntity(entity.level(), entity, BrimstoneWrathSpell.getRange(0), true).getLocation();
@@ -120,7 +120,7 @@ public class ModSpellRenderingHelper {
         Vec3 start = Vec3.ZERO;
         Vec3 end;
         Vec3 rayEndPos;
-        if (entity instanceof Mob mob && MagicData.getPlayerMagicData(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
+        if (entity instanceof Mob mob && MagicData.get(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
             rayEndPos = aimingData.getAimPosition(partialTicks);
         } else {
             rayEndPos = Utils.raycastForEntity(entity.level(), entity, WitherNovaSpell.getRange(0), true).getLocation();
@@ -173,7 +173,7 @@ public class ModSpellRenderingHelper {
         Vec3 start = Vec3.ZERO;
         Vec3 end;
         Vec3 rayEndPos;
-        if (entity instanceof Mob mob && MagicData.getPlayerMagicData(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
+        if (entity instanceof Mob mob && MagicData.get(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
             rayEndPos = aimingData.getAimPosition(partialTicks);
         } else {
             rayEndPos = Utils.raycastForEntity(entity.level(), entity, CorruptedBeaconRaySpell.getRange(0), true).getLocation();
@@ -227,7 +227,7 @@ public class ModSpellRenderingHelper {
         Vec3 start = Vec3.ZERO;
         Vec3 end;
         Vec3 rayEndPos;
-        if (entity instanceof Mob mob && MagicData.getPlayerMagicData(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
+        if (entity instanceof Mob mob && MagicData.get(mob).getAdditionalCastData() instanceof CastingMobAimingData aimingData) {
             rayEndPos = aimingData.getAimPosition(partialTicks);
         } else {
             rayEndPos = Utils.raycastForEntity(entity.level(), entity, CorruptedBeaconRaySpell.getRange(0), true).getLocation();

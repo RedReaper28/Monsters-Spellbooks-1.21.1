@@ -1,6 +1,7 @@
 package net.redreaper.monsterspellbooks.init;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
 import io.redspace.ironsspellbooks.item.weapons.IronsWeaponTier;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
@@ -58,6 +59,6 @@ public class ModStaffMaterials implements IronsWeaponTier {
         FROZEN_COMMANDER = new ModStaffMaterials(10, -3, new AttributeContainer[]{
                 new AttributeContainer(ModAtributeRegistry.NECRO_MAGIC_POWER, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(AttributeRegistry.ICE_SPELL_POWER, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-                new AttributeContainer(AttributeRegistry.SUMMON_DAMAGE, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)});
+                new AttributeContainer(SkillcastingAttributes.SUMMON_DAMAGE, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)});
     }
 }

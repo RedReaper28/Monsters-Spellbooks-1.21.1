@@ -4,7 +4,7 @@ import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable;
-import io.redspace.ironsspellbooks.api.spells.SpellData;
+import io.redspace.skillcasting.skill.SkillData;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
@@ -14,7 +14,7 @@ import java.util.List;
 
 public class PresetImbueAxeItem extends ExtendedAxeItem implements IPresetSpellContainer {
 
-    List<SpellData> spellData = null;
+    List<SkillData> spellData = null;
     SpellDataRegistryHolder[] spellDataRegistryHolders;
 
     public PresetImbueAxeItem(Tier pTier, Properties pProperties, SpellDataRegistryHolder[] spellDataRegistryHolders) {
@@ -22,7 +22,7 @@ public class PresetImbueAxeItem extends ExtendedAxeItem implements IPresetSpellC
         this.spellDataRegistryHolders = spellDataRegistryHolders;
     }
 
-    public List<SpellData> getSpells()
+    public List<SkillData> getSpells()
     {
         if (this.spellData == null)
         {
@@ -39,7 +39,7 @@ public class PresetImbueAxeItem extends ExtendedAxeItem implements IPresetSpellC
         {
             if (!ISpellContainer.isSpellContainer(itemStack))
             {
-                List<SpellData> spells = this.getSpells();
+                List<SkillData> spells = this.getSpells();
                 ISpellContainerMutable spellContainer = ISpellContainer.create(spells.size(), true, false).mutableCopy();
                 spells.forEach((spellData) -> {
                     spellContainer.addSpell(spellData.getSpell(), spellData.getLevel(), true);

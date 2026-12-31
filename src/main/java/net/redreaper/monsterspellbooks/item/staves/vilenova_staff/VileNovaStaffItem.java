@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.item.staves.vilenova_staff;
 
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
+import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.item.weapons.StaffItem;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

@@ -150,6 +150,6 @@ public class UnstableTeleportSpell extends AbstractSpell {
 
     @Override
     public AnimationHolder getCastStartAnimation() {
-        return AnimationHolder.none();
+        return AnimationHolder.stop();
     }
 }

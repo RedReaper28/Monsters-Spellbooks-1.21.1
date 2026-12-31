@@ -1,6 +1,6 @@
 package net.redreaper.monsterspellbooks.item.staves.brimstone_orochi;
 
-import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
+import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import net.acetheeldritchking.aces_spell_utils.items.example.items.weapons.ASWeaponTiers;
 import net.acetheeldritchking.aces_spell_utils.items.weapons.MagicGunItem;

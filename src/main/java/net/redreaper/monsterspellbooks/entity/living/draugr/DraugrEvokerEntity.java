@@ -1,8 +1,9 @@
 package net.redreaper.monsterspellbooks.entity.living.draugr;
 
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
-import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.NeutralWizard;
 import io.redspace.ironsspellbooks.entity.mobs.goals.*;
 import net.minecraft.sounds.SoundEvent;
@@ -92,7 +93,7 @@ public class DraugrEvokerEntity extends DraugrIllagerEntity implements Enemy {
                 .add(Attributes.FOLLOW_RANGE, 24.0)
                 .add(AttributeRegistry.ICE_SPELL_POWER, 2.5)
                 .add(ModAtributeRegistry.NECRO_MAGIC_POWER, 2.5)
-                .add(AttributeRegistry.CAST_TIME_REDUCTION, 2)
+                .add(SkillcastingAttributes.CAST_TIME_REDUCTION, 2)
                 .add(Attributes.MOVEMENT_SPEED, .20);
     }
 
