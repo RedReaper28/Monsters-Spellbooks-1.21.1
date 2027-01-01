@@ -4,12 +4,12 @@ import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.compat.Curios;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
-import net.acetheeldritchking.aces_spell_utils.items.curios.PresetImbueCurio;
+import io.redspace.skillcasting.skill.SkillData;
+import net.acetheeldritchking.aces_spell_utils.items.curios.ImbueableCurioItem;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.core.Holder;
@@ -27,15 +27,14 @@ import top.theillusivec4.curios.api.SlotContext;
 import java.util.List;
 import java.util.Map;
 
-public class ThunderingQuiverItem extends PresetImbueCurio {
+public class ThunderingQuiverItem extends ImbueableCurioItem {
     public ThunderingQuiverItem() {
-        super(ItemPropertiesHelper.equipment().stacksTo(1).fireResistant().rarity(ASRarities.SCULK_RARITY_PROXY.getValue()), Curios.NECKLACE_SLOT,
-                SpellDataRegistryHolder.of(new SpellDataRegistryHolder(ModSpellRegistry.VOLTAIC_MULTISHOT, 8)));
+        super((new Item.Properties()).stacksTo(1).fireResistant().rarity(ASRarities.AQUATIC_RARITY_PROXY.getValue()), Curios.NECKLACE_SLOT, new SkillData[]{new SkillData(ModSpellRegistry.VOLTAIC_MULTISHOT, 8)});
     }
 
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation id, ItemStack stack) {
         Multimap<Holder<Attribute>, AttributeModifier> attr = LinkedHashMultimap.create();
-        attr.put(AttributeRegistry.LIGHTNING_SPELL_POWER, new AttributeModifier(id, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        attr.put(AttributeRegistry.SPELL_PROJECTILE_SPEED, new AttributeModifier(id, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         attr.put(ASAttributeRegistry.MAGIC_PROJECTILE_DAMAGE, new AttributeModifier(id, 0.50, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         attr.put(ASAttributeRegistry.MAGIC_PROJECTILE_CRIT_CHANCE, new AttributeModifier(id, 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         attr.put(ASAttributeRegistry.MAGIC_PROJECTILE_CRIT_DAMAGE, new AttributeModifier(id, 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
@@ -52,10 +51,5 @@ public class ThunderingQuiverItem extends PresetImbueCurio {
         }
     }
 
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack != null) {
-            super.initializeSpellContainer(itemStack);
-            itemStack.set(ComponentRegistry.AFFINITY_COMPONENT, new AffinityData(Map.of(ModSpellRegistry.VOLTAIC_MULTISHOT.get().getSpellResource(), 2)));
-        }
-    }
+
 }

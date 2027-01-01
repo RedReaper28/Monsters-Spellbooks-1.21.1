@@ -48,7 +48,7 @@ public class EnchantersProtectionMobEffect extends MagicMobEffect implements ISy
         return Math.min(0.75f, (REDUCTION_PER_LEVEL * amplifier) * multiplier);
     }
 
-    public static float getPercentForAmplifier(int amplifier, @Nullable LivingEntity livingEntity) {
+    public static float getPercentForAmplifier(int amplifier) {
         return (1 + amplifier) * PERCENT_PER_AMPLIFIER;
     }
 }

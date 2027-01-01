@@ -2,24 +2,20 @@ package net.redreaper.monsterspellbooks.events;
 
 import io.redspace.ironsspellbooks.events.config.ModifyDefaultConfigValuesEvent;
 import io.redspace.ironsspellbooks.config.spell_config.SpellConfigParameter;
-import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
-import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
 import io.redspace.ironsspellbooks.registries.SchoolRegistry;
-import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.spells.SpellDamageSource;
 import io.redspace.ironsspellbooks.effect.ImmolateEffect;
-import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.entity.spells.poison_cloud.PoisonCloud;
-import io.redspace.ironsspellbooks.entity.spells.poison_cloud.PoisonSplash;
 import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import io.redspace.ironsspellbooks.spells.blood.RaiseDeadSpell;
 import io.redspace.ironsspellbooks.spells.blood.WitherSkullSpell;
-import io.redspace.ironsspellbooks.spells.evocation.GustSpell;
 import io.redspace.ironsspellbooks.spells.evocation.SlowSpell;
+import io.redspace.skillcasting.event.SkillCastEvent;
+import io.redspace.skillcasting.summon.ISummon;
 import net.acetheeldritchking.aces_spell_utils.utils.ASUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -78,12 +74,11 @@ public class ServerEvents {
     }
 
     @SubscribeEvent
-    public static void onPlayerCastEvent(SpellPreCastEvent event) {
-        var entity = event.getEntity();
-        var spell = SpellRegistry.getSpell(event.getSpellId());
+    public static void onPlayerCastEvent(SkillCastEvent.PreCast event) {
+        var entity = event.getCastContext().entityOwner();
 
-        boolean isCursed = entity.hasEffect(ModMobEffects.CURSE);
         if (entity instanceof ServerPlayer player && !player.level().isClientSide()) {
+            boolean isCursed = player.hasEffect(ModMobEffects.CURSE);
             if (isCursed) {
                 event.setCanceled(true);
                 int time = Objects.requireNonNull(player.getEffect(ModMobEffects.CURSE)).getDuration();
@@ -129,7 +124,7 @@ public class ServerEvents {
             }
         }
 
-        if (entityAttacker instanceof IMagicSummon summon && summon.getSummoner() instanceof Player summoner) {
+        if (entityAttacker instanceof ISummon summon && summon.getSummoner() instanceof Player summoner) {
             if (ASUtils.hasCurio(summoner, ModItems.COLD_CONJURER_TALISMAN.get())) {
                 Utils.addFreezeTicks(entityTarget, 120);
             }
@@ -141,7 +136,7 @@ public class ServerEvents {
         var livingEntity = event.getEntity();
         var target = event.getEntity();
 
-        if ((livingEntity instanceof ServerPlayer) || (livingEntity instanceof IMagicEntity)) {
+        if ((livingEntity instanceof ServerPlayer)) {
             if (livingEntity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.FLESH_MAIDEN) && event.getSource().is(ISSDamageTypes.HEARTSTOP)) {
                 event.setCanceled(true);
                 return;

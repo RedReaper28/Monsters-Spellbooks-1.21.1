@@ -4,15 +4,13 @@ import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.SpellBook;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
-import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.redreaper.monsterspellbooks.init.ModAtributeRegistry;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import net.redreaper.monsterspellbooks.utils.ModRarities;
 import org.jetbrains.annotations.NotNull;
@@ -22,8 +20,13 @@ import java.util.Map;
 
 public class EnchantingTomeItem extends SpellBook {
     public EnchantingTomeItem() {
-        super(10, ItemPropertiesHelper.equipment().fireResistant().stacksTo(1).rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()));
-        withSpellbookAttributes(new AttributeContainer(AttributeRegistry.EVOCATION_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+        super(12, (new Item.Properties()).fireResistant().rarity(ModRarities.ILLAGER_RARITY_PROXY.getValue()).component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(
+                ModSpellRegistry.ENCHANTERS_PROTECTION, 2,
+                ModSpellRegistry.ENCHANTERS_STRENGTH, 2
+        ))));
+        withSpellbookAttributes(
+                new AttributeContainer(AttributeRegistry.SPELL_HEALING, .25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                new AttributeContainer(AttributeRegistry.SPELL_EFFECT_DURATION, .25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 200, AttributeModifier.Operation.ADD_VALUE));
     }
 
@@ -37,16 +40,5 @@ public class EnchantingTomeItem extends SpellBook {
         }
     }
 
-    @Override
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
 
-        super.initializeSpellContainer(itemStack);
-        AffinityData.set(itemStack, new AffinityData(Map.of(
-                ModSpellRegistry.ENCHANTERS_PROTECTION.get().getSpellResource(), 1,
-                ModSpellRegistry.ENCHANTERS_BOOST.get().getSpellResource(), 1
-        )));
-    }
 }

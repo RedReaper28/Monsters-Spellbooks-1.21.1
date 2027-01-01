@@ -1,43 +1,44 @@
 package net.redreaper.monsterspellbooks.item.curios.hands;
 
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.skillcasting.registry.SkillcastingAttributes;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
-import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.compat.Curios;
-import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
+import io.redspace.skillcasting.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.items.curios.ImbueableCurioItem;
-import net.acetheeldritchking.aces_spell_utils.items.curios.PresetImbueCurio;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.List;
 import java.util.Map;
 
-public class IgnitionGloveItem extends PresetImbueCurio {
+public class IgnitionGloveItem extends ImbueableCurioItem {
     public IgnitionGloveItem() {
-        super(ItemPropertiesHelper.equipment().stacksTo(1).fireResistant().rarity(ASRarities.ARID_RARITY_PROXY.getValue()), Curios.NECKLACE_SLOT,
-                SpellDataRegistryHolder.of(new SpellDataRegistryHolder(SpellRegistry.SCORCH_SPELL, 8)));
+        super((new Item.Properties()).stacksTo(1).fireResistant().rarity(ASRarities.ARID_RARITY_PROXY.getValue()).
+                        component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(SpellRegistry.SCORCH_SPELL, 2))) , Curios.NECKLACE_SLOT,
+                new SkillData(SpellRegistry.SCORCH_SPELL, 10));
     }
 
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation id, ItemStack stack) {
         Multimap<Holder<Attribute>, AttributeModifier> attr = LinkedHashMultimap.create();
-        attr.put(AttributeRegistry.FIRE_SPELL_POWER, new AttributeModifier(id, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        attr.put(SkillcastingAttributes.CAST_TIME_REDUCTION, new AttributeModifier(id, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        attr.put(SkillcastingAttributes.COOLDOWN_REDUCTION, new AttributeModifier(id, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        attr.put(AttributeRegistry.SPELL_RADIUS, new AttributeModifier(id, 0.075, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        attr.put(SkillcastingAttributes.CAST_TIME_REDUCTION, new AttributeModifier(id, 0.075, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        attr.put(SkillcastingAttributes.COOLDOWN_REDUCTION, new AttributeModifier(id, 0.075, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         return attr;
     }
 
@@ -51,10 +52,4 @@ public class IgnitionGloveItem extends PresetImbueCurio {
         }
     }
 
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack != null) {
-            super.initializeSpellContainer(itemStack);
-            itemStack.set(ComponentRegistry.AFFINITY_COMPONENT, new AffinityData(Map.of(SpellRegistry.SCORCH_SPELL.get().getSpellResource(), 3)));
-        }
-    }
 }

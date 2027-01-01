@@ -1,17 +1,15 @@
 package net.redreaper.monsterspellbooks.item.weapons.magmatic_macuahuitl;
 
-import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.registries.SchoolRegistry;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
-import io.redspace.ironsspellbooks.item.UniqueItem;
 import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
+import io.redspace.skillcasting.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -31,26 +29,25 @@ import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
 import net.redreaper.monsterspellbooks.init.ModItems;
 
 import java.util.List;
+import java.util.Map;
 
 @EventBusSubscriber
-public class MagmaticMacuahuitlItem extends MagicSwordItem implements UniqueItem {
+public class MagmaticMacuahuitlItem extends ExtendedSwordItem {
     private static final float KNIGHTMETAL_MULT_DAMAGE = 1.20F;
     public static final int COOLDOWN = 15 * 20;
     public MagmaticMacuahuitlItem() {
         super(
-                ModExtendedWeaponTiers.MAGMATIC_OBSIDIAN,
-                new Item
-                        .Properties()
-                        .stacksTo(1)
-                        .fireResistant()
-                        .rarity(ASRarities.ARID_RARITY_PROXY.getValue())
-                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.MAGMATIC_OBSIDIAN)
-                        ),
-                SpellDataRegistryHolder.of(
-                        new SpellDataRegistryHolder(SpellRegistry.HEAT_SURGE_SPELL, 6)
-                )
-        );
+                ModExtendedWeaponTiers.MAGMATIC_OBSIDIAN,ExtendedSwordItem.imbued(
+                                new Properties()
+                                        .stacksTo(1)
+                                        .rarity(ASRarities.ARID_RARITY_PROXY.getValue())
+                                        .fireResistant()
+                                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.MAGMATIC_OBSIDIAN)),
+                                new SkillData(SpellRegistry.HEAT_SURGE_SPELL, 6,true)).
+                        component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(SpellRegistry.HEAT_SURGE_SPELL, 2))));
+
     }
+
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
@@ -66,34 +63,6 @@ public class MagmaticMacuahuitlItem extends MagicSwordItem implements UniqueItem
 
     protected int getPassiveCooldownTicks() {
         return 15 * 20;
-    }
-
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.setAffinityData(itemStack, SpellRegistry.HEAT_SURGE_SPELL.get(),2);
-    }
-
-    @EventBusSubscriber({Dist.CLIENT})
-    public class SpellEvents {
-        @SubscribeEvent
-        public static void onModifySpellLevel(ModifySpellLevelEvent event) {
-            LivingEntity caster = event.getEntity();
-            if (caster != null) {
-                if (event.getSpell() == SpellRegistry.HEAT_SURGE_SPELL.get()) {
-                    ItemStack mainHand = caster.getMainHandItem();
-                    ItemStack offHand = caster.getOffhandItem();
-                    boolean usingKnives = mainHand.getItem() instanceof MagmaticMacuahuitlItem || offHand.getItem() instanceof MagmaticMacuahuitlItem;
-                    if (usingKnives) {
-                        event.addLevels(2);
-                    }
-
-                }
-            }
-        }
     }
 
     @SubscribeEvent

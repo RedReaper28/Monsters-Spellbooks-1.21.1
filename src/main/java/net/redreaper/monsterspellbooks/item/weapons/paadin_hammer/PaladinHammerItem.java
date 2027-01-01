@@ -1,53 +1,34 @@
 package net.redreaper.monsterspellbooks.item.weapons.paadin_hammer;
 
-import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
-import io.redspace.ironsspellbooks.item.UniqueItem;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
-import net.acetheeldritchking.aces_spell_utils.items.weapons.maces.PresetImbueMaceItem;
+import io.redspace.skillcasting.skill.SkillData;
+import net.acetheeldritchking.aces_spell_utils.items.weapons.ExtendedMaceItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 
-public class PaladinHammerItem extends PresetImbueMaceItem implements UniqueItem {
+public class PaladinHammerItem extends ExtendedMaceItem {
     public PaladinHammerItem() {
         super(
-                ModExtendedWeaponTiers.HALLOWED_HEAVY_STEEL,
-                new Item
-                        .Properties()
-                        .stacksTo(1)
+                new Properties().stacksTo(1)
+                        .component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(ModSpellRegistry.PALADIN_THROW,1)))
                         .fireResistant()
                         .rarity(Rarity.UNCOMMON)
-                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.HALLOWED_HEAVY_STEEL)
-                        ),
-                SpellDataRegistryHolder.of(
-                        new SpellDataRegistryHolder(ModSpellRegistry.PALADIN_THROW, 10)
-                )
-        );
+                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.HALLOWED_HEAVY_STEEL)),
+                new SkillData(ModSpellRegistry.PALADIN_THROW, 10,true));
     }
 
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.setAffinityData(itemStack, ModSpellRegistry.PALADIN_THROW.get(),1);
-    }
 
     @Override
     public void appendHoverText(@NotNull ItemStack itemStack, TooltipContext context, @NotNull List<Component> lines, @NotNull TooltipFlag flag) {
@@ -60,21 +41,4 @@ public class PaladinHammerItem extends PresetImbueMaceItem implements UniqueItem
         lines.add(Component.translatable("tooltip.monsterspellbooks.paladin_passive_ability").withStyle(new ChatFormatting[]{ChatFormatting.YELLOW}));
     }
 
-    @EventBusSubscriber({Dist.CLIENT})
-    public class SpellEvents {
-        @SubscribeEvent
-        public static void onModifySpellLevel(ModifySpellLevelEvent event) {
-            LivingEntity caster = event.getEntity();
-            if (caster != null) {
-                if (event.getSpell() == ModSpellRegistry.PALADIN_THROW.get()) {
-                    ItemStack mainHand = caster.getMainHandItem();
-                    ItemStack offHand = caster.getOffhandItem();
-                    boolean usingKnives = mainHand.getItem() instanceof PaladinHammerItem || offHand.getItem() instanceof PaladinHammerItem;
-                    if (usingKnives) {
-                        event.addLevels(1);
-                    }
-                }
-            }
-        }
-    }
 }

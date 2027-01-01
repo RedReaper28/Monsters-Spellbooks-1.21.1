@@ -1,49 +1,35 @@
 package net.redreaper.monsterspellbooks.item.weapons;
 
-import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
-import io.redspace.ironsspellbooks.item.UniqueItem;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
+import io.redspace.skillcasting.skill.SkillData;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 
-public class SwordOfCourage extends MagicSwordItem implements UniqueItem {
+public class SwordOfCourage extends ExtendedSwordItem  {
     public SwordOfCourage() {
         super(
-                ModExtendedWeaponTiers.HALLOWED_STEEL,
-                new Properties()
-                        .stacksTo(1)
-                        .rarity(Rarity.UNCOMMON)
-                        .fireResistant()
-                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.HALLOWED_STEEL)),
-                SpellDataRegistryHolder.of(
-                        new SpellDataRegistryHolder(ModSpellRegistry.HALLOW_SLASH, 5))
-        );
+                ModExtendedWeaponTiers.HALLOWED_STEEL,ExtendedSwordItem.imbued(
+                                new Properties()
+                                        .stacksTo(1)
+                                        .rarity(Rarity.UNCOMMON)
+                                        .fireResistant()
+                                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.HALLOWED_STEEL)),
+                                new SkillData(ModSpellRegistry.HALLOW_SLASH, 5,true)).
+                        component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(ModSpellRegistry.HALLOW_SLASH, 1))));
+
     }
 
-
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.setAffinityData(itemStack, ModSpellRegistry.HALLOW_SLASH.get(),1);
-    }
 
     @Override
     public void appendHoverText(@NotNull ItemStack itemStack, TooltipContext context, @NotNull List<Component> lines, @NotNull TooltipFlag flag) {
@@ -55,22 +41,4 @@ public class SwordOfCourage extends MagicSwordItem implements UniqueItem {
         }
     }
 
-    @EventBusSubscriber({Dist.CLIENT})
-    public class SpellEvents {
-        @SubscribeEvent
-        public static void onModifySpellLevel(ModifySpellLevelEvent event) {
-            LivingEntity caster = event.getEntity();
-            if (caster != null) {
-                if (event.getSpell() == ModSpellRegistry.HALLOW_SLASH.get()) {
-                    ItemStack mainHand = caster.getMainHandItem();
-                    ItemStack offHand = caster.getOffhandItem();
-                    boolean usingKnives = mainHand.getItem() instanceof SwordOfCourage || offHand.getItem() instanceof SwordOfCourage;
-                    if (usingKnives) {
-                        event.addLevels(1);
-                    }
-
-                }
-            }
-        }
-    }
 }

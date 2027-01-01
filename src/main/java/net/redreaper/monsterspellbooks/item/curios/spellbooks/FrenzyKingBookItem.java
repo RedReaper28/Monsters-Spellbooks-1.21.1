@@ -3,12 +3,15 @@ package net.redreaper.monsterspellbooks.item.curios.spellbooks;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
 import net.acetheeldritchking.aces_spell_utils.items.curios.PassiveAbilitySpellbook;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
@@ -20,9 +23,13 @@ import java.util.Map;
 public class FrenzyKingBookItem extends PassiveAbilitySpellbook {
     public static final int COOLDOWN = 3*20;
     public FrenzyKingBookItem() {
-        super(12, ItemPropertiesHelper.equipment().fireResistant().stacksTo(1).rarity(ASRarities.SCULK_RARITY_PROXY.getValue()));
-        withSpellbookAttributes(new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-        new AttributeContainer(AttributeRegistry.ELDRITCH_SPELL_POWER, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+        super(12, (new Item.Properties()).fireResistant().stacksTo(1).rarity(ASRarities.SCULK_RARITY_PROXY.getValue()).component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(
+                ModSpellRegistry.FRENZIED_BURST, 2,
+                ModSpellRegistry.FRENZIED_STORM, 2,
+                ModSpellRegistry.FRENZY_SURGE, 2
+        ))));
+        withSpellbookAttributes(new AttributeContainer(AttributeRegistry.SPELL_RADIUS, .25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+        new AttributeContainer(SkillcastingAttributes.COOLDOWN_REDUCTION, .25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                 new AttributeContainer(AttributeRegistry.MAX_MANA, 200, AttributeModifier.Operation.ADD_VALUE));
     }
 
@@ -37,17 +44,4 @@ public class FrenzyKingBookItem extends PassiveAbilitySpellbook {
         }
     }
 
-    @Override
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.set(itemStack, new AffinityData(Map.of(
-                ModSpellRegistry.FRENZIED_BURST.get().getSpellResource(), 1,
-                ModSpellRegistry.FRENZIED_STORM.get().getSpellResource(), 1,
-                ModSpellRegistry.FRENZY_SURGE.get().getSpellResource(), 1
-        )));
-    }
 }

@@ -1,13 +1,12 @@
 package net.redreaper.monsterspellbooks.effect;
 
 import io.redspace.ironsspellbooks.data.MagicData;
+import io.redspace.ironsspellbooks.data.ManaChangeSource;
 import io.redspace.ironsspellbooks.effect.MagicMobEffect;
 import io.redspace.ironsspellbooks.network.SyncManaPacket;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 public class SoulRendMobEffect extends MagicMobEffect {
@@ -22,10 +21,8 @@ public class SoulRendMobEffect extends MagicMobEffect {
         int manaAdd = (int) (pAmplifier * -0.5f);
         MagicData pmg = MagicData.get(livingEntity);
         if (pmg.getMana() > 100) {
-            pmg.setMana(pmg.getMana() + manaAdd);
-            if (livingEntity instanceof ServerPlayer serverPlayer) {
-                PacketDistributor.sendToPlayer(serverPlayer, new SyncManaPacket(pmg));
-            }
+            pmg.addMana(-manaAdd, ManaChangeSource.DEBUFF);
+            SyncManaPacket.syncFor(livingEntity);
         }
     }
 

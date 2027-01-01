@@ -3,8 +3,8 @@ package net.redreaper.monsterspellbooks.init;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.item.curios.CurioBaseItem;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import io.redspace.ironsspellbooks.item.UpgradeOrbItem;
+import net.acetheeldritchking.aces_spell_utils.items.example.items.curios.ExamplePassiveAbilitySpellbook;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
@@ -268,8 +268,6 @@ public class ModItems {
             EnchantingTomeItem::new);
     public static final DeferredHolder<Item, Item>GUARDIAN_SPELLBOOK = ITEMS.register("guardian_spell_book",
             GuardianSpellBookItem::new);
-    public static final DeferredHolder<Item, Item>UPDRAFT_TOME = ITEMS.register("updraft_tome",
-            UpdraftTomeItem::new);
     public static final DeferredHolder<Item, Item>BOOK_OF_SOULS = ITEMS.register("book_of_souls",
             BookOfSoulsItem::new);
     public static final DeferredHolder<Item, Item>FRENZY_KING_BOOK = ITEMS.register("frenzy_king_book",
@@ -278,6 +276,9 @@ public class ModItems {
             DiseaseEncyclopediaItem::new);
     public static final DeferredHolder<Item, Item>REAPER_LANTERN = ITEMS.register("reaper_lantern",
             ReaperLanternSpellBook::new);
+
+    public static final DeferredHolder<Item, Item> EXAMPLE_PASSIVE_ABILITY_SPELLBOOK = ITEMS.register("example_passive_ability_spellbook", ExamplePassiveAbilitySpellbook::new);
+
 
     public static final Supplier<CurioBaseItem>WITHERWARD_RING = ITEMS.register("witherward_ring",
             WitherWardCurio::new);
@@ -426,33 +427,32 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> UNSTABLE_ROBES_BOOTS = ITEMS.register("unstable_robes_boots", () ->
             new UnstableRobeArmorItem(ArmorItem.Type.BOOTS,  new Item.Properties().stacksTo(1).rarity(ASRarities.COSMIC_RARITY_PROXY.getValue()).durability(ArmorItem.Type.BOOTS.getDurability(48))));
 
-    public static final Supplier<DeferredSpawnEggItem> AEGIS_SPAWN_EGG = ITEMS.register("aegis_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.AEGIS, 5526633, 9864548, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> DRIPPLER_SPAWN_EGG = ITEMS.register("drippler_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRIPPLER, 5641255, 9386054, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> DWARVEN_SPHERE_SPAWN_EGG = ITEMS.register("dwarven_sphere_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DWARVEN_SPHERE, 10050109, 16501864, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> DWARVEN_SLICER_SPAWN_EGG = ITEMS.register("dwarven_slicer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DWARVEN_SLICER, 10050109, 16501864, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> JUNGLE_WHISPERER_SPAWN_EGG = ITEMS.register("jungle_whisperer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.JUNGLE_WHISPERER, 6323765, 8601546, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> JUNGLE_LEAPLEAF_SPAWN_EGG = ITEMS.register("jungle_leapleaf_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.JUNGLE_LEAPLEAF, 6323765, 8601546, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> ILLAGER_ENCHANTER_SPAWN_EGG = ITEMS.register("illager_enchanter_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.ILLAGER_ENCHANTER, 9804699, 9053763, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> ILLAGER_ICEOLOGER_SPAWN_EGG = ITEMS.register("illager_iceologer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.ILLAGER_ICEOLOGER, 9804699, 927571, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> ILLAGER_FIREOLOGER_SPAWN_EGG = ITEMS.register("illager_fireologer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.ILLAGER_FIREOLOGER, 9804699, 8257536, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> HEROBRINE_CULTIST_MAGE_SPAWN_EGG = ITEMS.register("herobrine_cultist_mage_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.HEROBRINE_CULTIST_MAGE, 8653859, 16108583, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> HEROBRINE_CULTIST_ASSASSIN_SPAWN_EGG = ITEMS.register("herobrine_cultist_assassin_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.HEROBRINE_CULTIST_ASSASSIN, 8653859, 16108583, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> SPRIGGAN_SPAWN_EGG = ITEMS.register("spriggan_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SPRIGGAN, 3746340, 11992832, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> DRAUGR_EVOKER_SPAWN_EGG = ITEMS.register("draugr_evoker_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_EVOKER, 5932676, 1449245, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> DRAUGR_VINDICATOR_SPAWN_EGG = ITEMS.register("draugr_vindicator_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_VINDICATOR, 5932676, 1449245, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> DRAUGR_ELITE_VINDICATOR_SPAWN_EGG = ITEMS.register("draugr_elite_vindicator_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_ELITE_VINDICATOR, 5932676, 1449245, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> DRAUGR_PILLAGER_SPAWN_EGG = ITEMS.register("draugr_pillager_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_PILLAGER, 5932676, 1449245, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> REDSTONE_ELEMENTAL_SPAWN_EGG = ITEMS.register("redstone_elemental_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.REDSTONE_ELEMENTAL, 6579049, 15081480, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> SOUL_WRAITH_SPAWN_EGG = ITEMS.register("soul_wraith_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SOUL_WRAITH, 1315660, 316109, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> WITHER_WARLOCK_SPAWN_EGG = ITEMS.register("wither_warlock_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.WITHER_WARLOCK, 2039583, 316109, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> WITHER_WARRIOR_SPAWN_EGG = ITEMS.register("wither_warrior_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.WITHER_WARRIOR, 2039583, 316109, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> PRISMARINE_KEEPER_SPAWN_EGG = ITEMS.register("prismarine_keeper_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.PRISMARINE_KEEPER, 4887415, 1387045, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> VILE_SKELETON_SPAWN_EGG = ITEMS.register("vile_skeleton_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.VILE_SKELETON, 725001, 3622442, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> MAGMA_ATRONACH_SPAWN_EGG = ITEMS.register("magma_atronach_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MAGMA_ATRONACH, 1380882, 16734238, ItemPropertiesHelper.material().stacksTo(64)));
-    public static final Supplier<DeferredSpawnEggItem> BLASTLING_SPAWN_EGG = ITEMS.register("blastling_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.BLASTLING, 0, 15077593, ItemPropertiesHelper.material().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> AEGIS_SPAWN_EGG = ITEMS.register("aegis_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.AEGIS, 5526633, 9864548, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> DRIPPLER_SPAWN_EGG = ITEMS.register("drippler_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRIPPLER, 5641255, 9386054, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> DWARVEN_SPHERE_SPAWN_EGG = ITEMS.register("dwarven_sphere_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DWARVEN_SPHERE, 10050109, 16501864, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> DWARVEN_SLICER_SPAWN_EGG = ITEMS.register("dwarven_slicer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DWARVEN_SLICER, 10050109, 16501864, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> JUNGLE_WHISPERER_SPAWN_EGG = ITEMS.register("jungle_whisperer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.JUNGLE_WHISPERER, 6323765, 8601546, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> JUNGLE_LEAPLEAF_SPAWN_EGG = ITEMS.register("jungle_leapleaf_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.JUNGLE_LEAPLEAF, 6323765, 8601546, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> ILLAGER_ENCHANTER_SPAWN_EGG = ITEMS.register("illager_enchanter_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.ILLAGER_ENCHANTER, 9804699, 9053763, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> ILLAGER_ICEOLOGER_SPAWN_EGG = ITEMS.register("illager_iceologer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.ILLAGER_ICEOLOGER, 9804699, 927571, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> ILLAGER_FIREOLOGER_SPAWN_EGG = ITEMS.register("illager_fireologer_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.ILLAGER_FIREOLOGER, 9804699, 8257536, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> HEROBRINE_CULTIST_MAGE_SPAWN_EGG = ITEMS.register("herobrine_cultist_mage_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.HEROBRINE_CULTIST_MAGE, 8653859, 16108583, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> HEROBRINE_CULTIST_ASSASSIN_SPAWN_EGG = ITEMS.register("herobrine_cultist_assassin_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.HEROBRINE_CULTIST_ASSASSIN, 8653859, 16108583, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> SPRIGGAN_SPAWN_EGG = ITEMS.register("spriggan_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SPRIGGAN, 3746340, 11992832, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> DRAUGR_EVOKER_SPAWN_EGG = ITEMS.register("draugr_evoker_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_EVOKER, 5932676, 1449245, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> DRAUGR_VINDICATOR_SPAWN_EGG = ITEMS.register("draugr_vindicator_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_VINDICATOR, 5932676, 1449245, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> DRAUGR_ELITE_VINDICATOR_SPAWN_EGG = ITEMS.register("draugr_elite_vindicator_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_ELITE_VINDICATOR, 5932676, 1449245, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> DRAUGR_PILLAGER_SPAWN_EGG = ITEMS.register("draugr_pillager_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.DRAUGR_PILLAGER, 5932676, 1449245, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> REDSTONE_ELEMENTAL_SPAWN_EGG = ITEMS.register("redstone_elemental_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.REDSTONE_ELEMENTAL, 6579049, 15081480, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> SOUL_WRAITH_SPAWN_EGG = ITEMS.register("soul_wraith_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SOUL_WRAITH, 1315660, 316109, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> WITHER_WARLOCK_SPAWN_EGG = ITEMS.register("wither_warlock_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.WITHER_WARLOCK, 2039583, 316109, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> WITHER_WARRIOR_SPAWN_EGG = ITEMS.register("wither_warrior_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.WITHER_WARRIOR, 2039583, 316109, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> PRISMARINE_KEEPER_SPAWN_EGG = ITEMS.register("prismarine_keeper_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.PRISMARINE_KEEPER, 4887415, 1387045, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> MAGMA_ATRONACH_SPAWN_EGG = ITEMS.register("magma_atronach_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MAGMA_ATRONACH, 1380882, 16734238, new Item.Properties().stacksTo(64)));
+    public static final Supplier<DeferredSpawnEggItem> BLASTLING_SPAWN_EGG = ITEMS.register("blastling_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.BLASTLING, 0, 15077593, new Item.Properties().stacksTo(64)));
 
     public static final DeferredHolder<Item, Item> NECRO_UPGRADE_ORB = ITEMS.register("necro_upgrade_orb", () ->
-            new UpgradeOrbItem(ItemPropertiesHelper.material().rarity(Rarity.UNCOMMON).component(ComponentRegistry.UPGRADE_ORB_TYPE, ModUpgradeTypeRegistry.NECRO_SPELL_POWER)));
+            new UpgradeOrbItem(new Item.Properties().rarity(Rarity.UNCOMMON).component(ComponentRegistry.UPGRADE_ORB_TYPE, ModUpgradeTypeRegistry.NECRO_SPELL_POWER)));
 
     public static Collection<DeferredHolder<Item, ? extends Item>> getIronsItems() {
         return ITEMS.getEntries();

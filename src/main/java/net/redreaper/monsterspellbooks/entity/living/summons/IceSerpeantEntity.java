@@ -1,18 +1,14 @@
 package net.redreaper.monsterspellbooks.entity.living.summons;
 
-import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
-import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.entity.mobs.goals.*;
-import io.redspace.ironsspellbooks.util.OwnerHelper;
-import io.redspace.ironsspellbooks.util.ParticleHelper;
+import io.redspace.skillcasting.summon.ISummon;
 import net.acetheeldritchking.aces_spell_utils.entity.mobs.UniqueAbstractSpellCastingMob;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -32,7 +28,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 import java.util.UUID;
 
-public class IceSerpeantEntity extends UniqueAbstractSpellCastingMob implements IMagicSummon, GeoAnimatable, IMagicEntity {
+public class IceSerpeantEntity extends UniqueAbstractSpellCastingMob implements ISummon, GeoAnimatable {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     protected LivingEntity cachedSummoner;
@@ -138,36 +134,22 @@ public class IceSerpeantEntity extends UniqueAbstractSpellCastingMob implements 
                 ;
     }
 
-    public boolean isAlliedTo(Entity pEntity) {
-        return super.isAlliedTo(pEntity) || this.isAlliedHelper(pEntity);
-    }
-
     // Attacks and Death
-    @Override
-    public void die(DamageSource pDamageSource) {
-        this.onDeathHelper();
-        super.die(pDamageSource);
-    }
-
     @Override
     public void onRemovedFromLevel() {
         super.onRemovedFromLevel();
     }
 
-    @Override
-    public void onUnSummon() {
-        if (!this.level().isClientSide)
-        {
-            MagicManager.spawnParticles(this.level(), ParticleHelper.SNOW_DUST,
-                    getX(), getY(), getZ(),
-                    25, 0.4, 0.8, 0.4, 0.03, false);
-            discard();
+    public void onUnsummon() {
+        if (!level().isClientSide) {
+            MagicManager.spawnParticles(level(), ParticleTypes.SNOWFLAKE, getX(), getY(), getZ(), 25, .4, .8, .4, .03, false);
+            setRemoved(RemovalReason.DISCARDED);
         }
     }
 
     @Override
-    public boolean doHurtTarget(Entity entity) {
-        return Utils.doMeleeAttack(this, entity, ModSpellRegistry.SUMMON_ICE_HYDRA.get().getDamageSource(this, getSummoner()));
+    public boolean doHurtTarget(Entity pEntity) {
+        return Utils.doMeleeAttack(this, pEntity, ModSpellRegistry.SUMMON_ICE_HYDRA.get().getDamageSource(this.level(), this, getSummoner()));
     }
 
     @Override public boolean dampensVibrations() {return true;}
@@ -175,8 +157,6 @@ public class IceSerpeantEntity extends UniqueAbstractSpellCastingMob implements 
     @Override public boolean canBeAffected(MobEffectInstance effectInstance) {
         return false;
     }
-
-    public boolean hurt(DamageSource pSource, float pAmount) {return this.shouldIgnoreDamage(pSource) ? false : super.hurt(pSource, pAmount);}
 
     @Override public boolean isPushable() {
         return false;
@@ -190,17 +170,6 @@ public class IceSerpeantEntity extends UniqueAbstractSpellCastingMob implements 
         return this.cache;
     }
 
-    // NBT
-    @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) {
-        super.readAdditionalSaveData(pCompound);
-        this.summonerUUID = OwnerHelper.deserializeOwner(pCompound);
-    }
 
-    @Override
-    public void addAdditionalSaveData(CompoundTag pCompound) {
-        super.addAdditionalSaveData(pCompound);
-        OwnerHelper.serializeOwner(pCompound, summonerUUID);
-    }
 }
 

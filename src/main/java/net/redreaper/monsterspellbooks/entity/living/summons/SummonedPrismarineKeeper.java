@@ -1,10 +1,11 @@
 package net.redreaper.monsterspellbooks.entity.living.summons;
 
+import io.redspace.ironsspellbooks.util.ParticleHelper;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
-import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.entity.mobs.goals.*;
-import io.redspace.ironsspellbooks.util.OwnerHelper;
+import io.redspace.skillcasting.summon.ISummon;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -26,7 +27,7 @@ import net.redreaper.monsterspellbooks.particle.ModParticleHelper;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-public class SummonedPrismarineKeeper extends PrismarineKeeper implements IMagicSummon {
+public class SummonedPrismarineKeeper extends PrismarineKeeper implements ISummon {
     protected UUID summonerUUID;
 
     public SummonedPrismarineKeeper(EntityType entity, Level world) {
@@ -70,9 +71,20 @@ public class SummonedPrismarineKeeper extends PrismarineKeeper implements IMagic
 
     // Attacks and Death
     @Override
-    public void die(DamageSource pDamageSource) {
-        this.onDeathHelper();
-        super.die(pDamageSource);
+    public void onRemovedFromLevel() {
+        super.onRemovedFromLevel();
+    }
+
+    public void onUnsummon() {
+        if (!level().isClientSide) {
+            MagicManager.spawnParticles(level(), ParticleTypes.BUBBLE_POP, getX(), getY(), getZ(), 25, .4, .8, .4, .03, false);
+            setRemoved(RemovalReason.DISCARDED);
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity pEntity) {
+        return Utils.doMeleeAttack(this, pEntity, ModSpellRegistry.SUMMON_PRISMARINE_SQUAD.get().getDamageSource(this.level(), this, getSummoner()));
     }
 
     @Override
@@ -80,44 +92,9 @@ public class SummonedPrismarineKeeper extends PrismarineKeeper implements IMagic
         return false;
     }
 
-    @Override
-    public void onUnSummon() {
-        if (!this.level().isClientSide)
-        {
-            MagicManager.spawnParticles(this.level(), ModParticleHelper.HYDRO_BUBBLE,
-                    getX(), getY(), getZ(),
-                    25, 0.4, 0.8, 0.4, 0.03, false);
-            discard();
-        }
-    }
 
-    @Override
-    public boolean isAlliedTo(Entity entityIn) {
-        if (entityIn == this)
-        {
-            return true;
-        }
-        else if (entityIn == getSummoner() || this.isAlliedHelper(entityIn))
-        {
-            return true;
-        }
-        else if (getSummoner() != null && !entityIn.isAlliedTo(getSummoner()))
-        {
-            return false;
-        }
-        else
-        {
-            return this.getTeam() == null && entityIn.getTeam() == null;
-        }
-    }
-
-    @Override
-    public boolean doHurtTarget(Entity entity) {
-        return Utils.doMeleeAttack(this, entity, ModSpellRegistry.SUMMON_PRISMARINE_SQUAD.get().getDamageSource(this, getSummoner()));
-    }
-
-    public boolean hurt(DamageSource pSource, float pAmount) {
-        return !this.shouldIgnoreDamage(pSource) && super.hurt(pSource, pAmount);
+    public boolean isPreventingPlayerRest(Player pPlayer) {
+        return !this.isAlliedTo(pPlayer);
     }
 
     @Override
@@ -125,16 +102,4 @@ public class SummonedPrismarineKeeper extends PrismarineKeeper implements IMagic
         return false;
     }
 
-    // NBT
-    @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) {
-        super.readAdditionalSaveData(pCompound);
-        this.summonerUUID = OwnerHelper.deserializeOwner(pCompound);
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag pCompound) {
-        super.addAdditionalSaveData(pCompound);
-        OwnerHelper.serializeOwner(pCompound, summonerUUID);
-    }
 }

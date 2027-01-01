@@ -6,9 +6,7 @@ import com.google.common.collect.Multimap;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.compat.Curios;
 import io.redspace.ironsspellbooks.entity.spells.sunbeam.SunbeamEntity;
-import io.redspace.ironsspellbooks.item.curios.PassiveAbilityCurio;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import net.acetheeldritchking.aces_spell_utils.items.curios.FlatCooldownPassiveAbilityCurio;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 import net.minecraft.core.Holder;
@@ -19,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.phys.Vec3;
@@ -34,7 +33,7 @@ import top.theillusivec4.curios.api.SlotContext;
 public class CrossNecklaceItem extends FlatCooldownPassiveAbilityCurio {
     public static final int COOLDOWN_IN_TICKS = 5 * 20;
     public CrossNecklaceItem() {
-        super(ItemPropertiesHelper.equipment().stacksTo(1).fireResistant().rarity(Rarity.UNCOMMON), Curios.NECKLACE_SLOT);
+        super((new Item.Properties()).fireResistant().rarity(Rarity.UNCOMMON), Curios.NECKLACE_SLOT);
     }
 
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation id, ItemStack stack) {

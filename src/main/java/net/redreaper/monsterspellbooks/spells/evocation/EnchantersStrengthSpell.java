@@ -1,43 +1,37 @@
 package net.redreaper.monsterspellbooks.spells.evocation;
 
 import io.redspace.ironsspellbooks.config.spell_config.DefaultConfig;
-import io.redspace.ironsspellbooks.data.MagicData;
 import io.redspace.ironsspellbooks.registries.SchoolRegistry;
 import io.redspace.ironsspellbooks.spells.*;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.spells.AbstractSpell;
-import io.redspace.skillcasting.cast.CastSource;
+import io.redspace.skillcasting.cast.CastContext;
 import io.redspace.skillcasting.cast.CastType;
-import io.redspace.ironsspellbooks.network.particles.HealParticlesPacket;
+import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
+import io.redspace.skillcasting.skill.PlayableSound;
+import io.redspace.skillcasting.util.SkillcastingUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.EntityHitResult;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.effect.EnchantersStrengthMobEffect;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
 import net.redreaper.monsterspellbooks.init.ModSounds;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.Optional;
 
 public class EnchantersStrengthSpell extends AbstractSpell {
-    private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "enchanters_strength");
-
     @Override
-    public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
+    public List<MutableComponent> getUniqueInfo(CastContext castContext) {
+        int amplifier = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 0);
         return List.of(
-                Component.translatable("ui.monsterspellbooks.enchanters_strength", Utils.stringTruncation(EnchantersStrengthMobEffect.getPercentForAmplifier(getAmplifier(spellLevel, caster), caster) * 100, 1)),
-                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDurationTicks(spellLevel, caster), 1))
-        );
+                Component.translatable("ui.monsterspellbooks.enchanters_strength",
+                        Utils.stringTruncation(EnchantersStrengthMobEffect.getPercentForAmplifier(castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 0)) * 100, 1)),
+                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0), 2))
+                );
     }
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
@@ -66,54 +60,37 @@ public class EnchantersStrengthSpell extends AbstractSpell {
     }
 
     @Override
-    public ResourceLocation getSpellResource() {
-        return spellId;
+    public Optional<PlayableSound> provideOnCastSound(CastContext castContext) {
+        return PlayableSound.standard(ModSounds.EVOCATION_BOOST.get()).toOpt();
     }
 
     @Override
-    public boolean checkPreCastConditions(Level level, int spellLevel, LivingEntity entity, MagicData playerMagicData) {
-        return Utils.preCastTargetHelper(level, entity, playerMagicData, this, 64, .35f);
+    public void buildContextComponents(CastContext castContext) {
+        super.buildContextComponents(castContext);
+        castContext.set(SkillcastingComponentTypes.CAST_RANGE, 64f);
+        castContext.set(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, (int) getSpellPower(castContext));
+        castContext.set(SkillcastingComponentTypes.EFFECT_AMPLIFIER, castContext.getSkillLevel() - 1);
     }
 
     @Override
-    public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        if (playerMagicData.getAdditionalCastData() instanceof TargetEntityCastData healTargetingData) {
-            var targetEntity = healTargetingData.getTarget((ServerLevel) world);
-            if (targetEntity != null) {
-                targetEntity.addEffect(new MobEffectInstance(ModMobEffects.ENCHANTERS_STRENGTH, getDurationTicks(spellLevel, entity), getAmplifier(spellLevel,entity)));
-                PacketDistributor.sendToPlayersTrackingEntityAndSelf(targetEntity, new HealParticlesPacket(targetEntity.position()));
-            }
+    public boolean checkPreCastConditions(CastContext castContext) {
+        return SkillcastingUtils.preCastTargetHelper(castContext, 0.35f);
+    }
+
+    @Override
+    public void onCast(ServerLevel level, CastContext castContext) {
+        int duration = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0);
+        int amplifier = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 0);
+
+        LivingEntity target = SkillcastingUtils.getTargetedLivingEntity(level, castContext);
+        if (target == null) {
+            return;
         }
-
-        super.onCast(world, spellLevel, entity, castSource, playerMagicData);
-    }
-
-    @Nullable
-    private LivingEntity findTarget(LivingEntity caster) {
-        var target = Utils.raycastForEntity(caster.level(), caster, 32, true, 0.35f);
-        if (target instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity livingTarget) {
-            return livingTarget;
-        } else {
-            return null;
-        }
-    }
-
-    public int getAmplifier(int spellLevel, LivingEntity caster) {
-        int base = 8 - 1; // 20%
-        return (int) (base * getEntityPowerMultiplier(caster));
+        target.addEffect(new MobEffectInstance(ModMobEffects.ENCHANTERS_STRENGTH, duration, amplifier));
     }
 
     @Override
-    public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(ModSounds.EVOCATION_BOOST.get());
-    }
-
-    private int getDurationTicks(int spellLevel, LivingEntity entity){
-        return (int) (30 * 20 * getEntityPowerMultiplier(entity));
-    }
-
-    @Override
-    public Vector3f getTargetingColor() {
+    public Vector3f getAccentColor() {
         return new Vector3f(.85f, 0, 0);
     }
 }

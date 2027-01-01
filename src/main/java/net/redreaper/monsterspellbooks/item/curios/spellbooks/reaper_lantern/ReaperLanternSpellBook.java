@@ -2,22 +2,17 @@ package net.redreaper.monsterspellbooks.item.curios.spellbooks.reaper_lantern;
 
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
-import io.redspace.ironsspellbooks.util.Utils;
-import io.redspace.ironsspellbooks.spells.SpellDamageSource;
-import io.redspace.ironsspellbooks.entity.spells.wisp.WispEntity;
 import io.redspace.ironsspellbooks.item.weapons.AttributeContainer;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
 import net.acetheeldritchking.aces_spell_utils.items.curios.PassiveAbilitySpellbook;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.redreaper.monsterspellbooks.init.ModAtributeRegistry;
-import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import net.redreaper.monsterspellbooks.utils.ModRarities;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
@@ -35,10 +30,10 @@ public class ReaperLanternSpellBook extends PassiveAbilitySpellbook implements G
     private final AnimationController<ReaperLanternSpellBook> animationController = new AnimationController<>(this, "controller", 0, this::predicate);
 
     public ReaperLanternSpellBook() {
-        super(12, ItemPropertiesHelper.equipment().fireResistant().stacksTo(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()));
+        super(12, (new Item.Properties()).fireResistant().stacksTo(1).rarity(ModRarities.SOUL_RARITY_PROXY.getValue()));
         withSpellbookAttributes(new AttributeContainer(AttributeRegistry.MAX_MANA, 200, AttributeModifier.Operation.ADD_VALUE),
-        new AttributeContainer(ModAtributeRegistry.NECRO_MAGIC_POWER, 0.20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
-        new AttributeContainer(ASAttributeRegistry.MANA_REND, 0.10, AttributeModifier.Operation.ADD_VALUE));
+        new AttributeContainer(ASAttributeRegistry.MANA_STEAL, .25, AttributeModifier.Operation.ADD_VALUE),
+        new AttributeContainer(ASAttributeRegistry.MANA_REND, .25, AttributeModifier.Operation.ADD_VALUE));
     }
 
     @Override
@@ -51,23 +46,12 @@ public class ReaperLanternSpellBook extends PassiveAbilitySpellbook implements G
         }
     }
 
-    @Override
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.setAffinityData(itemStack, ModSpellRegistry.REAPER_ASPECT.get(), 2);
-    }
-
     protected int getCooldownTicks() {
         return COOLDOWN;
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
-
     }
 
     private PlayState predicate(AnimationState<ReaperLanternSpellBook> event) {

@@ -1,6 +1,5 @@
 package net.redreaper.monsterspellbooks.entity.living;
 
-import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.entity.mobs.goals.WizardAttackGoal;
@@ -36,7 +35,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
-public class DripplerEntity extends UniqueAbstractSpellCastingMob implements GeoAnimatable,IMagicEntity,Enemy {
+public class DripplerEntity extends UniqueAbstractSpellCastingMob implements GeoAnimatable,Enemy {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public DripplerEntity(EntityType<? extends PathfinderMob> pEntityType, Level pLevel) {

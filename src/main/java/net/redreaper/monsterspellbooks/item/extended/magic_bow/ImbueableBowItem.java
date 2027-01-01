@@ -1,30 +1,29 @@
 package net.redreaper.monsterspellbooks.item.extended.magic_bow;
 
-import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
-import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Tier;
+import io.redspace.ironsspellbooks.item.spell_containers.ImbuedContainer;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.skillcasting.skill.SkillData;
+import net.minecraft.world.item.Item;
 
-public class ImbueableBowItem extends ExtendedBowItem implements IPresetSpellContainer {
+public class ImbueableBowItem extends ExtendedBowItem   {
     public ImbueableBowItem(Properties properties) {
         super(properties);
     }
 
-    @Override
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null)
-        {
-            return;
-        }
+    public ImbueableBowItem(Item.Properties properties, SkillData... skills) {
+        super(properties.component(ComponentRegistry.IMBUED_SPELL_CONTAINER, ImbuedContainer.create(false, skills)));
+    }
 
-        if (itemStack.getItem() instanceof ExtendedBowItem axeItem)
-        {
-            if (!ISpellContainer.isSpellContainer(itemStack))
-            {
-                var spellContainer = ISpellContainer.create(1, true, false);
-                ISpellContainer.set(itemStack, spellContainer);
-            }
-        }
+    public ImbueableBowItem(Item.Properties properties, int slots) {
+        super(properties.component(ComponentRegistry.IMBUED_SPELL_CONTAINER, ImbuedContainer.create(false, slots, new SkillData[0])));
+    }
+
+    public static Item.Properties imbued(Item.Properties properties, SkillData... skills) {
+        return properties.component(ComponentRegistry.IMBUED_SPELL_CONTAINER, ImbuedContainer.create(false, skills));
+    }
+
+    public static Item.Properties imbuable(Item.Properties properties, int slots) {
+        return properties.component(ComponentRegistry.IMBUED_SPELL_CONTAINER, ImbuedContainer.create(false, slots, new SkillData[0]));
     }
 
 }

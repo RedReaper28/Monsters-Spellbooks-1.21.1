@@ -4,13 +4,12 @@ import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import io.redspace.ironslib.registry.IronsLibRegistries;
 import io.redspace.ironsspellbooks.data.AffinityData;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.compat.Curios;
 import io.redspace.ironsspellbooks.registries.ComponentRegistry;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
-import net.acetheeldritchking.aces_spell_utils.items.curios.PresetImbueCurio;
+import io.redspace.skillcasting.skill.SkillData;
+import net.acetheeldritchking.aces_spell_utils.items.curios.ImbueableCurioItem;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.core.Holder;
@@ -18,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import org.jetbrains.annotations.NotNull;
@@ -26,10 +26,11 @@ import top.theillusivec4.curios.api.SlotContext;
 import java.util.List;
 import java.util.Map;
 
-public class CriticalSorcererGlassesItem extends PresetImbueCurio {
+public class CriticalSorcererGlassesItem extends ImbueableCurioItem {
     public CriticalSorcererGlassesItem() {
-        super(ItemPropertiesHelper.equipment().stacksTo(1).fireResistant().rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()), Curios.NECKLACE_SLOT,
-                SpellDataRegistryHolder.of(new SpellDataRegistryHolder(SpellRegistry.PLANAR_SIGHT_SPELL, 1)));
+        super((new Item.Properties()).stacksTo(1).fireResistant().rarity(ASRarities.FORBIDDEN_RARITY_PROXY.getValue()).
+                        component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(SpellRegistry.PLANAR_SIGHT_SPELL, 1))) , Curios.NECKLACE_SLOT,
+                new SkillData(SpellRegistry.PLANAR_SIGHT_SPELL, 1));
     }
 
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext slotContext, ResourceLocation id, ItemStack stack) {
@@ -50,10 +51,4 @@ public class CriticalSorcererGlassesItem extends PresetImbueCurio {
         }
     }
 
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack != null) {
-            super.initializeSpellContainer(itemStack);
-            itemStack.set(ComponentRegistry.AFFINITY_COMPONENT, new AffinityData(Map.of(SpellRegistry.PLANAR_SIGHT_SPELL.get().getSpellResource(), 2)));
-        }
-    }
 }

@@ -18,13 +18,23 @@ public class BloodPierceVisualEntity extends Entity implements IEntityWithComple
         super(pEntityType, pLevel);
     }
 
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder pBuilder) {
+
+    }
+
     public float distance;
 
     public BloodPierceVisualEntity(Level level, Vec3 start, Vec3 end, LivingEntity owner) {
+        this(level, start, end, owner.getYRot(), owner.getXRot());
+    }
+
+
+    public BloodPierceVisualEntity(Level level, Vec3 start, Vec3 end, float yRot, float xRot) {
         super(ModEntities.BLOOD_PIERCE_VISUAL_ENTITY.get(), level);
-        this.setPos(start.subtract(0, .5f, 0));
-        this.distance = (float) start.distanceTo(end);
-        this.setRot(owner.getYRot(), owner.getXRot());
+        this.setPos(start);
+        this.distance = Math.min((float) start.distanceTo(end), 128f);
+        this.setRot(yRot, xRot);
     }
 
     @Override
@@ -43,9 +53,6 @@ public class BloodPierceVisualEntity extends Entity implements IEntityWithComple
     public boolean shouldBeSaved() {
         return false;
     }
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder pBuilder) {}
 
     @Override
     protected void readAdditionalSaveData(CompoundTag pCompound) {}

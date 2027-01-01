@@ -4,9 +4,7 @@ import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.entity.spells.thrown_item.ThrownItemProjectile;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
-import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -110,7 +108,9 @@ public class VillagerButchererItem extends ExtendedSwordItem {
                         ThrownItemProjectile throwntrident = new ThrownItemProjectile(level, stack);
                         throwntrident.setOwner(player);
                         throwntrident.moveTo(player.getEyePosition());
-                        throwntrident.shoot(player.getLookAngle());
+                        throwntrident.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.5F, 0.5F);
+                        throwntrident.setScale(player.getScale());
+
                         throwntrident.setDamage((float) damage);
                         throwntrident.setScale(player.getScale());
                         level.addFreshEntity(throwntrident);

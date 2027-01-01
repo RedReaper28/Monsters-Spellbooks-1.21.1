@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
-import net.redreaper.monsterspellbooks.item.extended.magic_bow.ExtendedBowItem;
 import net.redreaper.monsterspellbooks.item.extended.magic_shield.ExtendedShieldItem;
 
 public class MithrilShieldItem extends ExtendedShieldItem {

@@ -1,25 +1,25 @@
 package net.redreaper.monsterspellbooks.spells.blood;
 
 import io.redspace.ironsspellbooks.config.spell_config.DefaultConfig;
-import io.redspace.ironsspellbooks.data.MagicData;
 import io.redspace.ironsspellbooks.registries.SchoolRegistry;
 import io.redspace.ironsspellbooks.spells.*;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.spells.AbstractSpell;
-import io.redspace.skillcasting.cast.CastSource;
+import io.redspace.skillcasting.animation.AnimationHolder;
+import io.redspace.skillcasting.cast.CastContext;
 import io.redspace.skillcasting.cast.CastType;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
+import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
+import io.redspace.skillcasting.skill.PlayableSound;
+import net.acetheeldritchking.aces_spell_utils.spells.ASSpellAnimations;
 import net.acetheeldritchking.aces_spell_utils.utils.RoarHandler;
 import net.acetheeldritchking.aces_spell_utils.vfx.ribbon.Easing;
 import net.acetheeldritchking.aces_spell_utils.vfx.roar.RoarConfig;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.effect.BloodLustMobEffect;
 import net.redreaper.monsterspellbooks.init.ModMobEffects;
 import net.redreaper.monsterspellbooks.init.ModSounds;
@@ -28,15 +28,21 @@ import java.util.List;
 import java.util.Optional;
 
 public class HysteriaSpell extends AbstractSpell {
-    private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "hysteria");
 
     @Override
-    public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
+    public List<MutableComponent> getUniqueInfo(CastContext castContext) {
+        int skillLevel = castContext.getSkillLevel();
         return List.of(
-                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDurationTicks(spellLevel, caster), 1)),
-                Component.translatable("attribute.modifier.plus.1", Utils.stringTruncation(getPercentAttackDamage(spellLevel, caster), 0), Component.translatable("attribute.name.generic.attack_damage")),
-                Component.translatable("attribute.modifier.plus.1", Utils.stringTruncation(getPercentSpellPower(spellLevel, caster), 0), Component.translatable("attribute.name.generic.attack_speed")),
-                Component.translatable("attribute.modifier.plus.1", Utils.stringTruncation(getPercentSpeed(spellLevel, caster), 0), Component.translatable("attribute.name.generic.movement_speed"))
+                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0), 2)),
+                Component.translatable("attribute.modifier.plus.1",
+                        Utils.stringTruncation(skillLevel * BloodLustMobEffect.PERCENTAGE_PER_LEVEL * 100, 0),
+                        Component.translatable("attribute.name.generic.attack_damage")),
+                Component.translatable("attribute.modifier.plus.1",
+                        Utils.stringTruncation(skillLevel * BloodLustMobEffect.PERCENTAGE_PER_LEVEL * 100, 0),
+                        Component.translatable("attribute.name.generic.attack_speed")),
+                Component.translatable("attribute.modifier.plus.1",
+                        Utils.stringTruncation(skillLevel * BloodLustMobEffect.PERCENTAGE_PER_LEVEL * 100, 0),
+                        Component.translatable("attribute.name.generic.movement_speed"))
         );
     }
 
@@ -55,43 +61,43 @@ public class HysteriaSpell extends AbstractSpell {
         this.baseManaCost = 150;
     }
 
-    public CastType getCastType() {
+    @Override public CastType getCastType() {
         return CastType.INSTANT;
     }
 
-    public DefaultConfig getDefaultConfig() {
+    @Override public DefaultConfig getDefaultConfig() {
         return defaultConfig;
     }
 
-    public ResourceLocation getSpellResource() {
-        return spellId;
+    @Override
+    public Optional<PlayableSound> provideOnCastSound(CastContext castContext) {
+        return PlayableSound.standard(ModSounds.SPELL_GROWL.get()).toOpt();
     }
 
-    @Override public Optional<SoundEvent> getCastFinishSound() {return Optional.of(ModSounds.SPELL_GROWL.get());}
+    @Override
+    public void buildContextComponents(CastContext castContext) {
+        super.buildContextComponents(castContext);
+        castContext.set(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, (int) getSpellPower(castContext));
+        castContext.set(SkillcastingComponentTypes.EFFECT_AMPLIFIER, castContext.getSkillLevel() - 1);
+    }
 
-    public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        entity.addEffect(new MobEffectInstance(ModMobEffects.BLOODLUST, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));
-        entity.addEffect(new MobEffectInstance(ModMobEffects.CURSE, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));
-        entity.addEffect(new MobEffectInstance(MobEffectRegistry.HEARTSTOP, getDurationTicks(spellLevel, entity), spellLevel - 1, false, false, true));
+    @Override
+    public void onCast(ServerLevel level, CastContext castContext) {
+        if (castContext.entityOwner() instanceof LivingEntity entity) {
+            int duration = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0);
+            int amplifier = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 0);
+            entity.addEffect(new MobEffectInstance(ModMobEffects.BLOODLUST, duration, amplifier, false, false, true));
+            entity.addEffect(new MobEffectInstance(ModMobEffects.CURSE, duration, amplifier, false, false, true));
+            entity.addEffect(new MobEffectInstance(MobEffectRegistry.HEARTSTOP, duration, amplifier, false, false, true));
 
-        if (!level.isClientSide()) {
-            RoarHandler.trigger(entity, RoarConfig.zoom(1.0F, 0.5F, 30, Easing.EASE_OUT_QUAD));
+            if (!level.isClientSide()) {
+                RoarHandler.trigger(entity, RoarConfig.zoom(1.0F, 0.5F, 30, Easing.EASE_OUT_QUAD));
+            }
         }
-        super.onCast(level, spellLevel, entity, castSource, playerMagicData);
-    }
-
-    private float getPercentAttackDamage(int spellLevel, LivingEntity entity) {return spellLevel * BloodLustMobEffect.ATTACK_DAMAGE_PER_LEVEL * 100;}
-
-    private float getPercentSpellPower(int spellLevel, LivingEntity entity) {return spellLevel * BloodLustMobEffect.ATTACK_SPEED_PER_LEVEL * 100;}
-
-    private float getPercentSpeed(int spellLevel, LivingEntity entity) {return spellLevel * BloodLustMobEffect.SPEED_PER_LEVEL * 100;}
-
-    private int getDurationTicks(int spellLevel, LivingEntity entity){
-        return (int) (10 * 20 * getEntityPowerMultiplier(entity));
     }
 
     public AnimationHolder getCastStartAnimation() {
-        return SpellAnimations.SELF_CAST_ANIMATION;
+        return ASSpellAnimations.ANIMATION_WRATH_ROAR;
     }
 
     public boolean allowLooting() {

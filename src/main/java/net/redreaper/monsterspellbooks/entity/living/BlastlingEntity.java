@@ -135,7 +135,7 @@ public class BlastlingEntity extends UniqueAbstractSpellCastingMob implements Ge
                 .add(Attributes.ENTITY_INTERACTION_RANGE, 2.0)
                 .add(Attributes.MOVEMENT_SPEED, .15)
                 .add(AttributeRegistry.ENDER_MAGIC_RESIST, 1.5f)
-                .add(ASAttributeRegistry.HYDRO_MAGIC_POWER, -.5f)
+                .add(ASAttributeRegistry.AQUA_MAGIC_RESIST, -.5f)
                 ;
     }
 

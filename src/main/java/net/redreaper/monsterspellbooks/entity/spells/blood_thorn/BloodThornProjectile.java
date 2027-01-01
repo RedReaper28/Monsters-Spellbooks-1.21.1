@@ -1,20 +1,16 @@
 package net.redreaper.monsterspellbooks.entity.spells.blood_thorn;
 
-import io.redspace.ironsspellbooks.registries.SpellRegistry;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
-import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -23,9 +19,10 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.init.ModEntities;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
-import java.util.Optional;
 import java.util.UUID;
 
 public class BloodThornProjectile extends AbstractMagicProjectile {
@@ -35,16 +32,21 @@ public class BloodThornProjectile extends AbstractMagicProjectile {
     HashMap<UUID, Integer> victims;
 
 
-    public BloodThornProjectile(EntityType<? extends Projectile> pEntityType, Level pLevel) {
+    public BloodThornProjectile(EntityType<? extends BloodThornProjectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
         this.victims = new HashMap<>();
         this.setNoGravity(true);
     }
 
-    public BloodThornProjectile(Level levelIn, LivingEntity shooter) {
-        this(ModEntities.BLOOD_THORN.get(), levelIn);
+    public BloodThornProjectile(EntityType<? extends BloodThornProjectile> entityType, Level levelIn, @Nullable Entity shooter) {
+        this(entityType, levelIn);
         setOwner(shooter);
     }
+
+    public BloodThornProjectile(Level levelIn, @Nullable Entity shooter) {
+        this(ModEntities.BLOOD_THORN.get(), levelIn, shooter);
+    }
+
 
     @Override
     protected boolean canHitEntity(Entity pTarget) {
@@ -111,13 +113,14 @@ public class BloodThornProjectile extends AbstractMagicProjectile {
     }
 
     @Override
-    protected void onHitEntity(EntityHitResult pResult) {
-        super.onHitEntity(pResult);
-        var target = pResult.getEntity();
+    protected void onHitEntity(@NotNull EntityHitResult entityHitResult) {
+        super.onHitEntity(entityHitResult);
+        var target = entityHitResult.getEntity();
         if (target instanceof LivingEntity livingEntity) {
             DamageSources.ignoreNextKnockback(livingEntity);
         }
-        DamageSources.applyDamage(target, getDamage(), ModSpellRegistry.BLOOD_THORN.get().getDamageSource(this, getOwner()));
+        DamageSources.applyDamage(target, getDamage(), ModSpellRegistry.BLOOD_THORN.get().getDamageSource(this));
+        consumeEntityImpact(entityHitResult, true);
         victims.put(target.getUUID(), target.tickCount);
     }
 
@@ -131,15 +134,5 @@ public class BloodThornProjectile extends AbstractMagicProjectile {
     public void impactParticles(double x, double y, double z) {
         MagicManager.spawnParticles(level(), ParticleHelper.BLOOD, x, y, z, 75, .1, .1, .1, 2, true);
         MagicManager.spawnParticles(level(), ParticleHelper.BLOOD, x, y, z, 75, .1, .1, .1, .5, false);
-    }
-
-    @Override
-    public float getSpeed() {
-        return 3f;
-    }
-
-    @Override
-    public Optional<Holder<SoundEvent>> getImpactSound() {
-        return Optional.empty();
     }
 }

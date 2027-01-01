@@ -7,16 +7,17 @@ import io.redspace.ironsspellbooks.spells.*;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.spells.AbstractSpell;
 import io.redspace.skillcasting.animation.AnimationHolder;
+import io.redspace.skillcasting.cast.CastContext;
 import io.redspace.skillcasting.cast.CastSource;
 import io.redspace.skillcasting.cast.CastType;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import io.redspace.skillcasting.skill.PlayableSound;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.redreaper.monsterspellbooks.MonstersSpellbooks;
 import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleChainEntity;
 import net.redreaper.monsterspellbooks.entity.spells.visceral_grapple.VisceralGrappleHookEntity;
 
@@ -24,7 +25,6 @@ import java.util.List;
 import java.util.Optional;
 
 public class VisceralGrappleSpell extends AbstractSpell {
-    private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "visceral_grapple");
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.EPIC)
@@ -50,18 +50,13 @@ public class VisceralGrappleSpell extends AbstractSpell {
     }
 
     @Override
-    public AnimationHolder getCastStartAnimation() {
+    public AnimationHolder provideCastStartAnimation(CastContext castContext) {
         return SpellAnimations.THROW_SINGLE_ITEM;
     }
 
     @Override
-    public Optional<SoundEvent> getCastFinishSound() {
-        return Optional.of(SoundRegistry.BLOOD_EXPLOSION.get());
-    }
-
-    @Override
-    public ResourceLocation getSpellResource() {
-        return spellId;
+    public Optional<PlayableSound> provideOnCastSound(CastContext castContext) {
+        return PlayableSound.standard(SoundRegistry.BLOOD_EXPLOSION).toOpt();
     }
 
     @Override

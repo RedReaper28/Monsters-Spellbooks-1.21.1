@@ -3,45 +3,49 @@ package net.redreaper.monsterspellbooks.spells.blood;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.config.spell_config.DefaultConfig;
 import io.redspace.ironsspellbooks.damage.DamageSources;
-import io.redspace.ironsspellbooks.data.MagicData;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import io.redspace.ironsspellbooks.registries.SchoolRegistry;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.spells.SpellDamageSource;
 import io.redspace.ironsspellbooks.spells.SpellRarity;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.skillcasting.animation.AnimationHolder;
-import io.redspace.skillcasting.cast.CastSource;
+import io.redspace.skillcasting.cast.CastContext;
 import io.redspace.skillcasting.cast.CastType;
+import io.redspace.skillcasting.cast.PositionAnchor;
+import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
+import io.redspace.skillcasting.skill.PlayableSound;
 import io.redspace.skillcasting.util.RaycastBuilder;
 import net.acetheeldritchking.aces_spell_utils.spells.ASSpellAnimations;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.redreaper.monsterspellbooks.MonstersSpellbooks;
+import net.minecraft.world.phys.Vec3;
 import net.redreaper.monsterspellbooks.entity.spells.blood_pierce_bullet.BloodPierceVisualEntity;
 
+import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class BloodPierceSpell extends AbstractSpell {
-    private final ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(MonstersSpellbooks.MOD_ID, "blood_pierce");
-
-    @Override
-    public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
+    public List<MutableComponent> getUniqueInfo(CastContext castContext) {
+        int amplifier = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 0);
         return List.of(
-                Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 2)),
-                Component.translatable("ui.irons_spellbooks.rend", Utils.stringTruncation((getRendAmplifier(spellLevel, caster) + 1) * 5, 1)),
-                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(getDuration(spellLevel, caster), 2)),
-                Component.translatable("ui.irons_spellbooks.distance", Utils.stringTruncation(getRange(spellLevel, caster), 1))
+                Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(castContext.getOrDefault(SkillcastingComponentTypes.DAMAGE, 0f), 2)),
+                Component.translatable("ui.irons_spellbooks.rend", Utils.stringTruncation((amplifier + 1) * 5, 1)),
+                Component.translatable("ui.irons_spellbooks.effect_length", Utils.timeFromTicks(castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0), 2)),
+                Component.translatable("ui.irons_spellbooks.distance", Utils.stringTruncation(castContext.getOrDefault(SkillcastingComponentTypes.CAST_RANGE, 0f), 1))
         );
     }
 
@@ -71,60 +75,79 @@ public class BloodPierceSpell extends AbstractSpell {
     }
 
     @Override
-    public ResourceLocation getSpellResource() {
-        return spellId;
+    public Optional<PlayableSound> provideCastStartSound(CastContext castContext) {
+        return PlayableSound.standard(SoundRegistry.SUNBEAM_WINDUP).toOpt();
     }
 
-    @Override public Optional<SoundEvent> getCastStartSound() {return Optional.of(SoundRegistry.SUNBEAM_WINDUP.get());}
+    @Override
+    public Optional<PlayableSound> provideOnCastSound(CastContext castContext) {
+        return PlayableSound.standard(SoundRegistry.ELDRITCH_BLAST).toOpt();
+    }
 
-    @Override public Optional<SoundEvent> getCastFinishSound() {return Optional.of(SoundRegistry.ELDRITCH_BLAST.get());}
-
-    @Override public AnimationHolder getCastStartAnimation() {
+    @Override
+    public AnimationHolder provideCastStartAnimation(CastContext castContext) {
         return ASSpellAnimations.ANIMATION_CHARGE_GUN;
     }
 
-    @Override public AnimationHolder getCastFinishAnimation() {
+    @Override
+    public AnimationHolder provideCastFinishAnimation(CastContext castContext) {
         return ASSpellAnimations.ANIMATION_CHARGE_GUN_RELEASE;
     }
 
     @Override
-    public void onCast(Level level, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
-        var hitResult = RaycastBuilder.begin(level, entity)
-                .range(getRange(spellLevel, entity))
+    public void buildContextComponents(CastContext castContext) {
+        super.buildContextComponents(castContext);
+        castContext.set(SkillcastingComponentTypes.DAMAGE, 3 + getSpellPower(castContext) * 1.5f);
+        castContext.set(SkillcastingComponentTypes.CAST_RANGE, 15 + (getSpellPower(castContext) * .5f));
+        castContext.set(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, (int) (getSpellPower(castContext) * 20));
+        castContext.set(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 1 + castContext.getSkillLevel());
+    }
+
+    @Override
+    public void onCast(ServerLevel level, CastContext castContext) {
+        int ricochetCount = castContext.getOrDefault(SkillcastingComponentTypes.PROJECTILE_RICOCHET, 5);
+        int piercingCount = castContext.getOrDefault(SkillcastingComponentTypes.PROJECTILE_PIERCE, 0);
+        int duration = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0);
+        int amplifier = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 0);
+
+        List<HitResult> hitResults = RaycastBuilder.fromCast(castContext, PositionAnchor.CASTING_POSITION)
                 .checkForBlocks(true)
                 .bbInflation(.15f)
-                .build();
-        level.addFreshEntity(new BloodPierceVisualEntity(level, entity.getEyePosition(), hitResult.getLocation(), entity));
+                .performRaycastWithPiercingAndRicochet(piercingCount, ricochetCount, true);
+        List<Vec3> rayInflectionPoints = new ArrayList<>(List.of(castContext.position(PositionAnchor.BOTTOM_CENTER).lerp(castContext.position(PositionAnchor.CASTING_POSITION), 0.8f)));
+        hitResults.stream().map(HitResult::getLocation).forEach(rayInflectionPoints::add);
 
-        if (hitResult.getType() == HitResult.Type.ENTITY) {
-            Entity target = ((EntityHitResult) hitResult).getEntity();
-            DamageSources.applyDamage(target, getDamage(spellLevel, entity), getDamageSource(entity));
+        var hitResult = RaycastBuilder.fromCast(castContext, PositionAnchor.CASTING_POSITION)
+                .checkForBlocks(true)
+                .bbInflation(0.15f)
+                .build();
+        Vec3 spawn = castContext.position(PositionAnchor.CASTING_POSITION).subtract(castContext.direction().scale(.5));
+        float yRot = castContext.getYRot() * Mth.RAD_TO_DEG;
+        float xRot = castContext.getXRot() * Mth.RAD_TO_DEG;
+        level.addFreshEntity(new BloodPierceVisualEntity(level, spawn.subtract(0, 0.65, 0), hitResult.getLocation(), -yRot, -xRot));
+
+        for (var hit : hitResults) {
+            if (!(hit instanceof EntityHitResult entityhit)) {
+                continue;
+            }
+            Entity target = entityhit.getEntity();
+            DamageSources.applyDamage(target, castContext.getOrDefault(SkillcastingComponentTypes.DAMAGE, 0f),
+                    getDamageSource(castContext, false).setFreezeTicks(target.getTicksRequiredToFreeze() + castContext.getOrDefault(SkillcastingComponentTypes.FREEZE_TICKS, 0)));
             MagicManager.spawnParticles(level, ParticleHelper.BLOOD_GROUND, hitResult.getLocation().x, target.getY(), hitResult.getLocation().z, 4, 0, 0, 0, .3, true);
             if (target instanceof LivingEntity livingEntity) {
-                int i = getDuration(spellLevel, entity);
-                livingEntity.addEffect(new MobEffectInstance(MobEffectRegistry.REND, i, getRendAmplifier(spellLevel, entity)));
+                livingEntity.addEffect(new MobEffectInstance(MobEffectRegistry.REND, duration, amplifier));
             }
-
-        } else if (hitResult.getType() == HitResult.Type.BLOCK) {
-            MagicManager.spawnParticles(level, ParticleHelper.BLOOD_GROUND, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z, 4, 0, 0, 0, .3, true);
         }
-        MagicManager.spawnParticles(level, ParticleHelper.BLOOD, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z, 50, 0, 0, 0, .3, false);
-        super.onCast(level, spellLevel, entity, castSource, playerMagicData);
+        if (!hitResults.isEmpty()) {
+            var lastHitResult = hitResults.get(hitResults.size() - 1);
+            MagicManager.spawnParticles(level, ParticleHelper.BLOOD_GROUND, lastHitResult.getLocation().x, lastHitResult.getLocation().y, lastHitResult.getLocation().z, 50, 0, 0, 0, .3, false);
+        }
     }
 
-    private float getDamage(int spellLevel, LivingEntity caster) {
-        return 3 + getSpellPower(spellLevel, caster);
+    @Override
+    public SpellDamageSource getDamageSource(Level level, @Nullable Entity projectile, @Nullable Entity attacker) {
+        return super.getDamageSource(level, projectile, attacker).setLifestealPercent(0.25f);
     }
 
-    public int getDuration(int spellLevel, LivingEntity caster) {
-        return (int) (getSpellPower(spellLevel, caster) * 20);
-    }
 
-    public int getRendAmplifier(int spellLevel, LivingEntity caster) {
-        return 1 + (spellLevel);
-    }
-
-    public float getRange(int spellLevel, LivingEntity caster) {
-        return 15 + spellLevel * .5f;
-    }
 }

@@ -1,51 +1,32 @@
 package net.redreaper.monsterspellbooks.item.weapons.disruption_nanginata;
 
-import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
-import io.redspace.ironsspellbooks.item.UniqueItem;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
+import io.redspace.skillcasting.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 
-public class DisruptionNaginataItem extends MagicSwordItem implements UniqueItem {
+public class DisruptionNaginataItem extends ExtendedSwordItem  {
     public DisruptionNaginataItem() {
         super(
-                ModExtendedWeaponTiers.VOID_OBSIDIAN,
-                new Item
-                        .Properties()
-                        .stacksTo(1)
-                        .fireResistant()
-                        .rarity(ASRarities.COSMIC_RARITY_PROXY.getValue())
-                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.VOID_OBSIDIAN)
-                        ),
-                SpellDataRegistryHolder.of(
-                        new SpellDataRegistryHolder(ModSpellRegistry.SPACE_RUPTURE, 5)
-                )
-        );
-    }
-
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.setAffinityData(itemStack, ModSpellRegistry.SPACE_RUPTURE.get(),1);
+                ModExtendedWeaponTiers.VOID_OBSIDIAN,ExtendedSwordItem.imbued(
+                                new Properties()
+                                        .stacksTo(1)
+                                        .rarity(ASRarities.COSMIC_RARITY_PROXY.getValue())
+                                        .fireResistant()
+                                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.VOID_OBSIDIAN)),
+                                new SkillData(ModSpellRegistry.SPACE_RUPTURE, 5,true)).
+                        component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(ModSpellRegistry.SPACE_RUPTURE, 1))));
     }
 
     @Override
@@ -58,22 +39,5 @@ public class DisruptionNaginataItem extends MagicSwordItem implements UniqueItem
         }
     }
 
-    @EventBusSubscriber({Dist.CLIENT})
-    public class SpellEvents {
-        @SubscribeEvent
-        public static void onModifySpellLevel(ModifySpellLevelEvent event) {
-            LivingEntity caster = event.getEntity();
-            if (caster != null) {
-                if (event.getSpell() == ModSpellRegistry.SPACE_RUPTURE.get()) {
-                    ItemStack mainHand = caster.getMainHandItem();
-                    ItemStack offHand = caster.getOffhandItem();
-                    boolean usingKnives = mainHand.getItem() instanceof DisruptionNaginataItem || offHand.getItem() instanceof DisruptionNaginataItem;
-                    if (usingKnives) {
-                        event.addLevels(1);
-                    }
 
-                }
-            }
-        }
-    }
 }

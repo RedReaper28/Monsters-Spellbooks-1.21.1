@@ -1,47 +1,36 @@
 package net.redreaper.monsterspellbooks.item.weapons.gore_child;
 
-import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
-import io.redspace.ironsspellbooks.item.UniqueItem;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
+import io.redspace.skillcasting.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
-import net.redreaper.monsterspellbooks.item.extended.magic_axe.PresetImbueAxeItem;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 
-public class GoreChildItem extends PresetImbueAxeItem implements UniqueItem {
+public class GoreChildItem extends ExtendedSwordItem  {
     public GoreChildItem() {
-        super(ModExtendedWeaponTiers.BLOOD_STAINED_GOLD,
-                ItemPropertiesHelper.equipment(1).fireResistant().rarity(ASRarities.ACCURSED_RARITY_PROXY.getValue())
-                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.BLOOD_STAINED_GOLD)),
-                SpellDataRegistryHolder.of(
-                        new SpellDataRegistryHolder(SpellRegistry.MAGMA_BOMB_SPELL, 8)
-                )
-        );
+        super(
+                ModExtendedWeaponTiers.BLOOD_STAINED_GOLD,ExtendedSwordItem.imbued(
+                                new Properties()
+                                        .stacksTo(1)
+                                        .rarity(ASRarities.ACCURSED_RARITY_PROXY.getValue())
+                                        .fireResistant()
+                                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.BLOOD_STAINED_GOLD)),
+                                new SkillData(SpellRegistry.HEAT_SURGE_SPELL, 6,true)).
+                        component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(SpellRegistry.HEAT_SURGE_SPELL, 2))));
+
     }
 
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.setAffinityData(itemStack, SpellRegistry.MAGMA_BOMB_SPELL.get(),1);
-    }
 
     @Override
     public void appendHoverText(@NotNull ItemStack itemStack, TooltipContext context, @NotNull List<Component> lines, @NotNull TooltipFlag flag) {
@@ -55,23 +44,5 @@ public class GoreChildItem extends PresetImbueAxeItem implements UniqueItem {
 
     }
 
-    @EventBusSubscriber({Dist.CLIENT})
-    public class SpellEvents {
-        @SubscribeEvent
-        public static void onModifySpellLevel(ModifySpellLevelEvent event) {
-            LivingEntity caster = event.getEntity();
-            if (caster != null) {
-                if (event.getSpell() == SpellRegistry.MAGMA_BOMB_SPELL.get()) {
-                    ItemStack mainHand = caster.getMainHandItem();
-                    ItemStack offHand = caster.getOffhandItem();
-                    boolean usingKnives = mainHand.getItem() instanceof GoreChildItem || offHand.getItem() instanceof GoreChildItem;
-                    if (usingKnives) {
-                        event.addLevels(1);
-                    }
-
-                }
-            }
-        }
-    }
 }
 

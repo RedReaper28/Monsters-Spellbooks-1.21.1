@@ -2,10 +2,12 @@ package net.redreaper.monsterspellbooks.entity.spells.visceral_grapple;
 
 import io.redspace.ironsspellbooks.entity.spells.AbstractMagicProjectile;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import io.redspace.skillcasting.skill.PlayableSound;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -112,13 +114,8 @@ public class VisceralGrappleHookEntity extends AbstractMagicProjectile {
     }
 
     @Override
-    public float getSpeed() {
-        return 2f;
-    }
-
-    @Override
-    public Optional<Holder<SoundEvent>> getImpactSound() {
-        return Optional.of(SoundRegistry.CHARGE_CHAINS);
+    public Optional<PlayableSound> getImpactSound() {
+        return PlayableSound.standard(SoundEvents.CHAIN_HIT).toOpt();
     }
 
     @Override

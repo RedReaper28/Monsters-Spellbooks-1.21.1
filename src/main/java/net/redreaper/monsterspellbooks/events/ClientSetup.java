@@ -123,7 +123,6 @@ import net.redreaper.monsterspellbooks.init.ModFluids;
 import net.redreaper.monsterspellbooks.init.ModItems;
 import net.redreaper.monsterspellbooks.init.ModParticleTypes;
 import net.redreaper.monsterspellbooks.particle.*;
-import net.redreaper.monsterspellbooks.render.ModChargeSpellLayer;
 
 
 @SuppressWarnings("removal")
@@ -146,9 +145,6 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.ICE_SWORD.get(), IceArsenalSwordRenderer::new);
         event.registerEntityRenderer(ModEntities.ANCIENT_FLASH.get(), AncientFlashRenderer::new);
         event.registerEntityRenderer(ModEntities.HALLOW_SLASH_PROJECTILE.get(), HallowSlashRenderer::new);
-        event.registerEntityRenderer(ModEntities.SOUL_RIVER_PROJECTILE.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.BUBBLE_SPRAY_PROJECTILE.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.STEAM_STEAM.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.SPECTRAL_BLAST_VISUAL_ENTITY.get(), SpectralBlastRenderer::new);
         event.registerEntityRenderer(ModEntities.GUARDIAN_BEAM_VISUAL_ENTITY.get(), GuardiansNeutralizerRenderer::new);
         event.registerEntityRenderer(ModEntities.WITHER_NOVA_VISUAL_ENTITY.get(), WitherNovaRenderer::new);
@@ -294,26 +290,6 @@ public static void registerParticles(RegisterParticleProvidersEvent event)
         event.registerFluidType(new SimpleClientFluidType(MonstersSpellbooks.id("block/putrescence")), ModFluids.PUTRESCENCE_TYPE);
         event.registerFluidType(new SimpleClientFluidType(MonstersSpellbooks.id("block/ectoplasm")), ModFluids.ECTOPLASM_TYPE);
         event.registerFluidType(new SimpleClientFluidType(MonstersSpellbooks.id("block/void_fluid")), ModFluids.VOID_FLUID_TYPE);
-    }
-
-    @SubscribeEvent
-    public static void registerRenderers(final EntityRenderersEvent.AddLayers event) {
-        addLayerToPlayerSkin(event, PlayerSkin.Model.SLIM);
-        addLayerToPlayerSkin(event, PlayerSkin.Model.WIDE);
-        for (EntityType type : event.getEntityTypes()) {
-            var renderer = event.getRenderer(type);
-            if (renderer instanceof LivingEntityRenderer livingRenderer) {
-                livingRenderer.addLayer(new SpellTargetingLayer.Vanilla<>(livingRenderer));
-            }
-        }
-    }
-
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static void addLayerToPlayerSkin(EntityRenderersEvent.AddLayers event, PlayerSkin.Model skinName) {
-        EntityRenderer<? extends Player> render = event.getSkin(skinName);
-        if (render instanceof LivingEntityRenderer livingRenderer) {
-            livingRenderer.addLayer(new ModChargeSpellLayer.Vanilla<>(livingRenderer));
-        }
     }
 
     @SubscribeEvent

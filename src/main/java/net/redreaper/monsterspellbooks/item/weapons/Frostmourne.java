@@ -1,47 +1,35 @@
 package net.redreaper.monsterspellbooks.item.weapons;
 
-import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.data.AffinityData;
 import io.redspace.ironsspellbooks.item.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
-import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
 import io.redspace.ironsspellbooks.registries.SpellRegistry;
-import io.redspace.ironsspellbooks.util.Utils;
-import io.redspace.ironsspellbooks.effect.ImmolateEffect;
-import io.redspace.ironsspellbooks.item.UniqueItem;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
-import io.redspace.ironsspellbooks.util.MinecraftInstanceHelper;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
+import io.redspace.skillcasting.skill.SkillData;
 import net.acetheeldritchking.aces_spell_utils.utils.ASRarities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.redreaper.monsterspellbooks.init.ModExtendedWeaponTiers;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 
-public class Frostmourne extends MagicSwordItem implements UniqueItem {
+public class Frostmourne extends ExtendedSwordItem  {
     public Frostmourne() {
         super(
-                ModExtendedWeaponTiers.FROST_TOUCHED_SUPERIOR_DEATHSILVER,
-                ItemPropertiesHelper.equipment(1).fireResistant().rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue()).attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.FROST_TOUCHED_SUPERIOR_DEATHSILVER)),
-                SpellDataRegistryHolder.of(
-                        new SpellDataRegistryHolder(SpellRegistry.ICE_TOMB_SPELL, 8)));
-    }
+                ModExtendedWeaponTiers.FROST_TOUCHED_SUPERIOR_DEATHSILVER,ExtendedSwordItem.imbued(
+                                new Item.Properties()
+                                        .stacksTo(1)
+                                        .rarity(ASRarities.GLACIAL_RARITY_PROXY.getValue())
+                                        .fireResistant()
+                                        .attributes(ExtendedSwordItem.createAttributes(ModExtendedWeaponTiers.FROST_TOUCHED_SUPERIOR_DEATHSILVER)),
+                                new SkillData(SpellRegistry.ICE_TOMB_SPELL, 8)).
+                        component(ComponentRegistry.AFFINITY_COMPONENT.get(), AffinityData.ofHolders(Map.of(SpellRegistry.ICE_TOMB_SPELL, 1))));
 
-    public void initializeSpellContainer(ItemStack itemStack) {
-        if (itemStack == null) {
-            return;
-        }
-
-        super.initializeSpellContainer(itemStack);
-        AffinityData.setAffinityData(itemStack, SpellRegistry.ICE_TOMB_SPELL.get(),1);
     }
 
     @Override
@@ -53,25 +41,6 @@ public class Frostmourne extends MagicSwordItem implements UniqueItem {
             lines.addAll(i < 0 ? lines.size() : i + 1, affinityData.getDescriptionComponent());
         }
         lines.add(Component.translatable("tooltip.monsterspellbooks.frostmourne_passive_ability").withStyle(new ChatFormatting[]{ChatFormatting.DARK_AQUA}));
-    }
-
-    @EventBusSubscriber({Dist.CLIENT})
-    public class SpellEvents {
-        @SubscribeEvent
-        public static void onModifySpellLevel(ModifySpellLevelEvent event) {
-            LivingEntity caster = event.getEntity();
-            if (caster != null) {
-                if (event.getSpell() == SpellRegistry.ICE_TOMB_SPELL.get()) {
-                    ItemStack mainHand = caster.getMainHandItem();
-                    ItemStack offHand = caster.getOffhandItem();
-                    boolean usingKnives = mainHand.getItem() instanceof Frostmourne || offHand.getItem() instanceof Frostmourne;
-                    if (usingKnives) {
-                        event.addLevels(1);
-                    }
-
-                }
-            }
-        }
     }
 
     @Override

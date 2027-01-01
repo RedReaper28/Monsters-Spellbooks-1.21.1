@@ -4,6 +4,7 @@ import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.entity.mobs.goals.WispAttackGoal;
 import io.redspace.ironsspellbooks.registries.EntityRegistry;
+import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.spells.holy.WispSpell;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
 import net.minecraft.core.BlockPos;
@@ -103,7 +104,7 @@ public class RancorPhantomEntity extends PathfinderMob implements GeoEntity {
             } else {
                 if (this.getBoundingBox().intersects(target.getBoundingBox())) {
                     DamageSources.applyDamage(target, damageAmount, ModSpellRegistry.RANCORCALL.get().getDamageSource(this, cachedOwner));
-                    this.playSound(WispSpell.getImpactSound(), 1.0f, 1.0f);
+                    this.playSound(SoundRegistry.DARK_MAGIC_BUFF_03_CUSTOM_1.get(), 1.0f, 1.0f);
                     var p = target.getEyePosition();
                     MagicManager.spawnParticles(level(), ParticleHelper.SOUL_FIRE, p.x, p.y, p.z, 25, 0, 0, 0, .18, true);
                     discard();

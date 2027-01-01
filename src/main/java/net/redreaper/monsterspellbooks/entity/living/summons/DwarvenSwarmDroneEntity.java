@@ -1,17 +1,13 @@
 package net.redreaper.monsterspellbooks.entity.living.summons;
 
-import io.redspace.ironsspellbooks.api.entity.IMagicEntity;
 import io.redspace.ironsspellbooks.registries.AttributeRegistry;
-import io.redspace.ironsspellbooks.registries.SpellRegistry;
+import io.redspace.ironsspellbooks.util.ParticleHelper;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
-import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.entity.mobs.goals.*;
-import io.redspace.ironsspellbooks.util.OwnerHelper;
-import io.redspace.ironsspellbooks.util.ParticleHelper;
+import io.redspace.skillcasting.summon.ISummon;
 import net.acetheeldritchking.aces_spell_utils.entity.mobs.UniqueAbstractSpellCastingMob;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -31,7 +27,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.redreaper.monsterspellbooks.init.ModEntities;
-import net.redreaper.monsterspellbooks.init.ModSounds;
 import net.redreaper.monsterspellbooks.init.ModSpellRegistry;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoAnimatable;
@@ -41,7 +36,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 import java.util.UUID;
 
-public class DwarvenSwarmDroneEntity extends UniqueAbstractSpellCastingMob implements IMagicSummon, GeoAnimatable, IMagicEntity {
+public class DwarvenSwarmDroneEntity extends UniqueAbstractSpellCastingMob implements ISummon, GeoAnimatable {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     protected LivingEntity cachedSummoner;
     protected UUID summonerUUID;
@@ -138,36 +133,22 @@ public class DwarvenSwarmDroneEntity extends UniqueAbstractSpellCastingMob imple
                 ;
     }
 
-    public boolean isAlliedTo(Entity pEntity) {
-        return super.isAlliedTo(pEntity) || this.isAlliedHelper(pEntity);
-    }
-
     // Attacks and Death
-    @Override
-    public void die(DamageSource pDamageSource) {
-        this.onDeathHelper();
-        super.die(pDamageSource);
-    }
-
     @Override
     public void onRemovedFromLevel() {
         super.onRemovedFromLevel();
     }
 
-    @Override
-    public void onUnSummon() {
-        if (!this.level().isClientSide)
-        {
-            MagicManager.spawnParticles(this.level(), ParticleHelper.ELECTRICITY,
-                    getX(), getY(), getZ(),
-                    25, 0.4, 0.8, 0.4, 0.03, false);
-            discard();
+    public void onUnsummon() {
+        if (!level().isClientSide) {
+            MagicManager.spawnParticles(level(), ParticleHelper.ELECTRIC_SPARKS, getX(), getY(), getZ(), 25, .4, .8, .4, .03, false);
+            setRemoved(RemovalReason.DISCARDED);
         }
     }
 
     @Override
-    public boolean doHurtTarget(Entity entity) {
-        return Utils.doMeleeAttack(this, entity, ModSpellRegistry.SUMMON_DWARVEN_DRONES.get().getDamageSource(this, getSummoner()));
+    public boolean doHurtTarget(Entity pEntity) {
+        return Utils.doMeleeAttack(this, pEntity, ModSpellRegistry.SUMMON_DWARVEN_DRONES.get().getDamageSource(this.level(), this, getSummoner()));
     }
 
     @Override
@@ -183,10 +164,6 @@ public class DwarvenSwarmDroneEntity extends UniqueAbstractSpellCastingMob imple
     @Override
     protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {}
 
-    public boolean hurt(DamageSource pSource, float pAmount) {
-        return this.shouldIgnoreDamage(pSource) ? false : super.hurt(pSource, pAmount);
-    }
-
     // Geckolib & Animations
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
@@ -194,16 +171,6 @@ public class DwarvenSwarmDroneEntity extends UniqueAbstractSpellCastingMob imple
     }
 
     // NBT
-    @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) {
-        super.readAdditionalSaveData(pCompound);
-        this.summonerUUID = OwnerHelper.deserializeOwner(pCompound);
-    }
 
-    @Override
-    public void addAdditionalSaveData(CompoundTag pCompound) {
-        super.addAdditionalSaveData(pCompound);
-        OwnerHelper.serializeOwner(pCompound, summonerUUID);
-    }
 }
 

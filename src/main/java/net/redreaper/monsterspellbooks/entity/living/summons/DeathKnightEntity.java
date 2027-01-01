@@ -4,15 +4,12 @@ import io.redspace.ironsspellbooks.IronsSpellbooks;
 import io.redspace.ironsspellbooks.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.skillcasting.animation.IAnimatedAttacker;
-import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.entity.mobs.goals.*;
 import io.redspace.skillcasting.animation.AttackAnimationData;
 import io.redspace.ironsspellbooks.entity.mobs.wizards.GenericAnimatedWarlockAttackGoal;
-import io.redspace.ironsspellbooks.util.OwnerHelper;
+import io.redspace.skillcasting.summon.ISummon;
 import net.acetheeldritchking.aces_spell_utils.entity.mobs.UniqueAbstractSpellCastingMob;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
@@ -36,7 +33,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 import java.util.UUID;
 
-public class DeathKnightEntity extends UniqueAbstractSpellCastingMob implements IMagicSummon, GeoAnimatable, IAnimatedAttacker {
+public class DeathKnightEntity extends UniqueAbstractSpellCastingMob implements ISummon, GeoAnimatable, IAnimatedAttacker {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     protected UUID summonerUUID;
 
@@ -128,53 +125,28 @@ public class DeathKnightEntity extends UniqueAbstractSpellCastingMob implements 
                 .add(Attributes.MOVEMENT_SPEED, .25);
     }
 
-    @Override
-    public boolean isAlliedTo(Entity entityIn) {
-        return super.isAlliedTo(entityIn) || this.isAlliedHelper(entityIn);
-    }
 
     // Attacks and Death
-    @Override
-    public void die(DamageSource pDamageSource) {
-        this.onDeathHelper();
-        super.die(pDamageSource);
-    }
-
     @Override
     public void onRemovedFromLevel() {
         super.onRemovedFromLevel();
     }
 
-    @Override
-    public void onUnSummon() {
-        if (!this.level().isClientSide)
-        {
-            MagicManager.spawnParticles(this.level(), ParticleTypes.ENCHANT,
-                    getX(), getY(), getZ(),
-                    25, 0.4, 0.8, 0.4, 0.03, false);
-            discard();
+    public void onUnsummon() {
+        if (!level().isClientSide) {
+            MagicManager.spawnParticles(level(), ParticleTypes.SOUL, getX(), getY(), getZ(), 25, .4, .8, .4, .03, false);
+            setRemoved(RemovalReason.DISCARDED);
         }
     }
 
     @Override
-    public boolean doHurtTarget(Entity entity) {
-        if (!super.doHurtTarget(entity)) {
-            return false;
-        } else {
-            if (entity instanceof LivingEntity) {
-                ((LivingEntity) entity).addEffect(new MobEffectInstance(MobEffects.WITHER, 200), this);
-            }
-        }
-        return Utils.doMeleeAttack(this, entity, ModSpellRegistry.SUMMON_DEATH_KNIGHT.get().getDamageSource(this, getSummoner()));
+    public boolean doHurtTarget(Entity pEntity) {
+        return Utils.doMeleeAttack(this, pEntity, ModSpellRegistry.SUMMON_DEATH_KNIGHT.get().getDamageSource(this.level(), this, getSummoner()));
     }
 
     @Override
     public boolean canBeAffected(MobEffectInstance potioneffect) {
         return !potioneffect.is(MobEffects.WITHER) && super.canBeAffected(potioneffect);
-    }
-
-    public boolean hurt(DamageSource pSource, float pAmount) {
-        return !this.shouldIgnoreDamage(pSource) && super.hurt(pSource, pAmount);
     }
 
     // Geckolib & Animations
@@ -251,16 +223,4 @@ public class DeathKnightEntity extends UniqueAbstractSpellCastingMob implements 
         return this.tickCount;
     }
 
-    // NBT
-    @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) {
-        super.readAdditionalSaveData(pCompound);
-        this.summonerUUID = OwnerHelper.deserializeOwner(pCompound);
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag pCompound) {
-        super.addAdditionalSaveData(pCompound);
-        OwnerHelper.serializeOwner(pCompound, summonerUUID);
-    }
 }

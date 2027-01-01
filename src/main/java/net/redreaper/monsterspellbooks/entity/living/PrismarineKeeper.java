@@ -160,7 +160,7 @@ public class PrismarineKeeper extends AbstractSpellCastingMob implements IAnimat
                 .add(Attributes.STEP_HEIGHT, 1)
                 .add(Attributes.ENTITY_INTERACTION_RANGE, 3.5)
                 .add(Attributes.MOVEMENT_SPEED, .19)
-                .add(ASAttributeRegistry.HYDRO_MAGIC_RESIST, 1.5f)
+                .add(ASAttributeRegistry.AQUA_MAGIC_RESIST, 1.5f)
                 ;
     }
 

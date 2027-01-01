@@ -1,12 +1,6 @@
 package net.redreaper.monsterspellbooks.init;
 
-import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import io.redspace.ironsspellbooks.spells.SchoolType;
-import net.acetheeldritchking.aces_spell_utils.AcesSpellUtils;
-import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
-import net.acetheeldritchking.aces_spell_utils.registries.ASDamageTypes;
-import net.acetheeldritchking.aces_spell_utils.registries.ASSpellcastingComponentTypes;
-import net.acetheeldritchking.aces_spell_utils.utils.ASTags;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
@@ -27,21 +21,21 @@ public class ModSpellSchools {
         MONSTER_SCHOOLS.register(eventBus);
     }
 
-    private static Supplier<SchoolType> registerSchool(SchoolType type)
+    private static DeferredHolder<SchoolType, SchoolType> registerSchool(String name, Supplier<SchoolType> schoolType)
     {
-        return MONSTER_SCHOOLS.register(type.getId().getPath(), () -> type);
+        return MONSTER_SCHOOLS.register(name, schoolType);
     }
 
-    // Technomancy //
-    public static final ResourceLocation TECHNOMANCY_RESOURCE = AcesSpellUtils.id("technomancy");
+    // Necro //
+    public static final ResourceLocation NECRO_RESOURCE = MonstersSpellbooks.id("necro");
 
-    public static final DeferredHolder<SchoolType, SchoolType> TECHNOMANCY = registerSchool("technomancy", () -> SchoolType.builder()
-            .focus(ASTags.TECHNOMANCY_FOCUS)
-            .displayName(Component.translatable("school.aces_spell_utils.technomancy").withStyle(Style.EMPTY.withColor(0xb3bec5)))
-            .power(ASAttributeRegistry.TECHNOMANCY_MAGIC_POWER, ASSpellcastingComponentTypes.TECHNOMANCY_POWER_MULTIPLIER)
-            .resistanceAttribute(ASAttributeRegistry.TECHNOMANCY_MAGIC_RESIST)
-            .castSound(SoundRegistry.EVOCATION_CAST)
-            .damageType(ASDamageTypes.TECHNOMANCY_MAGIC)
+    public static final DeferredHolder<SchoolType, SchoolType> NECRO = registerSchool("necro", () -> SchoolType.builder()
+            .focus(ModTags.Items.NECRO_FOCUS)
+            .displayName(Component.translatable("school.monsterspellbooks.necro").withStyle(Style.EMPTY.withColor(7274449)))
+            .power(ModAtributeRegistry.NECRO_MAGIC_POWER, ModSpellcastingComponentTypes.NECRO_POWER_MULTIPLIER)
+            .resistanceAttribute(ModAtributeRegistry.NECRO_MAGIC_RESIST)
+            .castSound(ModSounds.NECRO_CAST)
+            .damageType(ModDamageTypes.NECRO_MAGIC)
             .build());
 
 }
